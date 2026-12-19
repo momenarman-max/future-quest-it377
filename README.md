@@ -1,5 +1,7 @@
 # Future Quest IT377
 
+[Play Future Quest](https://future-quest-it377.vercel.app/) · [Projector QR code](docs/classroom-qr.png) · [دليل العرض بالعربية](docs/classroom-ar.md)
+
 A browser adventure for Modern Trends in Computer Engineering. Explore eight sky islands, make decisions about a future university and collect the crystals that power its beacon.
 
 ![Future Quest title screen](docs/title-screen.webp)
