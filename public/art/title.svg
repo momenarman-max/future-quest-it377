@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 317" role="img" aria-label="Future Quest">
+<defs>
+  <path id="F" d="M0 0H75V22H28V39H66V61H28V100H0Z"/>
+  <path id="U" d="M0 0H27V77H55V0H82V90H72V100H10V90H0Z"/>
+  <path id="T" d="M0 0H82V23H55V100H27V23H0Z"/>
+  <path id="R" fill-rule="evenodd" d="M0 0H72V10H82V51H72V61H62V70H72V80H82V100H53V86H44V74H35V64H27V100H0ZM27 21V43H55V21Z"/>
+  <path id="E" d="M0 0H76V22H27V39H66V60H27V78H76V100H0Z"/>
+  <path id="Q" fill-rule="evenodd" d="M10 0H74V10H84V87H75V99H85V112H55V101H10V91H0V10H10ZM27 23V78H39V65H50V75H57V23Z"/>
+  <path id="S" d="M10 0H79V22H27V39H70V48H80V90H70V100H0V78H52V61H10V51H0V10H10Z"/>
+  <g id="first">
+    <use href="#F"/><use href="#U" x="84"/><use href="#T" x="175"/><use href="#U" x="266"/><use href="#R" x="357"/><use href="#E" x="448"/>
+  </g>
+  <g id="second">
+    <use href="#Q"/><use href="#U" x="94"/><use href="#E" x="186"/><use href="#S" x="272"/><use href="#T" x="362"/>
+  </g>
+  <linearGradient id="cream" x2="0" y2="1">
+    <stop stop-color="#ffffff"/><stop offset=".52" stop-color="#fffdef"/>
+    <stop offset=".52" stop-color="#fff6d9"/><stop offset="1" stop-color="#ffedbf"/>
+  </linearGradient>
+  <linearGradient id="sun" x2="0" y2="1">
+    <stop stop-color="#ffef88"/><stop offset=".13" stop-color="#ffdd4c"/>
+    <stop offset=".52" stop-color="#ffce32"/><stop offset=".52" stop-color="#ffb41d"/><stop offset="1" stop-color="#ff9f12"/>
+  </linearGradient>
+  <path id="star" d="M-4 -25H4V-13H9V-7H16V-3H23V4H12V9H6V17H3V25H-4V14H-9V8H-15V4H-22V-3H-13V-8H-8V-14H-4Z"/>
+</defs>
+<g transform="translate(73 17)">
+  <g fill="#112743" stroke="#112743" stroke-width="20">
+    <use href="#first" y="19"/><use href="#first" y="8"/><use href="#first"/>
+  </g>
+  <use href="#first" fill="#7297ac" y="10"/>
+  <use href="#first" fill="#c3e2e2" y="6"/>
+  <use href="#first" fill="url(#cream)"/>
+</g>
+<g transform="translate(74 140) scale(1.18)">
+  <g fill="#112743" stroke="#112743" stroke-width="17">
+    <use href="#second" y="20"/><use href="#second" y="8"/><use href="#second"/>
+  </g>
+  <use href="#second" fill="#b74a17" y="12"/>
+  <use href="#second" fill="#f07312" y="8"/>
+  <use href="#second" fill="url(#sun)"/>
+  <path fill="#fff69c" d="M10 0H74V5H10ZM94 0H121V5H94ZM149 0H176V5H149ZM186 0H262V5H186ZM282 0H351V5H282ZM362 0H444V5H362Z"/>
+</g>
+<g fill="#ffdb40" stroke="#112743" stroke-width="9" paint-order="stroke">
+  <use href="#star" transform="translate(29 130) scale(.92)"/>
+  <use href="#star" transform="translate(640 78) scale(.89)"/>
+</g>
+<path fill="#fffce7" d="M30 61h6v8h8v6h-8v9h-6v-9h-8v-6h8zM632 153h6v8h8v6h-8v8h-6v-8h-8v-6h8Z"/>
+</svg>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#143151" />
+    <meta
+      name="description"
+      content="Explore eight sky islands, test your forecasts and power an AI beacon. An interactive IT377 game in English, Arabic and Ukrainian."
+    />
+    <title>Future Quest IT377 | Modern Trends</title>
+    <link rel="icon" href="./art/bot.svg" />
+    <link rel="preload" as="image" href="./art/valley.webp" media="(min-aspect-ratio: 1/1)" />
+    <link rel="preload" as="image" href="./art/portrait.webp" media="(max-aspect-ratio: 999/1000)" />
+    <link
+      rel="preload"
+      as="font"
+      href="./fonts/rubik-latin-wght-normal.woff2"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./game.css" />
+  </head>
+  <body data-screen="home">
+    <div class="landscape" aria-hidden="true"></div>
+    <div class="shell">
+      <header id="bar"></header>
+      <p id="storage" role="status" hidden></p>
+      <main id="app">
+        <noscript
+          ><h1>Future Quest IT377</h1>
+          Turn on JavaScript to play. فعّل جافاسكربت لبدء اللعب.</noscript
+        >
+      </main>
+    </div>
+    <dialog id="popup" aria-labelledby="dialog-title"></dialog>
+    <div id="fx" aria-hidden="true"></div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
