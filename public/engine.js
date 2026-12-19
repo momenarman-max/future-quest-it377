@@ -44,13 +44,15 @@ export const keysFor = (mode) =>
   (islands.includes(+mode) ? [+mode] : islands).flatMap((m) =>
     (mode === 'class' ? original[m].lesson.featured : indexes(original[m].questions))
       .filter((q) => mode !== 'cases' || original[m].questions[q].caseStudy)
-      .filter((q) => mode !== 'lectures' || /^\*?[1-5]\./.test(original[m].questions[q].source))
+      .filter(() => mode !== 'lectures' || m < 6)
+      .filter(() => mode !== 'chapter6' || m >= 6)
       .map((q) => m + '-' + q),
   )
 export const islandOf = (key) => +key.split('-')[0]
 export const questionOf = (key, missions = original) => missions[islandOf(key)].questions[+key.split('-')[1]]
 export const fresh = () => ({ runs: {}, stars: islands.map(() => 0), last: null, final: false })
 export const begin = (mode) => ({
+  edition: 3,
   mode,
   path: mode === 'duel' ? duelPath() : keysFor(mode),
   at: 0,
@@ -165,7 +167,7 @@ export const isPreviousRoute = (run) =>
 function validRun(key, run) {
   if (
     String(run.mode) !== key ||
-    !['class', 'full', 'cases', 'lectures', 'duel', ...islands.map(String)].includes(key)
+    !['class', 'full', 'cases', 'lectures', 'chapter6', 'duel', ...islands.map(String)].includes(key)
   )
     return false
   if (!['lab', 'question', 'recap', 'results'].includes(run.screen)) return false
@@ -212,6 +214,30 @@ function validRun(key, run) {
   )
 }
 
+// Old scores for the replaced questions cannot be credited to the new prompts.
+// Keep the prefix, including any in-progress lecture question, and all best stars.
+const replaced = new Set(['6-0', '6-1', '6-2', '6-5', '6-7', '6-8', '7-2', '7-3', '7-4', '7-5'])
+function migrate(run) {
+  if (run.edition != null) return
+  const { mode, path } = run
+  const updated = keysFor(mode)
+  const previous = updated.filter((key) => {
+    const [m, q] = key.split('-').map(Number)
+    return m < 6 || q < (m === 6 ? 9 : 11)
+  })
+  if (mode !== 'duel' && JSON.stringify(path) === JSON.stringify(previous)) run.path = updated
+  const first = path.findIndex((key) => replaced.has(key))
+  if (first >= 0 && run.at >= first) {
+    run.previousScore = { right: points(run) / 10, answered: Object.keys(run.results).length }
+    run.at = first
+    run.results = Object.fromEntries(Object.entries(run.results).filter(([key]) => path.indexOf(key) < first))
+    run.screen = mode === 'duel' ? 'question' : 'lab'
+    run.review = run.draft = run.lab = null
+  }
+  if (mode !== 'duel' && islandOf(run.path[run.at]) >= 6) run.lab = null
+  run.edition = 3
+}
+
 export function restore(json) {
   try {
     const data = JSON.parse(json)
@@ -224,6 +250,7 @@ export function restore(json) {
     // A damaged slot should never hide the other islands or their earned stars.
     for (const [key, run] of Object.entries(data.runs)) {
       try {
+        migrate(run)
         if (!validRun(key, run)) delete data.runs[key]
       } catch {
         delete data.runs[key]

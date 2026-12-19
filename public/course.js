@@ -35,7 +35,7 @@ export const original = [
         ],
         "answer": 1,
         "why": "Foresight explores a range of possible futures so we can prepare and make better choices today.",
-        "source": "*1.3"
+        "source": "*T.3"
       },
       {
         "type": "tf",
@@ -58,7 +58,7 @@ export const original = [
         ],
         "answer": 1,
         "why": "The study shows a link. It does not prove that foresight alone caused higher profits. The lecture also shows how a confident expert prediction can fail.",
-        "source": "1.4 1.2"
+        "source": "T.5 T.2"
       },
       {
         "type": "choice",
@@ -82,7 +82,7 @@ export const original = [
         ],
         "answer": 2,
         "why": "The team made an object from an imagined future. People can use it to discuss what life there might be like.",
-        "source": "*1.5-6"
+        "source": "*T.5-7"
       },
       {
         "type": "match",
@@ -115,7 +115,7 @@ export const original = [
         ],
         "answer": null,
         "why": "Fast change can confuse us. Systems thinking connects parts, and the cone shows how the range of futures grows.",
-        "source": "1.7 2.1-2"
+        "source": "T.9-11"
       },
       {
         "type": "match",
@@ -148,7 +148,7 @@ export const original = [
         ],
         "answer": null,
         "why": "The researchers compared preparedness with later performance. A growth rate and a company’s total value measure different things.",
-        "source": "1.4",
+        "source": "T.5",
         "caseStudy": true
       },
       {
@@ -173,7 +173,7 @@ export const original = [
         ],
         "answer": 2,
         "why": "A decade gives changes time to grow. It can help the team agree on a desirable direction while there is still time to act.",
-        "source": "*1.3-4",
+        "source": "*T.4-5",
         "caseStudy": true
       },
       {
@@ -207,7 +207,7 @@ export const original = [
         ],
         "answer": null,
         "why": "Each exhibit turns a present development into something visitors can question. Who controls the sensor data or the order?",
-        "source": "1.5-6",
+        "source": "T.5-7",
         "caseStudy": true
       }
     ],
@@ -288,18 +288,18 @@ export const original = [
       "bridge": "Start by looking for real signs that something is changing."
     },
     "exampleSources": [
-      "1.1-2",
-      "1.2",
-      "1.4",
-      "1.4",
-      "1.5",
-      "1.5",
-      "1.6",
-      "*1.5-6",
-      "*1.3-4",
-      "1.4"
+      "T.2",
+      "T.2",
+      "T.4-5",
+      "T.5",
+      "T.6",
+      "T.6",
+      "T.7",
+      "*T.5-7",
+      "*T.3-4",
+      "T.5"
     ],
-    "reading": "1.1-7 2.1-2"
+    "reading": "T.1-11"
   },
   {
     "name": "Signals",
@@ -337,7 +337,7 @@ export const original = [
         ],
         "answer": null,
         "why": "A signal is an early clue. A driver explains the change. A forecast asks how it might grow. A scenario shows life in one possible world.",
-        "source": "2.2"
+        "source": "T.11"
       },
       {
         "type": "choice",
@@ -362,7 +362,7 @@ export const original = [
         ],
         "answer": 2,
         "why": "The sale is one real event we can check. One event can be a signal.",
-        "source": "2.6-7"
+        "source": "T.17"
       },
       {
         "type": "match",
@@ -395,7 +395,7 @@ export const original = [
         ],
         "answer": null,
         "why": "A pattern repeats. A trend has a direction over time. A driver explains why the change is happening.",
-        "source": "*2.2-3 2.7"
+        "source": "*T.12-13 T.17"
       },
       {
         "type": "drop",
@@ -430,7 +430,7 @@ export const original = [
         ],
         "answer": null,
         "why": "The farm trial, the law and the public design reveal are real events. A proposed city can be a signal when the design is shown.",
-        "source": "2.4-6"
+        "source": "T.14-16"
       },
       {
         "type": "order",
@@ -455,7 +455,7 @@ export const original = [
         ],
         "answer": null,
         "why": "First describe the shift. Then find its cause, imagine what it could become, and discuss the benefits and risks.",
-        "source": "2.6"
+        "source": "T.16-17"
       },
       {
         "type": "choice",
@@ -479,7 +479,7 @@ export const original = [
         ],
         "answer": 0,
         "why": "The reported event is the clue. The article helps you find it. The lecture also uses a Mars Base visit site and a working-memory study as real clues.",
-        "source": "2.3-6"
+        "source": "T.13-17"
       },
       {
         "type": "choice",
@@ -503,7 +503,7 @@ export const original = [
         ],
         "answer": 1,
         "why": "The public presentation happened. Capacity and survival in storms are claims about the proposed design that need separate evidence.",
-        "source": "2.4-6",
+        "source": "T.16",
         "caseStudy": true
       },
       {
@@ -529,7 +529,7 @@ export const original = [
         ],
         "answer": null,
         "why": "Following a small detail to a more specific source is the rabbit-hole method. Dates and repeat scans help detect patterns.",
-        "source": "*2.7",
+        "source": "*T.18",
         "caseStudy": true
       },
       {
@@ -554,7 +554,7 @@ export const original = [
         ],
         "answer": 0,
         "why": "The last question asks for a judgement. Defend either position by weighing who gains access and who could be left out.",
-        "source": "*2.6-7",
+        "source": "*T.17-18",
         "caseStudy": true
       }
     ],
@@ -637,18 +637,18 @@ export const original = [
       "bridge": "Use those clues to find the force behind the change."
     },
     "exampleSources": [
-      "2.4",
-      "2.4-5",
-      "2.5",
-      "2.5",
-      "2.5-6",
-      "2.6-7",
-      "*2.2 2.6-7",
-      "2.7",
-      "*2.3",
-      "2.7"
+      "T.14",
+      "T.14",
+      "T.15",
+      "T.15",
+      "T.16",
+      "T.17-18",
+      "*T.12 T.17",
+      "T.18",
+      "*T.12-13",
+      "T.18"
     ],
-    "reading": "2.1-7"
+    "reading": "T.10-19"
   },
   {
     "name": "Drivers of Change",
@@ -694,7 +694,7 @@ export const original = [
         ],
         "answer": null,
         "why": "Drivers can affect the whole world or one setting. The last set of clues points to a shift from human decisions to more decisions made by algorithms.",
-        "source": "3.2"
+        "source": "T.21"
       },
       {
         "type": "tf",
@@ -719,7 +719,7 @@ export const original = [
         ],
         "answer": 0,
         "why": "The phone sends match data to the shirt. The shirt sends information to the fan through touch.",
-        "source": "3.3"
+        "source": "T.23-24"
       },
       {
         "type": "choice",
@@ -743,7 +743,7 @@ export const original = [
         ],
         "answer": 0,
         "why": "Both items give a cue that changes what a person does. The connected wardrobe and the dress that reacts to stress also show clothes taking a more active role.",
-        "source": "3.3-4"
+        "source": "T.23-25"
       },
       {
         "type": "order",
@@ -767,7 +767,7 @@ export const original = [
         ],
         "answer": null,
         "why": "Start with several real examples. A clear driver explains what they share and which way things are moving.",
-        "source": "3.5"
+        "source": "T.25"
       },
       {
         "type": "order",
@@ -791,7 +791,7 @@ export const original = [
         ],
         "answer": null,
         "why": "A navigation shoe receives data. An unused item might initiate a sale. A sports top can prompt a change in breathing.",
-        "source": "3.4",
+        "source": "T.25",
         "caseStudy": true
       },
       {
@@ -829,7 +829,7 @@ export const original = [
         ],
         "answer": null,
         "why": "The wardrobe was a research idea. A public demonstration or campaign can count as a signal before a product is widely sold.",
-        "source": "3.3-4",
+        "source": "T.23-24",
         "caseStudy": true
       },
       {
@@ -854,7 +854,7 @@ export const original = [
         ],
         "answer": 1,
         "why": "An algorithm can move control to whoever sets its rules. Asking who can review a decision reveals how responsibility is shared.",
-        "source": "*3.2 3.5",
+        "source": "*T.21-22",
         "caseStudy": true
       }
     ],
@@ -940,19 +940,19 @@ export const original = [
       "bridge": "Once you see the force, ask what could happen if it keeps growing."
     },
     "exampleSources": [
-      "3.2",
-      "3.2",
-      "3.2",
-      "3.3",
-      "3.3",
-      "3.4",
-      "3.4",
-      "3.4",
-      "3.2-3",
-      "*3.2",
-      "3.2"
+      "T.21",
+      "T.21",
+      "T.21-22",
+      "T.23",
+      "T.23-24",
+      "T.24",
+      "T.24",
+      "T.24",
+      "T.22",
+      "*T.22",
+      "T.22"
     ],
-    "reading": "3.1-5"
+    "reading": "T.20-26"
   },
   {
     "name": "Forecasting and Food",
@@ -989,7 +989,7 @@ export const original = [
         ],
         "answer": 1,
         "why": "The old link stopped holding. A trend line that uses that link can give a poor forecast after the break.",
-        "source": "4.3"
+        "source": "T.30"
       },
       {
         "type": "order",
@@ -1015,7 +1015,7 @@ export const original = [
         ],
         "answer": null,
         "why": "Delphi uses several rounds, anonymous answers and controlled feedback. Experts can still share the same bias.",
-        "source": "4.4"
+        "source": "T.31"
       },
       {
         "type": "choice",
@@ -1039,7 +1039,7 @@ export const original = [
         ],
         "answer": 1,
         "why": "Correct maths cannot fix a wrong assumption. The lecture uses the housing crisis as an example.",
-        "source": "4.5"
+        "source": "T.32-33"
       },
       {
         "type": "match",
@@ -1076,7 +1076,7 @@ export const original = [
         ],
         "answer": null,
         "why": "Past data can extend a trend. System models link variables. Feedback returns to the start. Scenarios test a plan in several worlds.",
-        "source": "*4.3-6"
+        "source": "*T.30-34"
       },
       {
         "type": "order",
@@ -1102,7 +1102,7 @@ export const original = [
         ],
         "answer": null,
         "why": "Carbon labels could guide the ingredients a printer uses. VR may then affect perceived taste. Whether the cow simulation changed meat consumption was still open.",
-        "source": "4.7-9"
+        "source": "T.34-38"
       },
       {
         "type": "drop",
@@ -1135,7 +1135,7 @@ export const original = [
         ],
         "answer": null,
         "why": "A working printer makes a path possible. Cost and time affect how plausible wide use is. The taste question challenges our idea of free choice.",
-        "source": "*4.2 4.9"
+        "source": "*T.28-29 T.39"
       },
       {
         "type": "choice",
@@ -1161,7 +1161,7 @@ export const original = [
         ],
         "answer": 1,
         "why": "The date sets a time frame. The labels and printable meals show a real change. Cost explains what could slow it.",
-        "source": "*4.9"
+        "source": "*T.38-39"
       },
       {
         "type": "choice",
@@ -1185,7 +1185,7 @@ export const original = [
         ],
         "answer": 2,
         "why": "100 × (1 − 0.66) = 34. The 66 measures what was lost. Even the earlier fit of R² = 0.984 did not guarantee a stable relationship with GDP.",
-        "source": "*4.3",
+        "source": "*T.30",
         "caseStudy": true
       },
       {
@@ -1210,7 +1210,7 @@ export const original = [
         ],
         "answer": 0,
         "why": "Anonymous feedback can reduce pressure. If all experts overlook the same barrier, agreement can still lead to an implausible date.",
-        "source": "*4.4",
+        "source": "*T.31-32",
         "caseStudy": true
       },
       {
@@ -1244,7 +1244,7 @@ export const original = [
         ],
         "answer": null,
         "why": "Cornell tested perceived intensity in different settings. The Stanford example asked a different question about later behaviour. Its outcome was still pending in the reading.",
-        "source": "4.8",
+        "source": "T.36-37",
         "caseStudy": true
       },
       {
@@ -1274,7 +1274,7 @@ export const original = [
         ],
         "answer": null,
         "why": "The combined shift explains what emerges from the interaction. Testing the forecast and judging its consequences are separate steps.",
-        "source": "4.9",
+        "source": "T.39",
         "caseStudy": true
       },
       {
@@ -1312,7 +1312,7 @@ export const original = [
         ],
         "answer": null,
         "why": "Stable data can support extrapolation. Structured expert feedback helps with sparse data. Models capture relationships. Scenarios test decisions when conditions could change sharply.",
-        "source": "4.3-6",
+        "source": "T.30-34",
         "caseStudy": true
       }
     ],
@@ -1410,21 +1410,21 @@ export const original = [
       "bridge": "Turn your forecast into a world where people live and make choices."
     },
     "exampleSources": [
-      "4.3",
-      "4.4",
-      "4.4-5",
-      "4.5",
-      "*4.4-5",
-      "4.7",
-      "4.8",
-      "4.8",
-      "4.8",
-      "4.9",
-      "*4.9",
-      "4.4",
-      "4.9"
+      "T.30",
+      "T.31-32",
+      "T.32",
+      "T.32-33",
+      "*T.32",
+      "T.35",
+      "T.36",
+      "T.37",
+      "T.38",
+      "T.38-39",
+      "*T.39",
+      "T.31",
+      "T.39"
     ],
-    "reading": "4.1-9"
+    "reading": "T.27-40"
   },
   {
     "name": "Scenario Lab",
@@ -2155,7 +2155,7 @@ export const original = [
         "kind": "flow"
       },
       "recap": "Use horizons to plan over time. Use a 2×2 grid to test uncertainties, then choose actions that help across worlds.",
-      "bridge": "Next, look at how an AI system observes, decides and acts."
+      "bridge": "How does one artificial neuron make a decision?"
     },
     "exampleSources": [
       "5.5-6",
@@ -2172,106 +2172,102 @@ export const original = [
     "reading": "5.4-9"
   },
   {
-    "name": "Agents and Neural Networks",
-    "short": "AI Agents",
-    "icon": "robot",
-    "goal": "Trace an agent's actions and work out a network's output.",
+    "name": "The Perceptron",
+    "short": "Perceptrons",
+    "icon": "brain",
+    "goal": "Predict a binary decision from inputs, weights and a threshold.",
     "notes": [
-      "An agent observes, decides and acts. A sensor reads the world. An actuator can change it.",
-      "Agent types include simple reflex, model-based, goal-based, utility-based and learning agents.",
-      "A neural network passes inputs through weighted connections to an output. Loss measures error. Backpropagation helps update weights.",
-      "A perceptron adds weighted inputs and a bias. A threshold gives 0 or 1. A single straight boundary cannot separate the two XOR classes.",
-      "Slide 11 uses a strict threshold. The city project shows how several agents share work. Agent types, backpropagation and XOR are extra practice."
+      "Neurons receive electrical signals. The perceptron is a simple mathematical model inspired by this process.",
+      "The original model takes several binary inputs and gives one binary output.",
+      "Multiply each input by its weight and add the products. The constant input 1 contributes the fixed weight w₀, called the bias.",
+      "The step function returns 1 when the sum exceeds the threshold. At equality it returns 0.",
+      "The green box magnifies one neuron in a network. The three hidden layers belong to the illustrated network."
     ],
     "questions": [
       {
-        "type": "order",
-        "title": "Add a study task",
-        "prompt": "A Telegram user asks the n8n task manager to add a study task. Put the agent’s actions in order.",
+        "type": "choice",
+        "title": "From sight to a signal",
+        "prompt": "You see a cat and say “cat”. What part of that example inspired the perceptron?",
         "visual": {
           "icons": [
-            "phone",
-            "book"
+            "brain",
+            "chip"
           ],
           "labels": [
-            "Telegram",
-            "Task table"
+            "Sensory signals",
+            "Artificial neuron"
           ],
           "kind": "flow"
         },
         "items": [
-          "Read the incoming message",
-          "Choose the add_task tool",
-          "Create the new task in the table"
+          "An eye must always receive exactly two inputs",
+          "A neuron can combine incoming signals to make a decision",
+          "Every neuron stores a complete photo"
         ],
-        "answer": null,
-        "why": "The trigger delivers the request. The agent picks a tool for the intent. list_task would show open tasks, while close_task would mark one complete.",
-        "source": "*N.1"
+        "answer": 1,
+        "why": "Sensory signals reach neurons as electrical impulses. A perceptron simplifies this idea to a decision with two possible outcomes.",
+        "source": "S.11"
       },
       {
         "type": "match",
-        "title": "Pick a robot vacuum",
-        "prompt": "Match each agent type to the action that fits.",
+        "title": "Read the neuron diagram",
+        "prompt": "Match each symbol on slide 11 to its role.",
         "visual": {
           "icons": [
-            "robot",
-            "grid"
+            "sliders",
+            "chip"
           ],
           "labels": [
-            "Robot vacuum",
-            "Rooms"
+            "Inputs and weights",
+            "One decision"
           ],
           "kind": "flow"
         },
         "items": [
           [
-            "Simple reflex",
-            "Turn when a sensor sees a wall"
+            "x₁",
+            "A binary input"
           ],
           [
-            "Model-based",
-            "Keep a map of the rooms"
+            "w₁",
+            "Weight of the first input"
           ],
           [
-            "Goal-based",
-            "Plan a path to clean all rooms"
+            "Σ",
+            "Add the weighted contributions"
           ],
           [
-            "Utility-based",
-            "Balance battery use and floor area cleaned"
-          ],
-          [
-            "Learning agent",
-            "Improve choices after feedback"
+            "Step function",
+            "Compare the sum with a threshold"
           ]
         ],
         "answer": null,
-        "why": "Reflex uses a rule. A model keeps state. A goal guides the plan. Utility compares results. Learning improves from experience.",
-        "source": "X"
+        "why": "The weight controls the contribution of its input. The step turns the sum into a single decision.",
+        "source": "S.11"
       },
       {
         "type": "choice",
-        "title": "Check the training loop",
-        "prompt": "A network makes an error. Which step measures the error, and which step finds how weights affect it?",
+        "title": "Choose the original design",
+        "prompt": "Which design matches Frank Rosenblatt’s original perceptron as described on the slide?",
         "visual": {
           "icons": [
-            "chip",
-            "chart"
+            "grid",
+            "chip"
           ],
           "labels": [
-            "Neural network",
-            "Training"
+            "Input signals",
+            "Output"
           ],
           "kind": "flow"
         },
         "items": [
-          "Loss measures it. Backpropagation finds how weights affect it.",
-          "The output hides it. A sensor fixes it.",
-          "The bias measures it. The input fixes all weights."
+          "Several binary inputs and a list of probabilities",
+          "One text input and a sentence as output",
+          "Several binary inputs and one binary output"
         ],
-        "answer": 0,
-        "why": "Loss measures the error. Backpropagation finds the gradient, which helps the training method update the weights. Nonlinear activations help a network learn more complex rules.",
-        "source": "X"
+        "answer": 2,
+        "why": "Each input can be 0 or 1. One threshold test produces one bit, even when there are many inputs.",
+        "source": "S.11"
       },
       {
         "type": "order",
@@ -2324,27 +2320,28 @@ export const original = [
         "source": "*S.11"
       },
       {
-        "type": "tf",
-        "title": "Draw the XOR boundary",
-        "prompt": "Can one straight line separate the two XOR classes?",
+        "type": "choice",
+        "title": "Zoom into the green box",
+        "prompt": "What does the green outline on the network diagram enlarge?",
         "visual": {
           "icons": [
             "grid",
-            "chip"
+            "search"
           ],
           "labels": [
-            "Four XOR inputs",
-            "One boundary"
+            "Network",
+            "Magnified view"
           ],
-          "kind": "xor"
+          "kind": "flow"
         },
         "items": [
-          "True",
-          "False"
+          "One artificial neuron with its weighted inputs and step function",
+          "All three hidden layers as one input wire",
+          "A copy of the entire network"
         ],
-        "answer": 1,
-        "why": "The two 1s are in opposite corners. No straight line can split them from both 0s. One perceptron can model AND or OR, while a network with more layers can model XOR.",
-        "source": "X"
+        "answer": 0,
+        "why": "The diagram shows a network with three hidden layers. The green line singles out one unit to explain its decision.",
+        "source": "S.11"
       },
       {
         "type": "choice",
@@ -2373,105 +2370,179 @@ export const original = [
       },
       {
         "type": "order",
-        "title": "Verify a city request",
-        "prompt": "A resident reports a broken streetlight without an address. Order the successful path in the n8n exercise.",
+        "title": "Follow one active input",
+        "prompt": "Use inputs (1, 0), weights (3, 5), no bias and threshold 2. Arrange the calculation.",
         "visual": {
           "icons": [
-            "phone",
-            "city"
+            "sliders",
+            "chart"
           ],
           "labels": [
-            "Message",
-            "Ticket"
+            "Two switches",
+            "Threshold 2"
           ],
           "kind": "flow"
         },
         "items": [
-          "Ask for the missing address",
-          "Separate the house number and normalise the street",
-          "Verify the address within Al-Khalil",
-          "Register the verified request with a unique ticket ID",
-          "Send confirmation with the ID and category"
+          "Form the products 1 × 3 and 0 × 5",
+          "Add 3 and 0 to get 3",
+          "Compare 3 with 2",
+          "Return 1"
         ],
         "answer": null,
-        "why": "A missing address requires a follow-up. If verification fails, explain the failure and leave the request unregistered.",
-        "source": "N.2-3",
+        "why": "The larger weight contributes nothing when its input is off. The active signal alone exceeds 2.",
+        "source": "*S.11",
         "caseStudy": true
       },
       {
         "type": "drop",
-        "title": "Route an outage report",
-        "prompt": "A city team needs help during an outage. Match each specialist with its task in the project example.",
+        "title": "Test the four input pairs",
+        "prompt": "Weights are (3, 1) with no bias. Match each input pair to its weighted sum before the step.",
         "visual": {
           "icons": [
-            "city",
-            "branch"
+            "grid",
+            "sliders"
           ],
           "labels": [
-            "City services",
-            "Agent network"
+            "Input pairs",
+            "Weighted sums"
           ],
           "kind": "flow"
         },
         "items": [
           [
-            "Citizen services",
-            "Register and classify the complaint"
+            "(0, 0)",
+            "0"
           ],
           [
-            "Grid monitoring",
-            "Identify affected areas from grid conditions"
+            "(0, 1)",
+            "1"
           ],
           [
-            "Route optimisation",
-            "Suggest suitable routes"
+            "(1, 0)",
+            "3"
           ],
           [
-            "Repair dispatch",
-            "Organise a crew and track repairs"
+            "(1, 1)",
+            "4"
           ]
         ],
         "answer": null,
-        "why": "A coordination agent passes requests between modules. The network view shows which agent sent information and which task was delegated.",
-        "source": "P.7 P.11",
+        "why": "The first bit adds 3 when on and the second adds 1. With both on the sum is 4, although the final output can only be 0 or 1.",
+        "source": "*S.11",
+        "caseStudy": true
+      },
+      {
+        "type": "choice",
+        "title": "The input that stays on",
+        "prompt": "Both variable inputs are 0. The constant input 1 has weight w₀ = 0.5. The threshold is 0. What happens?",
+        "visual": {
+          "icons": [
+            "bolt",
+            "chip"
+          ],
+          "labels": [
+            "Fixed input",
+            "Binary output"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          "The sum is 0 and the output is 0",
+          "The output is 0.5",
+          "The sum is 0.5 and the output is 1"
+        ],
+        "answer": 2,
+        "why": "The diagram includes a constant input. Its contribution is 1 × 0.5 even when all other inputs are off. The step returns 1.",
+        "source": "*S.11",
+        "caseStudy": true
+      },
+      {
+        "type": "choice",
+        "title": "Flip just one bit",
+        "prompt": "Start at (1, 1) with weights (3, −2), no bias and threshold 2. Which single change turns the output from 0 to 1?",
+        "visual": {
+          "icons": [
+            "sliders",
+            "bolt"
+          ],
+          "labels": [
+            "Starting sum 1",
+            "Target above 2"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          "Switch off the second input",
+          "Switch off the first input",
+          "Swap the two input values"
+        ],
+        "answer": 0,
+        "why": "The starting sum is 1. Switching off the negative contribution leaves 3, which exceeds 2. Swapping two ones changes nothing.",
+        "source": "*S.11",
+        "caseStudy": true
+      },
+      {
+        "type": "choice",
+        "title": "Calibrate a threshold",
+        "prompt": "A sum of 3 must return 0 and a sum of 4 must return 1. Which threshold works with the slide’s strict rule?",
+        "visual": {
+          "icons": [
+            "chart",
+            "sliders"
+          ],
+          "labels": [
+            "Two trials",
+            "One threshold"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": 1,
+        "why": "At threshold 3, equality keeps the first case off and 4 turns the second on. A threshold of 2 turns both on. A threshold of 4 turns both off.",
+        "source": "*S.11",
         "caseStudy": true
       }
     ],
     "examples": [
       [
-        "Study calendar agent",
-        "clock",
-        "The agent reads free slots, picks a good slot and adds the study session if it has permission."
+        "Seeing a cat",
+        "cat",
+        "The picture starts with sight and ends with the spoken word. The perceptron borrows the simpler idea of signals leading to one decision."
       ],
       [
-        "Five robot vacuum agents",
-        "robot",
-        "A vacuum can turn by rule, keep a map, plan for a goal, balance costs and benefits, or learn from what happened."
+        "An electrical signal",
+        "bolt",
+        "Sensory information reaches biological neurons through electrical impulses. Numbers represent signals in the mathematical model."
       ],
       [
-        "Sensor and actuator",
-        "robot",
-        "A camera can sense the world. A motor moves the robot. A model may help choose what it should do."
+        "Many inputs, one output",
+        "grid",
+        "Each original input can be 0 or 1. The neuron combines them into a single binary result."
       ],
       [
-        "From brain to perceptron",
+        "Frank Rosenblatt",
         "brain",
-        "The slide compares a brain seeing a cat with a training model. Frank Rosenblatt's idea takes inputs, gives them weights and makes a binary choice."
+        "Rosenblatt proposed a simple artificial neuron inspired by how the brain learns and makes decisions."
       ],
       [
-        "Inputs to a neural network",
+        "Inside the green frame",
         "chip",
-        "Data moves from input through weighted links, often across hidden layers, to the output. Training uses error to improve the weights."
+        "The upper diagram shows an input layer, three hidden layers and an output layer. The zoom explains one unit."
       ],
       [
-        "Perceptron AND example",
+        "Two switches",
         "grid",
-        "With weights (1, 1), bias −1.5 and a rule of z > 0, (1, 1) gives 1 and the other inputs give 0."
+        "With weights (1, 1) and threshold 1.5, only two active inputs produce 1. One active input gives a sum of just 1."
       ],
       [
-        "Why XOR needs more",
-        "grid",
-        "XOR has equal outputs at opposite corners. A single line cannot split the groups. More layers can model it."
+        "One silent input",
+        "sliders",
+        "If x₂ = 0 then even a weight of 9 adds nothing. Its contribution is 0 × 9."
       ],
       [
         "New practice · Second input",
@@ -2479,14 +2550,29 @@ export const original = [
         "Use the practice weights (2, −1) and bias −0.5. For input (0, 1), z is −1.5, so the output is 0 under the stated rule."
       ],
       [
-        "n8n and city reports",
-        "phone",
-        "Extract details, ask for any missing address, normalise and verify it in Al-Khalil. Register valid requests and alert the operator for urgent cases."
+        "The constant 1",
+        "tag",
+        "The top wire carries 1. Multiplying by w₀ adds that fixed amount to the sum. This is the bias."
       ],
       [
-        "A multi-agent city",
-        "city",
-        "A citizen services agent classifies a report. A coordinator delegates work to grid, transport or repair specialists. The network shows the handoffs."
+        "Equality matters",
+        "chart",
+        "If the sum and the threshold are both 2, the strict comparison fails. The output is 0."
+      ],
+      [
+        "A negative contribution",
+        "sliders",
+        "An active input weighted −2 lowers a sum of 3 to 1. At threshold 2, that changes the output to 0."
+      ],
+      [
+        "Same sum, new threshold",
+        "bolt",
+        "Keep the sum at 4. A threshold of 3 yields 1. Raising the threshold to 4 yields 0."
+      ],
+      [
+        "From a sum to a bit",
+        "grid",
+        "Inputs (1, 1) with weights (4, 2) give a sum of 6. With no bias and threshold 5, the output is just 1."
       ]
     ],
     "lesson": {
@@ -2496,36 +2582,41 @@ export const original = [
         3,
         4
       ],
-      "title": "A robot makes one decision",
-      "setup": "A robot vacuum sees a wall. Its sensor reports the wall, and the robot turns.",
-      "reveal": "The sensor observes. A rule helps the robot decide. The motor acts. A perceptron also takes inputs and makes a simple 0-or-1 choice.",
+      "title": "When does a neuron fire?",
+      "setup": "You see a cat and say “cat”. In the slide, Frank Rosenblatt’s perceptron models one small part of that process, a yes-or-no decision.",
+      "reveal": "Give two signals weights 2 and 1. Use a threshold of 2. The first signal alone reaches 2. Turn both on and the sum reaches 3, so the output switches to 1.",
       "visual": {
         "icons": [
-          "robot",
+          "cat",
+          "brain",
           "chip"
         ],
         "labels": [
-          "Sensor and motor",
-          "Simple choice"
+          "See a cat",
+          "Process signals",
+          "Binary decision"
         ],
         "kind": "flow"
       },
-      "recap": "Agents observe, decide and act. A perceptron weighs inputs and uses a threshold to give 0 or 1.",
+      "recap": "Each input contributes its value times its weight. On slide 11, only a sum strictly above the threshold produces 1.",
       "bridge": "Next, see how a transformer uses context to choose the next token."
     },
     "exampleSources": [
-      "X",
-      "X",
-      "X",
       "S.11",
-      "S.11 X",
+      "S.11",
+      "S.11",
+      "S.11",
+      "S.11",
       "*S.11",
-      "X",
       "*S.11",
-      "N.1-3",
-      "P.7 P.11"
+      "*S.11",
+      "S.11",
+      "*S.11",
+      "*S.11",
+      "*S.11",
+      "*S.11"
     ],
-    "reading": "S.11 N.1-3 P.7 P.11 X"
+    "reading": "S.11"
   },
   {
     "name": "Transformer Workshop",
@@ -2533,11 +2624,11 @@ export const original = [
     "icon": "chip",
     "goal": "Follow how a language model builds and checks a reply.",
     "notes": [
-      "Generative AI creates new content. A large language model learns patterns from text and writes by predicting the next token, then repeating.",
-      "Tokenisation splits text. Embeddings turn tokens into lists of numbers. Position tells the model where tokens are.",
-      "Self-attention links each token with useful context. Query asks, key helps find a match, and value carries the information.",
-      "A fluent reply can invent facts. Grounding checks evidence. RLHF uses human feedback to guide behaviour.",
-      "The reading covers context, decoding and verification. The detailed attention calculations and variants are extra practice."
+      "A generative model can create text, images or code. Language models learn patterns in large collections of text.",
+      "A transformer can process many positions in parallel during training. A recurrent network reads a sequence step by step.",
+      "Tokens can be parts of words. Embeddings are learned lists of numbers. Position and self-attention help capture order and context.",
+      "A language model scores possible next tokens. Greedy search takes the current favourite. Beam search keeps several paths.",
+      "A fluent answer may invent sources. Grounding links claims to evidence. Human feedback (RLHF) helps guide behaviour."
     ],
     "questions": [
       {
@@ -2562,7 +2653,7 @@ export const original = [
         ],
         "answer": null,
         "why": "A token can be a word or part of one. An embedding is a list of learned numbers. Position and nearby words help the model tell a river bank from a bank loan.",
-        "source": "G.11"
+        "source": "F.tokens F.context"
       },
       {
         "type": "choice",
@@ -2586,124 +2677,128 @@ export const original = [
         ],
         "answer": 0,
         "why": "Self-attention uses words around a token to help find its meaning. Rates point to money. Hearing about a topic can point to curiosity.",
-        "source": "F G.11"
+        "source": "F.context"
       },
       {
         "type": "match",
-        "title": "Route the attention clues",
-        "prompt": "Match each part of attention to its role.",
+        "title": "Follow a token",
+        "prompt": "Match the parts of a transformer’s input to the clues they provide.",
         "visual": {
           "icons": [
-            "search",
-            "tag",
-            "receipt"
-          ],
-          "labels": [
-            "Query",
-            "Key",
-            "Value"
-          ],
-          "kind": "flow"
-        },
-        "items": [
-          [
-            "Query",
-            "The information a token is looking for"
-          ],
-          [
-            "Key",
-            "Helps score how well a token matches the query"
-          ],
-          [
-            "Value",
-            "The information we combine using the attention weights"
-          ]
-        ],
-        "answer": null,
-        "why": "Compare a query with the keys. Use the scores to make weights, then combine the values.",
-        "source": "X"
-      },
-      {
-        "type": "order",
-        "title": "Run attention",
-        "prompt": "Put the four attention steps in order.",
-        "visual": {
-          "icons": [
-            "chip",
-            "chart"
-          ],
-          "labels": [
-            "Attention scores",
-            "Weighted information"
-          ],
-          "kind": "flow"
-        },
-        "items": [
-          "Compare the query with the keys",
-          "Scale the scores",
-          "Use softmax to get weights that sum to 1",
-          "Add the values after multiplying by their weights"
-        ],
-        "answer": null,
-        "why": "The scores are scaled by the square root of the key size. Softmax makes weights. The weighted values give the result.",
-        "source": "X"
-      },
-      {
-        "type": "choice",
-        "title": "Combine two values",
-        "prompt": "The attention weights are 0.75 and 0.25. The matching values are 8 and 4. What is the result?",
-        "visual": {
-          "icons": [
-            "sliders",
+            "book",
+            "grid",
             "chip"
           ],
           "labels": [
-            "Weights and values",
-            "Combined result"
+            "Prompt",
+            "Numbers",
+            "Context"
           ],
           "kind": "flow"
         },
         "items": [
-          "6",
-          "7",
-          "12"
+          [
+            "Token",
+            "A piece of text, sometimes part of a word"
+          ],
+          [
+            "Embedding",
+            "A learned list of numbers"
+          ],
+          [
+            "Position",
+            "Where the piece occurs in the sequence"
+          ],
+          [
+            "Self-attention",
+            "Which other pieces matter to its meaning"
+          ]
         ],
-        "answer": 1,
-        "why": "Multiply each value by its weight, then add: 0.75 × 8 + 0.25 × 4 = 7.",
-        "source": "X"
+        "answer": null,
+        "why": "A model needs both the order of the pieces and their relationships. Attention can use clues far from a token.",
+        "source": "F.tokens F.context"
       },
       {
-        "type": "drop",
-        "title": "Choose the attention mode",
-        "prompt": "Place each use under the right attention mode.",
+        "type": "order",
+        "title": "Generate one more token",
+        "prompt": "A model has read the prompt. Order one round of greedy generation and the start of the next.",
         "visual": {
           "icons": [
             "receipt",
             "branch"
           ],
           "labels": [
-            "Token positions",
-            "Attention links"
+            "Current text",
+            "Next token"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          "Score possible next tokens",
+          "Select the highest-scoring token",
+          "Append it to the current text",
+          "Predict again using the longer text"
+        ],
+        "answer": null,
+        "why": "The written token becomes part of the context for the next prediction. A different choice can change the rest of the reply.",
+        "source": "F.decoding"
+      },
+      {
+        "type": "choice",
+        "title": "Compare two paths",
+        "prompt": "A starts at 60% and B at 40%. Their best next tokens have chances of 50% and 90% respectively. Multiply along each path. Which wins after two tokens if both paths are kept?",
+        "visual": {
+          "icons": [
+            "branch",
+            "chart"
+          ],
+          "labels": [
+            "Two starts",
+            "Two-token scores"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          "A at 60%",
+          "B at 36%",
+          "A at 30%"
+        ],
+        "answer": 1,
+        "why": "A scores 0.60 × 0.50 = 0.30. B scores 0.40 × 0.90 = 0.36. Greedy would start with A. Keeping both reveals B’s stronger continuation.",
+        "source": "*F.decoding"
+      },
+      {
+        "type": "drop",
+        "title": "Resolve the pronoun",
+        "prompt": "A dog noses a bone. A child watches from the gate. Match each new sentence to the most likely referent of its pronoun.",
+        "visual": {
+          "icons": [
+            "book",
+            "search"
+          ],
+          "labels": [
+            "Earlier nouns",
+            "Later clues"
           ],
           "kind": "flow"
         },
         "items": [
           [
-            "Self-attention",
-            "Queries, keys and values come from the same sequence"
+            "Dog",
+            "It began to bark."
           ],
           [
-            "Cross-attention",
-            "Queries come from one sequence. Keys and values come from another"
+            "Bone",
+            "It was buried under the soil and chewed at both ends."
           ],
           [
-            "Causal self-attention",
-            "A token can use earlier tokens but cannot look at later ones"
+            "Child",
+            "She waved to her teacher."
           ]
         ],
         "answer": null,
-        "why": "Attention controls which positions can share information. Multi-head attention can learn several kinds of links in parallel. Feed-forward layers process each position.",
-        "source": "X"
+        "why": "Words like “bark” point back to an earlier noun. Self-attention can connect clues across sentence boundaries.",
+        "source": "*F.context"
       },
       {
         "type": "match",
@@ -2736,7 +2831,7 @@ export const original = [
         ],
         "answer": null,
         "why": "Greedy keeps one path. Beam keeps several candidates. Both use the model's next-token scores. In the FT example, the paths describe the Financial Times in different ways, so the whole phrase matters.",
-        "source": "F G.12"
+        "source": "F.decoding"
       },
       {
         "type": "tf",
@@ -2758,8 +2853,8 @@ export const original = [
           "False"
         ],
         "answer": 0,
-        "why": "A made-up reference is a hallucination. Smooth language does not prove that a source is real.",
-        "source": "G.12"
+        "why": "A made-up reference is a hallucination. A model can predict a likely sequence of words without verifying that the source exists.",
+        "source": "F.checks"
       },
       {
         "type": "choice",
@@ -2783,7 +2878,7 @@ export const original = [
         ],
         "answer": 0,
         "why": "Grounding checks that the source exists and backs the claim. RLHF uses human feedback to improve the model's behaviour.",
-        "source": "G.12"
+        "source": "F.checks"
       },
       {
         "type": "choice",
@@ -2807,7 +2902,7 @@ export const original = [
         ],
         "answer": 1,
         "why": "A transformer can train across positions in parallel. During autoregressive generation the next prediction depends on the continuation already chosen.",
-        "source": "G.11 F",
+        "source": "*F.training F.decoding",
         "caseStudy": true
       },
       {
@@ -2841,7 +2936,145 @@ export const original = [
         ],
         "answer": null,
         "why": "Preference feedback can shape behaviour. A preferred answer can still contain a false claim, so inspect the evidence for that specific claim.",
-        "source": "*G.12",
+        "source": "*F.checks",
+        "caseStudy": true
+      },
+      {
+        "type": "choice",
+        "title": "Count the pieces",
+        "prompt": "A toy tokenizer shows [re] [play] [ing] [now]. How many tokens does this model receive for “replaying now”?",
+        "visual": {
+          "icons": [
+            "receipt",
+            "grid"
+          ],
+          "labels": [
+            "Two words",
+            "Bracketed pieces"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": 2,
+        "why": "Each bracketed piece is one token. This example splits one word into three pieces. Another tokenizer could split it differently.",
+        "source": "*F.tokens",
+        "caseStudy": true
+      },
+      {
+        "type": "choice",
+        "title": "Read a word map",
+        "prompt": "The FT graphic places “sea” near “ocean” after reducing many dimensions to two. What does that suggest?",
+        "visual": {
+          "icons": [
+            "globe",
+            "grid"
+          ],
+          "labels": [
+            "Word use",
+            "2D view"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          "The words often occur in similar contexts",
+          "Every phrase allows the two words to swap",
+          "The model stores exactly two numbers per word"
+        ],
+        "answer": 0,
+        "why": "The map compresses many values for display. Similar contexts bring words close, but an idiom may still require one particular word.",
+        "source": "F.tokens",
+        "caseStudy": true
+      },
+      {
+        "type": "choice",
+        "title": "Swap the roles",
+        "prompt": "“Maya helps Sami” becomes “Sami helps Maya”. The same words occur once each. Which clue changed?",
+        "visual": {
+          "icons": [
+            "book",
+            "branch"
+          ],
+          "labels": [
+            "Maya helps Sami",
+            "Sami helps Maya"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          "The number of tokens in the given three-word split",
+          "The positions of the two names",
+          "The spelling of the verb"
+        ],
+        "answer": 1,
+        "why": "Order helps distinguish the helper from the person receiving help. A count of isolated words misses the difference.",
+        "source": "*F.context",
+        "caseStudy": true
+      },
+      {
+        "type": "match",
+        "title": "What changes at work?",
+        "prompt": "A publisher tests a generative tool. Match each observation to the issue it illustrates.",
+        "visual": {
+          "icons": [
+            "people",
+            "chip"
+          ],
+          "labels": [
+            "Publishing team",
+            "Generative tool"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          [
+            "Productivity",
+            "An editor drafts a summary in half the usual time"
+          ],
+          [
+            "Automation risk",
+            "Staff wonder if software will take over routine tasks"
+          ],
+          [
+            "Training rights",
+            "Authors ask whether their work was used with permission"
+          ],
+          [
+            "Generation",
+            "A prompt produces a new illustration"
+          ]
+        ],
+        "answer": null,
+        "why": "Creating new material can save time, change tasks and raise questions about the training collection. These are separate issues.",
+        "source": "*F.uses F.training",
+        "caseStudy": true
+      },
+      {
+        "type": "choice",
+        "title": "Choose the museum caption",
+        "prompt": "Which caption explains the 2017 breakthrough in the reading?",
+        "visual": {
+          "icons": [
+            "clock",
+            "chip"
+          ],
+          "labels": [
+            "2017",
+            "Training"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          "A recurrent network introduced parallel processing of all positions",
+          "Researchers invented the first binary artificial neuron",
+          "Google researchers introduced a transformer that can process many positions together"
+        ],
+        "answer": 2,
+        "why": "Eight researchers presented the transformer in 2017. Processing positions in parallel made training more efficient than sequential recurrent processing.",
+        "source": "*F.training",
         "caseStudy": true
       }
     ],
@@ -2859,7 +3092,7 @@ export const original = [
       [
         "Embeddings as features",
         "city",
-        "The FT uses features of a house to explain a list of numbers. It then plots word groups such as transport to show which words can be close."
+        "A house has features such as location and size. A word has a learned vector. In the FT example, words occurring near “work” in training texts help shape its vector."
       ],
       [
         "Two meanings of interest",
@@ -2882,14 +3115,14 @@ export const original = [
         "A crane lifting a steel beam is a machine. A crane spreading its wings is a bird. The surrounding words change the reading."
       ],
       [
-        "Query, key and value",
-        "search",
-        "A query looks for a kind of information. Keys help match it. Values carry the content that gets combined."
+        "Sea and ocean",
+        "globe",
+        "These words often appear in similar contexts. Being close on a word map does not make them interchangeable in every expression."
       ],
       [
-        "A weighted attention result",
-        "chart",
-        "In this exercise the values are 8 and 4 with weights 0.75 and 0.25. Multiply each pair and add to get 7."
+        "The 2017 paper",
+        "clock",
+        "Eight researchers at Google presented the transformer in June 2017. Parallel processing helped scale up training."
       ],
       [
         "Greedy and beam search",
@@ -2904,12 +3137,12 @@ export const original = [
       [
         "Fluent but made-up sources",
         "receipt",
-        "The FT gives examples of missing news links, invented research references, wrong authors and errors in biographies."
+        "A lawyer filed a brief containing invented cases. The FT also describes fabricated links, incorrect authors and errors in biographies."
       ],
       [
         "Grounded checks and human feedback",
         "shield",
-        "Grounding links an answer to evidence that can be checked. RLHF uses human feedback to guide the model's behaviour."
+        "Grounding connects claims to verifiable sources. Reinforcement learning from human feedback (RLHF) uses people’s evaluations to guide training."
       ],
       [
         "New practice · Check a book citation",
@@ -2920,6 +3153,21 @@ export const original = [
         "RNN and transformer",
         "chip",
         "A recurrent network processes the sequence step by step. A transformer can train on many positions in parallel, while autoregressive generation still adds one token at a time."
+      ],
+      [
+        "Two steps ahead",
+        "branch",
+        "If a first token scores 70% and a continuation scores 20% given that token, the two-token path scores 14% in this exercise."
+      ],
+      [
+        "Productivity and rights",
+        "people",
+        "Drafting text may save time. The article also raises job automation and the use of authors’ work to train models."
+      ],
+      [
+        "Why the chart is flat",
+        "chart",
+        "The illustration reduces hundreds of numbers to two coordinates so we can see clusters. Individual learned numbers can be hard to interpret."
       ]
     ],
     "lesson": {
@@ -2947,23 +3195,26 @@ export const original = [
       "bridge": "Use Review to try any challenge you missed."
     },
     "exampleSources": [
-      "F",
-      "F G.11",
-      "F",
-      "F G.11",
-      "F",
-      "*G.11",
-      "G.11",
-      "X",
-      "X",
-      "G.12",
-      "F",
-      "F",
-      "G.12",
-      "*G.12",
-      "G.11 F"
+      "F.uses",
+      "F.tokens",
+      "F.tokens",
+      "F.context",
+      "F.context",
+      "*F.context",
+      "*F.context",
+      "F.tokens",
+      "F.training",
+      "F.decoding",
+      "F.decoding",
+      "F.checks",
+      "F.checks",
+      "*F.checks",
+      "F.training F.decoding",
+      "*F.decoding",
+      "F.uses F.training",
+      "F.tokens"
     ],
-    "reading": "F G.11-12 X"
+    "reading": "F.training F.tokens F.context F.decoding F.checks F.uses"
   }
 ];
 
@@ -4114,7 +4365,7 @@ export const translations = {
         "setup": "تبنّي الذكاء الاصطناعي ممكن يكون مرتفع أو منخفض، وقواعد الخصوصية ممكن تكون صارمة أو مرنة. العاملان مستقلّان.",
         "reveal": "ادمج العاملين لأربعة عوالم. درّب الموظفين على حماية البيانات بكل الحالات. راقب قواعد الطلاب لتعرف أي عالم عم يتشكّل.",
         "recap": "خطّط بالآفاق عبر الزمن. اختبر المجهول بشبكة ٢ × ٢ واختار إجراءات تنفع بعدّة عوالم.",
-        "bridge": "هلق شوف كيف نظام الذكاء الاصطناعي بيلاحظ وبيقرّر وبيتصرف."
+        "bridge": "كيف تتّخذ خلية عصبية اصطناعية واحدة قرارًا؟"
       },
       "examples": [
         [
@@ -4404,134 +4655,145 @@ export const translations = {
       ]
     },
     {
-      "name": "الوكلاء والشبكات العصبية",
-      "short": "وكلاء الذكاء الاصطناعي",
-      "goal": "تتبّع تصرّفات الوكيل واحسب ناتج الشبكة.",
+      "name": "الخلية الاصطناعية (Perceptron)",
+      "short": "الـPerceptron",
+      "goal": "توقّع القرار الثنائي من المدخلات والأوزان والعتبة.",
       "notes": [
-        "الوكيل بيلاحظ وبيقرّر وبيتصرف. المستشعر بقرأ العالم والمشغِّل بغيّره.",
-        "الأنواع تشمل ردّ الفعل والنموذج والهدف والمنفعة والتعلّم.",
-        "الشبكة العصبية بتمرّر المدخلات عبر روابط موزونة. الخسارة بتقيس الخطأ والانتشار العكسي بيساعد بتحديث الأوزان.",
-        "الـPerceptron بجمع المدخلات الموزونة والانحياز. العتبة تعطي ٠ أو ١. خط واحد ما بفصل XOR.",
-        "الشريحة 11 بتشترط تجاوز العتبة. مشروع المدينة بيوضّح توزيع العمل بين الوكلاء. أنواع الوكلاء والانتشار العكسي وXOR تدريب إضافي."
+        "تستقبل الخلايا العصبية إشارات كهربائية. استلهم الـPerceptron هذه الفكرة في نموذج رياضي بسيط.",
+        "للنموذج الأصلي عدة مدخلات ثنائية ومخرج ثنائي واحد.",
+        "نضرب كل مدخل بوزنه ثم نجمع النواتج. المدخل الثابت 1 يضيف الوزن w₀ ويسمّى الانحياز.",
+        "تعطي دالة الخطوة 1 عندما يتجاوز المجموع العتبة. عند المساواة تعطي 0.",
+        "المربع الأخضر يكبّر خلية واحدة من الشبكة. الطبقات المخفية الثلاث تخصّ الشبكة المرسومة."
       ],
       "lesson": {
         "chapter": "الفصل ٦ · الجزء ١",
-        "title": "روبوت بيتّخذ قرارًا واحدًا",
-        "setup": "مكنسة روبوت بتشوف حيط. المستشعر بيبلّغ عن الحيط، والروبوت بيلفّ.",
-        "reveal": "المستشعر بيلاحظ، والقاعدة بتساعد بالقرار، والمحرك بينفّذ الحركة. الـPerceptron كمان بياخد مدخلات وبيختار ٠ أو ١.",
-        "recap": "الوكيل بيلاحظ وبيقرّر وبيتصرف. الـPerceptron بيوزن المدخلات وبيستخدم العتبة ليعطي ٠ أو ١.",
+        "title": "متى تنشط الخلية؟",
+        "setup": "ترى قطة وتقول «قطة». يحاكي نموذج فرانك روزنبلات جانبًا بسيطًا من هذه العملية، وهو اتّخاذ قرار بنعم أو لا.",
+        "reveal": "لنفترض أن وزني الإشارتين 2 و1 والعتبة 2. تفعيل الإشارة الأولى وحدها يوصلنا للعتبة. عند تفعيل الاثنتين يصبح المجموع 3 فيتغيّر الناتج إلى 1.",
+        "recap": "نضرب كل مدخل بوزنه ثم نجمع. حسب الشريحة 11 يكون الناتج 1 فقط إذا تجاوز المجموع العتبة.",
         "bridge": "شوف كيف الـTransformer بستخدم السياق حتى يختار الوحدة التالية."
       },
       "examples": [
         [
-          "وكيل تقويم الدراسة",
-          "clock",
-          "بيقرأ الأوقات الفاضية، بختار وقتًا مناسبًا، وبضيف الجلسة إذا إله صلاحية."
+          "رؤية القطة",
+          "cat",
+          "يبدأ الرسم بالرؤية وينتهي بنطق الكلمة. يأخذ النموذج فكرة أبسط وهي تحوّل الإشارات إلى قرار واحد."
         ],
         [
-          "خمسة وكلاء للمكنسة",
-          "robot",
-          "المكنسة ممكن تتصرّف بقاعدة، تحفظ خريطة، تخطّط لهدف، توازن منفعة، أو تتعلّم من التجربة."
+          "إشارة كهربائية",
+          "bolt",
+          "تصل المعلومات الحسية إلى الخلايا العصبية بنبضات كهربائية. تمثّل الأرقام الإشارات في النموذج الرياضي."
         ],
         [
-          "المستشعر والمشغِّل",
-          "robot",
-          "الكاميرا بترصد العالم. المحرّك بينفّذ الحركة، والنموذج ممكن يساعد بالاختيار."
+          "مدخلات عديدة ومخرج واحد",
+          "grid",
+          "كل مدخل في النموذج الأصلي يأخذ 0 أو 1. تجمعها الخلية لتعطي نتيجة ثنائية واحدة."
         ],
         [
-          "من الدماغ للـPerceptron",
+          "فرانك روزنبلات",
           "brain",
-          "الشريحة بتقارن رؤية القط بالنموذج. فكرة روزنبلات بتعطي أوزانًا للمدخلات حتى تنتج قرارًا ثنائيًا."
+          "اقترح روزنبلات خلية اصطناعية بسيطة مستوحاة من قدرة الدماغ على التعلم واتخاذ القرارات."
         ],
         [
-          "مدخلات الشبكة العصبية",
+          "داخل الإطار الأخضر",
           "chip",
-          "البيانات بتمرّ عبر روابط موزونة وطبقات مخفية حتى توصل للناتج. التدريب بستخدم الخطأ لتحسين الأوزان."
+          "يظهر في أعلى الرسم مدخلات وثلاث طبقات مخفية وطبقة إخراج. يشرح التكبير خلية واحدة."
         ],
         [
-          "مثال AND بالـPerceptron",
+          "مفتاحان",
           "grid",
-          "مع وزنَيْ ١ وانحياز −1.5 وعتبة z > 0، المدخل (1, 1) بعطي 1 والباقي 0."
+          "عند الأوزان ‎(1, 1)‎ وعتبة 1.5، نحصل على 1 بتفعيل المدخلين معًا فقط. مدخل واحد يعطي مجموع 1."
         ],
         [
-          "ليش XOR بحتاج أكثر؟",
-          "grid",
-          "نواتج XOR المتساوية بزاويتين متقابلتين. خط واحد ما بفصلها، وشبكة بعدّة طبقات بتقدر تمثّلها."
+          "مدخل غير مفعّل",
+          "sliders",
+          "عندما يكون ‎x₂ = 0‎ حتى الوزن 9 لا يضيف شيئًا. مساهمته ‎0 × 9‎."
         ],
         [
           "تطبيق جديد · مدخل ثاني",
           "sliders",
-          "استخدم الأوزان (2, −1) والانحياز −0.5. للمدخل (0, 1) يكون z = −1.5 والناتج 0."
+          "استخدم الأوزان ‎(2, −1)‎ والانحياز ‎−0.5‎. للمدخل ‎(0, 1)‎ يكون ‎z = −1.5‎ والناتج 0 عند عتبة صفر."
         ],
         [
-          "بلاغات المدينة في n8n",
-          "phone",
-          "استخرج التفاصيل واطلب العنوان الناقص. وحّد صيغته وتحقّق منه بالخليل. سجّل الطلبات الصالحة ونبّه المشغّل للحالات العاجلة."
+          "الثابت 1",
+          "tag",
+          "يحمل السلك العلوي القيمة 1. ضربها في w₀ يضيف مقدارًا ثابتًا إلى المجموع، ويُسمّى الانحياز."
         ],
         [
-          "مدينة متعدّدة الوكلاء",
-          "city",
-          "وكيل خدمات المواطنين بصنّف البلاغ ووكيل التنسيق بفوّض العمل لمختصّين بالشبكة أو النقل أو الإصلاح. خريطة الشبكة بتعرض انتقال المهام."
+          "حالة المساواة",
+          "chart",
+          "إذا كان المجموع والعتبة كلاهما 2، لم يتجاوز المجموع العتبة. الناتج 0."
+        ],
+        [
+          "مساهمة سالبة",
+          "sliders",
+          "مدخل مفعّل وزنه ‎−2‎ يخفض المجموع من 3 إلى 1. عند عتبة 2 يتغيّر الناتج إلى 0."
+        ],
+        [
+          "المجموع نفسه وعتبة جديدة",
+          "bolt",
+          "ثبّت المجموع عند 4. العتبة 3 تعطي 1، ورفعها إلى 4 يعطي 0."
+        ],
+        [
+          "من المجموع إلى البتّ",
+          "grid",
+          "المدخلات ‎(1, 1)‎ بالأوزان ‎(4, 2)‎ تعطي مجموع 6. دون انحياز وعند عتبة 5 يكون الناتج 1 فقط."
         ]
       ],
       "questions": [
         {
-          "title": "أضِف مهمّة دراسة",
-          "prompt": "مستخدم طلب من وكيل المهام في n8n عبر تيليغرام إضافة مهمّة دراسة. رتّب خطواته.",
-          "why": "المشغّل بوصل الطلب والوكيل بختار الأداة حسب المطلوب. أداة list_task بتعرض المهام المفتوحة، وأداة close_task بتعلّم المهمّة كمكتملة.",
+          "title": "من الرؤية إلى الإشارة",
+          "prompt": "ترى قطة وتقول «قطة». أيّ فكرة في المثال ألهمت تصميم الـPerceptron؟",
+          "why": "تصل الإشارات الحسية إلى الخلايا العصبية كنبضات كهربائية. يبسّط النموذج هذه الفكرة إلى قرار له نتيجتان ممكنتان.",
           "items": [
-            "اقرأ الرسالة الواردة",
-            "اختَر أداة add_task",
-            "أنشئ المهمّة الجديدة بالجدول"
+            "يجب أن تستقبل العين مدخلين فقط",
+            "تستطيع الخلية جمع إشارات واردة لاتخاذ قرار",
+            "تخزّن كل خلية صورة كاملة"
           ],
           "labels": [
-            "تيليغرام",
-            "جدول المهام"
+            "إشارات حسّية",
+            "خلية اصطناعية"
           ]
         },
         {
-          "title": "اختار وكيل المكنسة",
-          "prompt": "طابق نوع الوكيل مع التصرّف الأنسب.",
-          "why": "رد الفعل بيتّبع قاعدة، والنموذج بيحفظ الحالة، والهدف بيوجه الخطة، والمنفعة بتقارن النتائج، والتعلّم بحسّن الأداء بالتجربة.",
+          "title": "اقرأ رسم الخلية",
+          "prompt": "صِل كل رمز من الشريحة 11 بوظيفته.",
+          "why": "يحدد الوزن مساهمة المدخل. تحوّل دالة الخطوة المجموع إلى قرار واحد.",
           "items": [
             [
-              "رد فعل بسيط",
-              "يلفّ إذا المستشعر شاف حيط"
+              "x₁",
+              "مدخل ثنائي"
             ],
             [
-              "مبني على نموذج",
-              "بيحتفظ بخريطة الغرف"
+              "w₁",
+              "وزن المدخل الأول"
             ],
             [
-              "مبني على هدف",
-              "بيخطّط لمسار ينظّف كل الغرف"
+              "Σ",
+              "جمع المساهمات الموزونة"
             ],
             [
-              "مبني على المنفعة",
-              "بيوازن بين طاقة البطارية والمساحة المنظَّفة"
-            ],
-            [
-              "وكيل متعلّم",
-              "بيحسّن اختياراته بعد التغذية الراجعة"
+              "دالة الخطوة",
+              "مقارنة المجموع بالعتبة"
             ]
           ],
           "labels": [
-            "مكنسة روبوت",
-            "الغرف"
+            "المدخلات والأوزان",
+            "قرار واحد"
           ]
         },
         {
-          "title": "افحص دورة التدريب",
-          "prompt": "الشبكة غلطت. شو بقيس الخطأ وشو بيحدّد أثر الأوزان عليه؟",
-          "why": "الانتشار العكسي بحسب التدرّج حتى تساعد طريقة التدريب بتحديث الأوزان. التنشيط غير الخطي بيساعد الشبكة تتعلّم قواعد أعقد.",
+          "title": "اختر التصميم الأصلي",
+          "prompt": "أيّ تصميم يطابق نموذج فرانك روزنبلات الأصلي حسب الشريحة؟",
+          "why": "قيمة كل مدخل 0 أو 1. اختبار العتبة يعطي بتًّا واحدًا مهما كان عدد المدخلات.",
           "items": [
-            "الخسارة بتقيس الخطأ والانتشار العكسي بيحسب أثر الأوزان.",
-            "المخرج بخبّي الخطأ والمستشعر بصلّحه.",
-            "الانحياز بقيس الخطأ والمدخل بصلّح كل الأوزان."
+            "عدة مدخلات ثنائية وقائمة احتمالات",
+            "مدخل نصّي واحد وجملة ناتجة",
+            "عدة مدخلات ثنائية ومخرج ثنائي واحد"
           ],
           "labels": [
-            "شبكة عصبية",
-            "تدريب"
+            "إشارات الدخل",
+            "الخَرْج"
           ]
         },
         {
@@ -4551,12 +4813,12 @@ export const translations = {
         },
         {
           "title": "شغّل الـPerceptron",
-          "prompt": "المدخلات (1, 1)، والأوزان (2, −1)، والانحياز −0.5. الناتج 1 لما z > 0. شو بيرجع؟",
+          "prompt": "المدخلات ‎(1, 1)‎ والأوزان ‎(2, −1)‎ والانحياز ‎−0.5‎. الناتج 1 فقط إذا كان ‎z > 0‎. ما النتيجة؟",
           "why": "اضرب كل مدخل بوزنه واجمع مع الانحياز. ‎2 − 1 − 0.5 = 0.5‎. المجموع بتجاوز الصفر، فالناتج 1.",
           "items": [
-            "z = −0.5، الناتج 0",
-            "z = 0.5، الناتج 1",
-            "z = 1، الناتج 0"
+            "المجموع ‎−0.5‎ والناتج 0",
+            "المجموع ‎0.5‎ والناتج 1",
+            "المجموع 1 والناتج 0"
           ],
           "labels": [
             "المدخلات الموزونة",
@@ -4564,16 +4826,17 @@ export const translations = {
           ]
         },
         {
-          "title": "ارسم حدّ XOR",
-          "prompt": "هل خط مستقيم واحد بفصل فئتَي XOR؟",
-          "why": "النقطتان اللتان نتيجتهما 1 بزاويتين متقابلتين، فما في خط واحد بفصلهما عن الصفرين. Perceptron واحد بقدر يمثّل AND وOR، وشبكة بعدّة طبقات بتمثّل XOR.",
+          "title": "ماذا يكبّر الإطار الأخضر؟",
+          "prompt": "ما الذي يعرضه التكبير الأخضر أسفل رسم الشبكة؟",
+          "why": "تظهر في الشبكة المرسومة ثلاث طبقات مخفية. يختار الخط الأخضر خلية واحدة لتوضيح آلية القرار فيها.",
           "items": [
-            "صح",
-            "خطأ"
+            "خلية اصطناعية واحدة بمدخلاتها الموزونة ودالة الخطوة",
+            "الطبقات المخفية الثلاث على شكل سلك إدخال واحد",
+            "نسخة من الشبكة كاملة"
           ],
           "labels": [
-            "مدخلات XOR الأربعة",
-            "حدّ واحد"
+            "الشبكة",
+            "الجزء المكبّر"
           ]
         },
         {
@@ -4581,9 +4844,9 @@ export const translations = {
           "prompt": "طبّق قاعدة الشريحة 11. المدخلات ‎(1, 1)‎ والأوزان ‎(2, −1)‎ والانحياز ‎−1‎. الناتج 1 فقط إذا ‎z > 0‎. شو بصير؟",
           "why": "‎2 × 1 − 1 × 1 − 1 = 0‎. المساواة ما بتحقّق شرط أكبر من. راجع إشارة المقارنة قبل ما تطبّق دالّة الخطوة.",
           "items": [
-            "‎z = 0‎، الناتج 0",
-            "‎z = 0‎، الناتج 1",
-            "‎z = 1‎، الناتج 1"
+            "المجموع 0 والناتج 0",
+            "المجموع 0 والناتج 1",
+            "المجموع 1 والناتج 1"
           ],
           "labels": [
             "المجموع الموزون",
@@ -4591,46 +4854,87 @@ export const translations = {
           ]
         },
         {
-          "title": "تحقّق من بلاغ بلدي",
-          "prompt": "مواطن بلّغ عن لمبة شارع مطفّية بدون عنوان. رتّب مسار النجاح في تمرين n8n.",
-          "why": "العنوان الناقص بتطلبه من المواطن. إذا فشل التحقّق، وضّح السبب واترك الطلب بدون تسجيل.",
+          "title": "تتبّع مدخلًا فعّالًا",
+          "prompt": "المدخلات ‎(1, 0)‎ والأوزان ‎(3, 5)‎ والعتبة 2 دون انحياز. رتّب خطوات الحساب.",
+          "why": "الوزن الأكبر لا يسهم بشيء عندما يكون مدخله صفرًا. الإشارة الفعالة وحدها تتجاوز 2.",
           "items": [
-            "اطلب العنوان الناقص",
-            "افصل رقم البيت ووحّد صيغة اسم الشارع",
-            "تحقّق من العنوان ضمن الخليل",
-            "سجّل البلاغ المتحقّق منه برقم تذكرة فريد",
-            "أرسل تأكيدًا فيه الرقم والفئة"
+            "احسب ‎1 × 3‎ و‎0 × 5‎",
+            "اجمع 3 و0 لتحصل على 3",
+            "قارن 3 مع 2",
+            "أخرج 1"
           ],
           "labels": [
-            "رسالة",
-            "تذكرة"
+            "مفتاحان",
+            "العتبة 2"
           ]
         },
         {
-          "title": "وجّه بلاغ انقطاع",
-          "prompt": "فريق المدينة بتعامل مع انقطاع كهرباء. طابق كل وكيل مع دوره بمثال المشروع.",
-          "why": "وكيل التنسيق بمرّر الطلبات بين الوحدات. خريطة الشبكة بتبيّن مين أرسل المعلومة وأي مهمّة فوّضها.",
+          "title": "أربع حالات للمفتاحين",
+          "prompt": "الأوزان ‎(3, 1)‎ دون انحياز. صِل كل زوج مدخلات بالمجموع الموزون قبل دالة الخطوة.",
+          "why": "يضيف المدخل الأول 3 عند تفعيله، ويضيف الثاني 1. المجموع عند تفعيلهما 4، ويبقى الناتج النهائي محصورًا في 0 أو 1.",
           "items": [
             [
-              "خدمات المواطنين",
-              "تسجيل الشكوى وتصنيفها"
+              "‎(0, 0)‎",
+              "0"
             ],
             [
-              "مراقبة الشبكة",
-              "تحديد المناطق المتأثّرة من حالة الشبكة"
+              "‎(0, 1)‎",
+              "1"
             ],
             [
-              "تحسين المسار",
-              "اقتراح طرق مناسبة"
+              "‎(1, 0)‎",
+              "3"
             ],
             [
-              "إرسال فرق الصيانة",
-              "تنظيم الفريق ومتابعة الإصلاح"
+              "‎(1, 1)‎",
+              "4"
             ]
           ],
           "labels": [
-            "خدمات المدينة",
-            "شبكة الوكلاء"
+            "أزواج المدخلات",
+            "المجاميع الموزونة"
+          ]
+        },
+        {
+          "title": "المدخل الدائم",
+          "prompt": "المدخلان المتغيّران صفر. وزن المدخل الثابت 1 هو ‎w₀ = 0.5‎. العتبة صفر. ماذا يحدث؟",
+          "why": "يظهر مدخل ثابت في الرسم. مساهمته ‎1 × 0.5‎ حتى عندما تكون بقية المدخلات صفرًا. تعطي دالة الخطوة 1.",
+          "items": [
+            "المجموع 0 والناتج 0",
+            "الناتج 0.5",
+            "المجموع 0.5 والناتج 1"
+          ],
+          "labels": [
+            "مدخل ثابت",
+            "ناتج ثنائي"
+          ]
+        },
+        {
+          "title": "غيّر بتًّا واحدًا",
+          "prompt": "ابدأ من ‎(1, 1)‎ بالأوزان ‎(3, −2)‎ دون انحياز والعتبة 2. أي تغيير يحوّل الناتج من 0 إلى 1؟",
+          "why": "المجموع في البداية 1. إلغاء المساهمة السالبة يترك 3 وهو أكبر من 2. تبادل قيمتين متساويتين لا يغيّر شيئًا.",
+          "items": [
+            "أطفئ المدخل الثاني",
+            "أطفئ المدخل الأول",
+            "بدّل قيمتي المدخلين"
+          ],
+          "labels": [
+            "المجموع الأول 1",
+            "الهدف أكبر من 2"
+          ]
+        },
+        {
+          "title": "اضبط العتبة",
+          "prompt": "نريد ناتج 0 عند مجموع 3 وناتج 1 عند مجموع 4. أي عتبة تحقّق ذلك بقاعدة الشريحة؟",
+          "why": "عند العتبة 3 تُبقي المساواة الحالة الأولى مطفأة، ويتجاوزها 4 فيفعّل الثانية. العتبة 2 تفعّل الاثنتين والعتبة 4 تطفئهما.",
+          "items": [
+            "2",
+            "3",
+            "4"
+          ],
+          "labels": [
+            "محاولتان",
+            "عتبة واحدة"
           ]
         }
       ]
@@ -4640,11 +4944,11 @@ export const translations = {
       "short": "الذكاء اللغوي",
       "goal": "تابع كيف النموذج اللغوي ببني جواب وكيف بنفحصه.",
       "notes": [
-        "الذكاء التوليدي بعمل محتوى جديد. النموذج اللغوي بتعلّم أنماط النص وبيتوقّع الوحدة التالية مرّة بعد مرّة.",
-        "التقطيع بقسّم النص، والتضمين بيمثّل الوحدة بأرقام، والموقع بيدلّ مكانها.",
-        "الانتباه الذاتي بيربط الوحدة بالسياق. الاستعلام بيسأل، المفتاح بيساعد بالمطابقة، والقيمة بتحمل المعلومة.",
-        "الجواب الطليق ممكن يختلق معلومات. الإسناد بفحص الدليل وRLHF بستخدم التغذية البشرية.",
-        "القراءة بتغطّي السياق واختيار الوحدات والتحقّق. تفاصيل حساب الانتباه وأنواعه تدريب إضافي."
+        "يولّد النموذج نصوصًا أو صورًا أو شيفرة. تتعلم النماذج اللغوية الأنماط من كمّيات كبيرة من النصوص.",
+        "يعالج المحوّل (Transformer) مواقع كثيرة بالتوازي أثناء التدريب، بينما تمرّ الشبكة المتكررة على التسلسل خطوة بخطوة.",
+        "قد تكون الوحدة (Token) جزءًا من كلمة. التضمين متجه أعداد متعلَّم. يوضّح الموقع والانتباه الذاتي الترتيب والسياق.",
+        "يقدّر النموذج احتمال كل وحدة تالية. يختار البحث الجشع الأرجح في كل خطوة، ويحتفظ البحث بالحزمة (Beam Search) بعدة مسارات.",
+        "قد يختلق النموذج مصادر. يربط الإسناد (Grounding) الادعاء بدليل. توجّه الملاحظات البشرية (RLHF) سلوك النموذج."
       ],
       "lesson": {
         "chapter": "الفصل ٦ · الجزء ٢",
@@ -4668,7 +4972,7 @@ export const translations = {
         [
           "التضمين كخصائص",
           "city",
-          "قراءة FT بتشبّه أرقام التضمين بخصائص البيت وبتعرض مجموعات كلمات متقاربة مثل المواصلات."
+          "يمكن وصف البيت بسمات مثل الموقع والمساحة. يصف النموذج الكلمة بمتّجه متعلّم. في المقال تسهم الكلمات التي تتكرر بالقرب من work في نصوص التدريب في تشكيل متّجهها."
         ],
         [
           "معنيان لكلمة interest",
@@ -4691,34 +4995,34 @@ export const translations = {
           "لما ترفع crane عارضة فولاذية فهي رافعة، ولما تفرد جناحيها فهي طائر الكركي. الكلمات المحيطة بتغيّر المعنى."
         ],
         [
-          "الاستعلام والمفتاح والقيمة",
-          "search",
-          "الاستعلام يبحث عن معلومات، والمفتاح بيساعد بالمطابقة، والقيمة تحمل المحتوى اللي بنجمعه."
+          "كلمتا sea وocean",
+          "globe",
+          "تتكرر الكلمتان في سياقات متشابهة. تقاربهما في خريطة الكلمات لا يعني إمكان تبديلهما في كل تعبير."
         ],
         [
-          "ناتج انتباه موزون",
-          "chart",
-          "القيمتان 8 و4 والأوزان 0.75 و0.25. اضرب واجمع لتحصل على 7."
+          "ورقة 2017",
+          "clock",
+          "قدّم ثمانية باحثين في Google المحوّل في حزيران 2017. ساعدت المعالجة المتوازية على توسيع نطاق التدريب."
         ],
         [
-          "البحث الجشع والبحث بالحزم",
+          "البحث الجشع والبحث بالحزمة",
           "branch",
-          "الجشع بياخد أعلى وحدة بكل خطوة. البحث بالحزم بقارن عدّة مسارات."
+          "الجشع بياخد أعلى وحدة بكل خطوة. البحث بالحزمة بقارن عدّة مسارات."
         ],
         [
           "إكمال جملة عن FT",
           "branch",
-          "القراءة بتقارن مسارًا عن البودكاست والاقتصاد مع مسار عن جريدة وتاريخ بدايتها. البحث بالحزم بقارن العبارات."
+          "القراءة بتقارن مسارًا عن البودكاست والاقتصاد مع مسار عن جريدة وتاريخ بدايتها. البحث بالحزمة بقارن العبارات."
         ],
         [
-          "مراجع طليقة لكنها مختلقة",
+          "مراجع مقنعة ومختلقة",
           "receipt",
-          "من أمثلة FT روابط إخبارية غير موجودة ومراجع أبحاث مختلقة ومؤلفون خطأ وأخطاء بالسير."
+          "يروي المقال كيف قدّم محامٍ مذكرة تضمّنت قضايا مختلقة. وتشمل الأمثلة روابط غير موجودة ونسبة كتب إلى غير مؤلفيها وأخطاء في السِيَر."
         ],
         [
-          "إسناد الجواب والتغذية البشرية",
+          "إسناد الجواب والملاحظات البشرية",
           "shield",
-          "Grounding بيربط الجواب بدليل قابل للفحص. RLHF بستخدم تفضيلات البشر لتوجيه سلوك النموذج."
+          "يربط الإسناد (Grounding) الادعاء بمصدر يمكن فحصه. يستخدم التعلّم المعزّز بالتغذية الراجعة البشرية (RLHF) تقييمات الناس لتوجيه التدريب."
         ],
         [
           "تطبيق جديد · تحقّق من مرجع كتاب",
@@ -4729,6 +5033,21 @@ export const translations = {
           "الشبكة المتكرّرة والمحوّل",
           "chip",
           "شبكة RNN بتعالج التسلسل خطوة خطوة. المحوّل بتدرّب على مواقع كثيرة بالتوازي، والتوليد المتتابع بضيف وحدة كل مرّة."
+        ],
+        [
+          "خطوتان للأمام",
+          "branch",
+          "إذا كان احتمال الوحدة الأولى 70% واحتمال التتمة بعدها 20%، فاحتمال المسار المكوّن من وحدتين في التمرين 14%."
+        ],
+        [
+          "الإنتاجية والحقوق",
+          "people",
+          "قد توفر كتابة المسودات وقتًا. يناقش المقال أيضًا أتمتة الوظائف واستخدام أعمال المؤلفين لتدريب النماذج."
+        ],
+        [
+          "لماذا نرى بُعدين؟",
+          "chart",
+          "يختزل الرسم مئات الأعداد إلى إحداثيين لرؤية التجمّعات. قد يصعب تحديد معنى كل عدد تعلّمه النموذج بمفرده."
         ]
       ],
       "questions": [
@@ -4761,92 +5080,96 @@ export const translations = {
           ]
         },
         {
-          "title": "طابق أدوار الانتباه",
-          "prompt": "طابق كل جزء من الانتباه مع دوره.",
-          "why": "قارن الاستعلام بالمفاتيح، وحوّل الدرجات لأوزان، وبعدها اجمع القيم الموزونة.",
+          "title": "تتبّع وحدة نصية",
+          "prompt": "صِل كل مفهوم بالدور الذي يؤدّيه في فهم النص.",
+          "why": "يحتاج النموذج إلى الترتيب والعلاقات معًا. قد يستفيد الانتباه من إشارات بعيدة عن الوحدة.",
           "items": [
             [
-              "استعلام (Q)",
-              "المعلومة اللي الوحدة بتبحث عنها"
+              "الوحدة (Token)",
+              "قطعة نص قد تكون جزءًا من كلمة"
             ],
             [
-              "مفتاح (K)",
-              "بيساعد بقياس تطابق الوحدة مع الاستعلام"
+              "التضمين (Embedding)",
+              "قائمة أرقام يتعلّمها النموذج"
             ],
             [
-              "قيمة (V)",
-              "المعلومات اللي بنجمعها باستخدام الأوزان"
+              "الموقع (Position)",
+              "ترتيب القطعة في النص"
+            ],
+            [
+              "الانتباه الذاتي",
+              "أي القطع الأخرى تفيد في تحديد معناها"
             ]
           ],
           "labels": [
-            "استعلام",
-            "مفتاح",
-            "قيمة"
+            "نص",
+            "أرقام",
+            "سياق"
           ]
         },
         {
-          "title": "شغّل الانتباه",
-          "prompt": "رتّب الخطوات الأربع لحساب الانتباه.",
-          "why": "نقسّم الدرجات على الجذر التربيعي لبُعد المفتاح، وSoftmax بيعطي الأوزان. القيم الموزونة بتعطي الناتج.",
+          "title": "ولّد وحدة أخرى",
+          "prompt": "قرأ النموذج الطلب. رتّب دورة من التوليد بالبحث الجشع وبداية الدورة التالية.",
+          "why": "تصبح الوحدة المكتوبة جزءًا من سياق التنبؤ التالي. اختيار مختلف قد يغيّر بقية الإجابة.",
           "items": [
-            "قارن الاستعلام بالمفاتيح",
-            "اضبط مقياس الدرجات",
-            "طبّق Softmax حتى مجموع الأوزان يكون ١",
-            "اضرب القيم بأوزانها واجمعها"
+            "قدّر احتمالات الوحدات التالية",
+            "اختر الوحدة الأعلى احتمالًا",
+            "أضفها إلى نهاية النص",
+            "تنبّأ من جديد باستخدام النص الأطول"
           ],
           "labels": [
-            "درجات الانتباه",
-            "معلومات موزونة"
+            "النص الحالي",
+            "الوحدة التالية"
           ]
         },
         {
-          "title": "اجمع قيمتين",
-          "prompt": "وزنا الانتباه 0.75 و0.25، والقيم المقابلة 8 و4. كم الناتج؟",
-          "why": "اضرب كل قيمة بوزنها واجمع: ‎0.75 × 8 + 0.25 × 4 = 7‎.",
+          "title": "قارن مسارين",
+          "prompt": "يبدأ A باحتمال ‎60%‎ ويبدأ B باحتمال ‎40%‎. احتمال أفضل تتمّة هو ‎50%‎ بعد A و‎90%‎ بعد B. اضرب احتمالي كل مسار. من يفوز بعد وحدتين إذا احتفظنا بالمسارين؟",
+          "why": "نتيجة A هي ‎0.60 × 0.50 = 0.30‎ ونتيجة B هي ‎0.40 × 0.90 = 0.36‎. يبدأ البحث الجشع بـA، والاحتفاظ بالمسارين يكشف تفوّق تتمة B.",
           "items": [
-            "6",
-            "7",
-            "12"
+            "المسار A باحتمال ‎60%‎",
+            "المسار B باحتمال ‎36%‎",
+            "المسار A باحتمال ‎30%‎"
           ],
           "labels": [
-            "الأوزان والقيم",
-            "ناتج الجمع"
+            "بدايتان",
+            "نتيجة وحدتين"
           ]
         },
         {
-          "title": "اختار نوع الانتباه",
-          "prompt": "حطّ كل استعمال تحت نوع الانتباه المناسب.",
-          "why": "الانتباه بيضبط مين بتبادل المعلومة. الرؤوس المتعدّدة بتتعلّم روابط مختلفة بالتوازي، وطبقات التغذية الأمامية بتعالج كل موقع.",
+          "title": "إلى من يعود الضمير؟",
+          "prompt": "كلب يشمّ عظمًا وطفلة تراقب من البوابة. صِل كل جملة بالمرجع الأرجح للضمير فيها.",
+          "why": "كلمة مثل «ينبح» تشير إلى اسم سابق. يمكن للانتباه الذاتي ربط القرائن حتى لو كانت في جمل مختلفة.",
           "items": [
             [
-              "انتباه ذاتي",
-              "الاستعلامات والمفاتيح والقيم من نفس التسلسل"
+              "الكلب",
+              "بدأ ينبح."
             ],
             [
-              "انتباه متقاطع",
-              "الاستعلامات من تسلسل والمفاتيح والقيم من تسلسل ثاني"
+              "العظم",
+              "كان مدفونًا في التراب ومقضومًا من الطرفين."
             ],
             [
-              "انتباه ذاتي سببي",
-              "الوحدة بتشوف اللي قبلها وبتنمنع من رؤية اللي بعدها"
+              "الطفلة",
+              "لوّحت لمعلّمتها."
             ]
           ],
           "labels": [
-            "مواقع الوحدات",
-            "روابط الانتباه"
+            "أسماء سابقة",
+            "قرائن لاحقة"
           ]
         },
         {
-          "title": "اختار طريقة البحث",
+          "title": "اختر طريقة البحث",
           "prompt": "طابق كل نظام مع طريقة اختيار الوحدات.",
-          "why": "البحث الجشع بيحتفظ بمسار واحد والبحث بالحزم بعدّة مسارات. بمثال FT، وصف الصحيفة بيتغيّر حسب المسار، فالجملة كلّها بتهمّ.",
+          "why": "البحث الجشع بيحتفظ بمسار واحد والبحث بالحزمة بعدّة مسارات. بمثال FT، وصف الصحيفة بيتغيّر حسب المسار، فالجملة كلّها بتهمّ.",
           "items": [
             [
               "بحث جشع (Greedy)",
               "اختار الأعلى احتمالًا بكل خطوة"
             ],
             [
-              "بحث بالحزم (Beam)",
+              "بحث بالحزمة (Beam)",
               "احتفظ بعدّة مسارات وقارن كيف بتتطوّر"
             ],
             [
@@ -4860,9 +5183,9 @@ export const translations = {
           ]
         },
         {
-          "title": "افحص الجواب الطليق",
-          "prompt": "النموذج ذكر دراسة ومؤلّفيها، لكن الدراسة مختلقة. هل ممكن جواب طليق يحتوي هلوسة؟",
-          "why": "المرجع المختلق هلوسة. طلاقة الكلام ما بتثبت وجود المصدر.",
+          "title": "افحص إجابة مقنعة",
+          "prompt": "النموذج ذكر دراسة ومؤلّفيها، لكن الدراسة مختلقة. هل يمكن أن تكون الإجابة سليمة لغويًا وفيها هلوسة؟",
+          "why": "المرجع المختلق هلوسة. يستطيع النموذج توقّع تسلسل كلمات يبدو معقولًا دون التحقّق من وجود المصدر.",
           "items": [
             "صح",
             "خطأ"
@@ -4873,7 +5196,7 @@ export const translations = {
           ]
         },
         {
-          "title": "اسند الجواب لدليل",
+          "title": "أسنِد الإجابة إلى دليل",
           "prompt": "أي تصرّف بيربط ادّعاء فيه دراسة بدليل يمكن فحصه؟",
           "why": "الإسناد (Grounding) بيتأكّد من وجود المصدر وإنه بدعم الادعاء. RLHF بتحسّن سلوك النموذج بالتغذية الراجعة البشرية.",
           "items": [
@@ -4901,7 +5224,7 @@ export const translations = {
           ]
         },
         {
-          "title": "افحص مرجع مقنع",
+          "title": "افحص مرجعًا مقنعًا",
           "prompt": "مساعد دراسي اخترع ورقة بحثية. ميّز المشكلة عن طريقتين لتحسين الإجابات.",
           "why": "تفضيلات البشر بتأثّر على سلوك النموذج. حتى الجواب المفضّل ممكن يحتوي خطأ، فافحص الدليل على الادّعاء نفسه.",
           "items": [
@@ -4921,6 +5244,89 @@ export const translations = {
           "labels": [
             "تقييم البشر",
             "الدليل"
+          ]
+        },
+        {
+          "title": "عدّ الوحدات",
+          "prompt": "أداة تقسيم افتراضية تعرض ‎[re] [play] [ing] [now]‎. كم وحدة يتلقى النموذج من عبارة ‎replaying now‎؟",
+          "why": "كل زوج أقواس يمثّل وحدة. تقسّمت الكلمة الأولى إلى ثلاث قطع هنا. قد تستخدم أداة أخرى تقسيمًا مختلفًا.",
+          "items": [
+            "2",
+            "3",
+            "4"
+          ],
+          "labels": [
+            "كلمتان",
+            "قطع بين أقواس"
+          ]
+        },
+        {
+          "title": "اقرأ خريطة الكلمات",
+          "prompt": "تتقارب كلمتا sea وocean في رسم المقال بعد اختزال أبعاد كثيرة إلى بُعدين. ماذا نستنتج؟",
+          "why": "يختصر الرسم قيمًا كثيرة لعرضها. تشابه السياقات يقرّب الكلمات وقد يتطلّب تعبير اصطلاحي كلمة بعينها.",
+          "items": [
+            "ترد الكلمتان كثيرًا في سياقات متشابهة",
+            "يمكن تبديلهما في كل عبارة",
+            "يحفظ النموذج عددين فقط لكل كلمة"
+          ],
+          "labels": [
+            "استخدام الكلمات",
+            "عرض ثنائي الأبعاد"
+          ]
+        },
+        {
+          "title": "بدّل الأدوار",
+          "prompt": "قارن ‎Maya helps Sami‎ مع ‎Sami helps Maya‎. الكلمات نفسها، لكن من يقدّم المساعدة تغيّر. ما القرينة التي توضّح ذلك؟",
+          "why": "يحدّد الترتيب من يقدّم المساعدة ومن يتلقّاها. عدّ الكلمات المنفردة يُخفي الفرق.",
+          "items": [
+            "عدد الوحدات عند تقسيم كل جملة لثلاث كلمات",
+            "موقع الاسمين",
+            "تهجئة الفعل"
+          ],
+          "labels": [
+            "Maya helps Sami",
+            "Sami helps Maya"
+          ]
+        },
+        {
+          "title": "ما الذي يتغيّر في العمل؟",
+          "prompt": "تجرّب دار نشر أداة توليدية. صِل كل ملاحظة بالقضية التي توضّحها.",
+          "why": "قد يوفر إنشاء محتوى جديد وقتًا ويغيّر المهام ويثير تساؤلات حول مجموعة التدريب. لكل قضية أثر مختلف.",
+          "items": [
+            [
+              "الإنتاجية",
+              "ينهي محرّر مسودة الملخص في نصف الوقت"
+            ],
+            [
+              "خطر الأتمتة",
+              "يتساءل الموظفون إن كان البرنامج سيتولى مهامّهم الروتينية"
+            ],
+            [
+              "حقوق مواد التدريب",
+              "يسأل مؤلفون إن استُخدمت أعمالهم بإذنهم"
+            ],
+            [
+              "التوليد",
+              "ينتج وصف نصّي رسمًا جديدًا"
+            ]
+          ],
+          "labels": [
+            "فريق النشر",
+            "أداة توليدية"
+          ]
+        },
+        {
+          "title": "اختر وصف المعرض",
+          "prompt": "أي وصف يفسّر إنجاز عام 2017 في المقال؟",
+          "why": "قدّم ثمانية باحثين المحوّل عام 2017. ساعدت معالجة المواقع بالتوازي على تسريع التدريب مقارنةً بالمعالجة المتتابعة في الشبكات المتكررة.",
+          "items": [
+            "قدّمت الشبكة المتكررة معالجة كل المواقع بالتوازي",
+            "ابتكر الباحثون أول خلية اصطناعية ثنائية",
+            "قدّم باحثون في Google محوّلًا يعالج مواقع عديدة معًا"
+          ],
+          "labels": [
+            "عام 2017",
+            "التدريب"
           ]
         }
       ]
@@ -6072,7 +6478,7 @@ export const translations = {
         "setup": "Використання ШІ може бути високим чи низьким, а правила приватності — строгими чи м’якими. Чинники незалежні.",
         "reveal": "Поєднай чинники в чотири світи. Навчай працівників захищати дані в усіх. Стеж за правилами даних, щоб побачити, який світ формується.",
         "recap": "Плануй у часі за горизонтами. Перевір невідоме матрицею 2 × 2 та обери дії для кількох світів.",
-        "bridge": "Далі подивись, як система ШІ спостерігає, вирішує та діє."
+        "bridge": "Як один штучний нейрон ухвалює рішення?"
       },
       "examples": [
         [
@@ -6362,59 +6768,59 @@ export const translations = {
       ]
     },
     {
-      "name": "Агенти й нейронні мережі",
-      "short": "Агенти ШІ",
-      "goal": "Простеж дії агента й обчисли вихід мережі.",
+      "name": "Перцептрон",
+      "short": "Перцептрон",
+      "goal": "Передбач двійкове рішення за входами, вагами й порогом.",
       "notes": [
-        "Агент спостерігає, вирішує й діє. Сенсор зчитує світ, а виконавчий механізм його змінює.",
-        "Типи агентів: рефлекторний, на основі моделі, цілі, корисності та навчання.",
-        "Нейромережа передає входи через зважені зв’язки. Втрати вимірюють помилку, зворотне поширення допомагає оновити ваги.",
-        "Перцептрон додає зважені входи та зміщення. Поріг дає 0 або 1. Однією прямою XOR не розділити.",
-        "На слайді 11 поріг строгий. Проєкт міста демонструє співпрацю агентів. Типи агентів, зворотне поширення й XOR є додатковими вправами."
+        "Нейрони приймають електричні сигнали. Цей процес надихнув розробників простої математичної моделі, перцептрона.",
+        "Початкова модель має кілька двійкових входів та один двійковий вихід.",
+        "Помнож кожен вхід на його вагу й додай добутки. Сталий вхід 1 додає вагу w₀, яку називають зміщенням.",
+        "Ступінчаста функція повертає 1, якщо сума перевищує поріг. За рівності вона дає 0.",
+        "Зелена рамка збільшує один нейрон. Три приховані шари належать зображеній мережі."
       ],
       "lesson": {
         "chapter": "Розділ 6 · Частина 1",
-        "title": "Робот приймає одне рішення",
-        "setup": "Робот-пилосос бачить стіну. Датчик повідомляє про неї, і робот повертає.",
-        "reveal": "Сенсор спостерігає, правило допомагає вирішити, мотор діє. Перцептрон також отримує входи й вибирає 0 або 1.",
-        "recap": "Агент спостерігає, вирішує й діє. Перцептрон зважує входи й через поріг дає 0 або 1.",
+        "title": "Коли нейрон активується?",
+        "setup": "Ти бачиш кота і кажеш «кіт». Перцептрон Френка Розенблатта моделює маленьку частину цього процесу, рішення «так» або «ні».",
+        "reveal": "Задай ваги 2 і 1 та поріг 2. Перший сигнал сам досягає порога. З обома сигналами сума дорівнює 3, і вихід змінюється на 1.",
+        "recap": "Внесок кожного входу дорівнює його значенню, помноженому на вагу. На слайді 11 лише сума вище порога дає 1.",
         "bridge": "Подивись, як трансформер використовує контекст для вибору наступного токена."
       },
       "examples": [
         [
-          "Агент навчального календаря",
-          "clock",
-          "Зчитує вільні проміжки, вибирає час і додає зустріч, якщо має дозвіл."
+          "Побачити кота",
+          "cat",
+          "Малюнок починається із зору й завершується словом. Перцептрон запозичує простішу ідею переходу від сигналів до рішення."
         ],
         [
-          "П’ять агентів робота-пилососа",
-          "robot",
-          "Робот може діяти за правилом, зберігати карту, планувати за ціллю, зважувати користь або вчитися з досвіду."
+          "Електричний сигнал",
+          "bolt",
+          "Органи чуття передають нейронам електричні імпульси. У математичній моделі сигнали подано числами."
         ],
         [
-          "Сенсор і виконавчий механізм",
-          "robot",
-          "Камера спостерігає за світом. Мотор виконує рух, а модель може допомогти вибрати дію."
+          "Багато входів, один вихід",
+          "grid",
+          "Кожен вхід початкової моделі дорівнює 0 або 1. Нейрон поєднує їх в один двійковий результат."
         ],
         [
-          "Від мозку до перцептрона",
+          "Френк Розенблатт",
           "brain",
-          "Слайд порівнює, як мозок бачить кота, з моделлю. Ідея Розенблатта зважує входи й видає двійкове рішення."
+          "Розенблатт запропонував простий штучний нейрон, натхнений здатністю мозку вчитися й ухвалювати рішення."
         ],
         [
-          "Входи нейронної мережі",
+          "У зеленій рамці",
           "chip",
-          "Дані проходять через зважені зв’язки та приховані шари до виходу. Навчання використовує помилку для поліпшення ваг."
+          "Угорі показано вхідний шар, три приховані шари й вихідний шар. Збільшення пояснює один нейрон."
         ],
         [
-          "Приклад AND для перцептрона",
+          "Два перемикачі",
           "grid",
-          "За ваг 1 і 1, зміщення −1.5 та порога z > 0 пара (1, 1) дає 1, решта — 0."
+          "За ваг (1, 1) і порога 1.5 лише два активні входи дають вихід 1. З одним сума дорівнює лише 1."
         ],
         [
-          "Чому XOR потребує більшого؟",
-          "grid",
-          "Однакові виходи XOR у протилежних кутах. Одна пряма їх не розділяє. Багатошарова мережа моделює XOR."
+          "Неактивний вхід",
+          "sliders",
+          "Якщо x₂ = 0, навіть вага 9 нічого не додає. Внесок дорівнює 0 × 9."
         ],
         [
           "Нова вправа · другий вхід",
@@ -6422,74 +6828,85 @@ export const translations = {
           "Використай ваги (2, −1) і зміщення −0.5. Для (0, 1) сума z = −1.5, вихід 0."
         ],
         [
-          "Звернення в n8n",
-          "phone",
-          "Виділи деталі, уточни відсутню адресу, нормалізуй і перевір її в Аль-Халілі. Зареєструй дійсні заявки й сповісти оператора про термінові."
+          "Стала 1",
+          "tag",
+          "Верхній зв’язок передає 1. Множення на w₀ додає до суми сталу величину, зміщення."
         ],
         [
-          "Місто з багатьма агентами",
-          "city",
-          "Агент послуг класифікує звернення. Координатор передає роботу фахівцям із мережі, транспорту чи ремонту. Схема показує передачу завдань."
+          "Рівність важлива",
+          "chart",
+          "Коли сума й поріг дорівнюють 2, умову строгого перевищення не виконано. Вихід 0."
+        ],
+        [
+          "Від’ємний внесок",
+          "sliders",
+          "Активний вхід із вагою −2 зменшує суму з 3 до 1. За порога 2 вихід стає 0."
+        ],
+        [
+          "Та сама сума, інший поріг",
+          "bolt",
+          "Залиш суму 4. Поріг 3 дає 1. Підвищення порога до 4 дає 0."
+        ],
+        [
+          "Від суми до біта",
+          "grid",
+          "Входи (1, 1) із вагами (4, 2) дають суму 6. Без зміщення з порогом 5 вихід дорівнює 1."
         ]
       ],
       "questions": [
         {
-          "title": "Додай завдання",
-          "prompt": "Користувач Telegram просить агента n8n додати навчальне завдання. Розташуй кроки за порядком.",
-          "why": "Тригер передає запит. Агент добирає інструмент за наміром. list_task показує відкриті завдання, а close_task позначає одне з них виконаним.",
+          "title": "Від зору до сигналу",
+          "prompt": "Ти бачиш кота й кажеш «кіт». Яка ідея з прикладу надихнула на створення перцептрона?",
+          "why": "Сигнали органів чуття надходять як електричні імпульси. Перцептрон спрощує цю ідею до рішення з двома можливими результатами.",
           "items": [
-            "Прочитати вхідне повідомлення",
-            "Вибрати інструмент add_task",
-            "Створити нове завдання в таблиці"
+            "Око завжди має рівно два входи",
+            "Нейрон поєднує вхідні сигнали для рішення",
+            "Кожен нейрон зберігає повне фото"
           ],
           "labels": [
-            "Telegram",
-            "Таблиця завдань"
+            "Сенсорні сигнали",
+            "Штучний нейрон"
           ]
         },
         {
-          "title": "Обери агента робота-пилососа",
-          "prompt": "Поєднай тип агента з відповідною дією.",
-          "why": "Рефлекс діє за правилом, модель зберігає стан, ціль спрямовує план, корисність порівнює результати, а навчання враховує досвід.",
+          "title": "Прочитай схему нейрона",
+          "prompt": "Поєднай символи зі слайда 11 з їхніми ролями.",
+          "why": "Вага визначає внесок входу. Ступінчаста функція перетворює суму на одне рішення.",
           "items": [
             [
-              "Простий рефлекторний",
-              "Повертає, коли датчик бачить стіну"
+              "x₁",
+              "Двійковий вхід"
             ],
             [
-              "На основі моделі",
-              "Зберігає карту кімнат"
+              "w₁",
+              "Вага першого входу"
             ],
             [
-              "На основі цілі",
-              "Планує маршрут для прибирання всіх кімнат"
+              "Σ",
+              "Сума зважених внесків"
             ],
             [
-              "На основі корисності",
-              "Зіставляє заряд батареї з площею прибирання"
-            ],
-            [
-              "Агент, що навчається",
-              "Поліпшує вибір після зворотного зв’язку"
+              "Ступінчаста функція",
+              "Порівняння суми з порогом"
             ]
           ],
           "labels": [
-            "Робот-пилосос",
-            "Кімнати"
+            "Входи й ваги",
+            "Одне рішення"
           ]
         },
         {
-          "title": "Перевір цикл навчання",
-          "prompt": "Мережа помилилася. Що вимірює помилку, а що показує вплив ваг?",
-          "why": "Зворотне поширення обчислює градієнт для оновлення ваг. Нелінійна активація допомагає мережі вивчати складніші правила.",
+          "title": "Обери початкову модель",
+          "prompt": "Яка схема відповідає перцептрону Френка Розенблатта на слайді?",
+          "why": "Кожен вхід дорівнює 0 або 1. Порівняння з порогом дає один біт незалежно від кількості входів.",
           "items": [
-            "Функція втрат вимірює помилку, а зворотне поширення визначає вплив ваг.",
-            "Вихід приховує помилку, а сенсор виправляє її.",
-            "Зміщення вимірює помилку, а вхід виправляє всі ваги."
+            "Кілька двійкових входів та список імовірностей",
+            "Один текстовий вхід і речення на виході",
+            "Кілька двійкових входів та один двійковий вихід"
           ],
           "labels": [
-            "Нейронна мережа",
-            "Навчання"
+            "Вхідні сигнали",
+            "Вихід"
           ]
         },
         {
@@ -6522,16 +6939,17 @@ export const translations = {
           ]
         },
         {
-          "title": "Намалюй межу XOR",
-          "prompt": "Чи може одна пряма розділити два класи XOR?",
-          "why": "Дві одиниці в протилежних кутах, і пряма не може відділити їх від обох нулів. Один перцептрон моделює AND або OR, а багатошарова мережа може моделювати XOR.",
+          "title": "Збільш зелений фрагмент",
+          "prompt": "Що збільшує зелений контур на схемі мережі?",
+          "why": "На схемі є три приховані шари. Зеленим виділено один елемент, щоб показати його рішення.",
           "items": [
-            "Правда",
-            "Неправда"
+            "Один нейрон зі зваженими входами та ступінчастою функцією",
+            "Усі три приховані шари як один вхідний дріт",
+            "Копію всієї мережі"
           ],
           "labels": [
-            "Чотири входи XOR",
-            "Одна межа"
+            "Мережа",
+            "Збільшення"
           ]
         },
         {
@@ -6549,46 +6967,87 @@ export const translations = {
           ]
         },
         {
-          "title": "Перевір звернення",
-          "prompt": "Мешканець повідомив про несправний ліхтар без адреси. Упорядкуй успішний шлях у вправі n8n.",
-          "why": "Уточни відсутню адресу. Якщо перевірка не вдалась, поясни це й залиш звернення незареєстрованим.",
+          "title": "Один активний вхід",
+          "prompt": "Входи (1, 0), ваги (3, 5), зміщення немає, поріг 2. Упорядкуй обчислення.",
+          "why": "Більша вага нічого не додає, якщо її вхід вимкнено. Активного сигналу досить, щоб перевищити 2.",
           "items": [
-            "Запитати відсутню адресу",
-            "Відокремити номер будинку й уніфікувати назву вулиці",
-            "Перевірити адресу в межах Аль-Халіля",
-            "Зареєструвати перевірене звернення з унікальним номером",
-            "Надіслати підтвердження з номером і категорією"
+            "Склади добутки 1 × 3 і 0 × 5",
+            "Додай 3 і 0 та отримай 3",
+            "Порівняй 3 з 2",
+            "Поверни 1"
           ],
           "labels": [
-            "Повідомлення",
-            "Заявка"
+            "Два перемикачі",
+            "Поріг 2"
           ]
         },
         {
-          "title": "Скеруй звернення про збій",
-          "prompt": "У місті зникло живлення. Зістав завдання з агентами з прикладу проєкту.",
-          "why": "Агент координації передає запити між модулями. Схема мережі показує, хто передав дані та яке завдання доручив.",
+          "title": "Чотири стани перемикачів",
+          "prompt": "Ваги (3, 1), зміщення немає. Зістав кожну пару входів зі зваженою сумою до порівняння.",
+          "why": "Перший активний біт додає 3, другий додає 1. Разом сума дорівнює 4, хоча кінцевий вихід може бути лише 0 або 1.",
           "items": [
             [
-              "Послуги громадянам",
-              "Зареєструвати та класифікувати скаргу"
+              "(0, 0)",
+              "0"
             ],
             [
-              "Моніторинг мережі",
-              "Визначити постраждалі райони за станом мережі"
+              "(0, 1)",
+              "1"
             ],
             [
-              "Оптимізація маршрутів",
-              "Запропонувати зручні маршрути"
+              "(1, 0)",
+              "3"
             ],
             [
-              "Координація ремонту",
-              "Організувати бригаду й відстежувати ремонт"
+              "(1, 1)",
+              "4"
             ]
           ],
           "labels": [
-            "Міські служби",
-            "Мережа агентів"
+            "Пари входів",
+            "Зважені суми"
+          ]
+        },
+        {
+          "title": "Вхід, який завжди активний",
+          "prompt": "Обидва змінні входи нульові. Сталий вхід 1 має вагу w₀ = 0.5. Поріг 0. Що отримаємо?",
+          "why": "На схемі є сталий вхід. Його внесок 1 × 0.5 навіть тоді, коли інші входи вимкнено. Функція повертає 1.",
+          "items": [
+            "Сума 0 і вихід 0",
+            "Вихід 0.5",
+            "Сума 0.5 і вихід 1"
+          ],
+          "labels": [
+            "Сталий вхід",
+            "Двійковий вихід"
+          ]
+        },
+        {
+          "title": "Зміни один біт",
+          "prompt": "Почни з (1, 1), ваг (3, −2), без зміщення та з порогом 2. Яка зміна перемкне вихід з 0 на 1?",
+          "why": "Початкова сума 1. Без від’ємного внеску лишається 3, що перевищує 2. Обмін двох одиниць нічого не змінює.",
+          "items": [
+            "Вимкнути другий вхід",
+            "Вимкнути перший вхід",
+            "Поміняти значення входів місцями"
+          ],
+          "labels": [
+            "Початкова сума 1",
+            "Потрібно понад 2"
+          ]
+        },
+        {
+          "title": "Налаштуй поріг",
+          "prompt": "Сума 3 має давати 0, а сума 4 має давати 1. Який поріг працює за строгим правилом зі слайда?",
+          "why": "З порогом 3 рівність лишає перший випадок вимкненим, а 4 вмикає другий. Поріг 2 вмикає обидва, поріг 4 вимикає обидва.",
+          "items": [
+            "2",
+            "3",
+            "4"
+          ],
+          "labels": [
+            "Дві спроби",
+            "Один поріг"
           ]
         }
       ]
@@ -6598,11 +7057,11 @@ export const translations = {
       "short": "Мовний ШІ",
       "goal": "Простеж, як мовна модель створює відповідь, і як її перевірити.",
       "notes": [
-        "Генеративний ШІ створює новий вміст. Мовна модель вчить закономірності тексту й повторно прогнозує наступний токен.",
-        "Токенізація ділить текст, векторне подання кодує токен числами, а позиція вказує його місце.",
-        "Самоувага пов’язує токен із контекстом. Запит шукає, ключ допомагає зіставити, значення несе інформацію.",
-        "Плавна відповідь може вигадати факти. Обґрунтування перевіряє докази, а RLHF використовує людський зворотний зв’язок.",
-        "Текст охоплює контекст, декодування й перевірку. Детальні обчислення та види уваги є додатковими вправами."
+        "Генеративна модель створює текст, зображення або код. Мовні моделі вчаться на великих колекціях тексту.",
+        "Трансформер може обробляти багато позицій паралельно під час навчання. Рекурентна мережа читає послідовно.",
+        "Токен може бути частиною слова. Векторне подання містить вивчені числа. Позиція й самоувага допомагають врахувати порядок і контекст.",
+        "Модель оцінює ймовірності токенів. Жадібний пошук бере поточного лідера. Променевий зберігає кілька шляхів.",
+        "Переконлива відповідь може містити вигадані джерела. Заземлення пов’язує твердження з доказами. Відгуки людей (RLHF) спрямовують поведінку."
       ],
       "lesson": {
         "chapter": "Розділ 6 · Частина 2",
@@ -6626,7 +7085,7 @@ export const translations = {
         [
           "Векторні подання як ознаки",
           "city",
-          "FT порівнює числа вектора з ознаками будинку й показує близькі групи слів, наприклад транспорт."
+          "Будинок описують розмір і розташування. Слово має вивчений вектор. У прикладі FT слова поруч із «work» у навчальних текстах допомагають сформувати його вектор."
         ],
         [
           "Два значення interest",
@@ -6649,14 +7108,14 @@ export const translations = {
           "Crane піднімає балку як підйомний кран, а розправляє крила як журавель. Сусідні слова допомагають обрати значення."
         ],
         [
-          "Запит, ключ і значення",
-          "search",
-          "Запит шукає інформацію, ключ допомагає зіставити, а значення несе вміст для об’єднання."
+          "Sea та ocean",
+          "globe",
+          "Ці слова часто мають подібне оточення. Близькість на карті слів не робить їх взаємозамінними в усіх висловах."
         ],
         [
-          "Зважений результат уваги",
-          "chart",
-          "Значення 8 і 4 мають ваги 0.75 та 0.25. Помнож і додай, щоб отримати 7."
+          "Стаття 2017 року",
+          "clock",
+          "У червні 2017 року вісім дослідників Google представили трансформер. Паралельна обробка допомогла масштабувати навчання."
         ],
         [
           "Жадібний і променевий пошук",
@@ -6671,12 +7130,12 @@ export const translations = {
         [
           "Плавний текст із вигаданими джерелами",
           "receipt",
-          "Приклади FT: неіснуючі новини, вигадані дослідження, помилкові автори й неточні біографії."
+          "Адвокат подав документ з вигаданими судовими справами. FT також згадує хибні посилання, помилкове авторство й неточні біографії."
         ],
         [
           "Докази та людський зворотний зв’язок",
           "shield",
-          "Grounding прив’язує відповідь до доказів. RLHF використовує людський зворотний зв’язок, щоб спрямувати поведінку моделі."
+          "Заземлення пов’язує відповідь з доказами. Навчання з підкріпленням за відгуками людей (RLHF) використовує оцінки людей для навчання моделі."
         ],
         [
           "Нова вправа · перевір посилання на книгу",
@@ -6687,6 +7146,21 @@ export const translations = {
           "RNN і трансформер",
           "chip",
           "Рекурентна мережа проходить послідовність крок за кроком. Трансформер навчається на багатьох позиціях паралельно, а авторегресія додає по одному токену."
+        ],
+        [
+          "Два кроки вперед",
+          "branch",
+          "Якщо перший токен має 70%, а продовження за цієї умови 20%, шлях із двох токенів у вправі має 14%."
+        ],
+        [
+          "Продуктивність і права",
+          "people",
+          "Підготовка чернетки може заощадити час. У статті також розглянуто автоматизацію праці й використання авторських творів для навчання."
+        ],
+        [
+          "Чому лише два виміри?",
+          "chart",
+          "Сотні чисел зведено до двох координат, щоб побачити групи. Окремі вивчені числа буває важко пояснити."
         ]
       ],
       "questions": [
@@ -6719,79 +7193,83 @@ export const translations = {
           ]
         },
         {
-          "title": "Поєднай ролі уваги",
-          "prompt": "Поєднай кожну частину механізму уваги з її роллю.",
-          "why": "Порівняй запит із ключами, перетвори оцінки на ваги, а потім поєднай зважені значення.",
+          "title": "Простеж за токеном",
+          "prompt": "Зістав складники обробки тексту з інформацією, яку вони дають.",
+          "why": "Моделі потрібні порядок фрагментів та зв’язки між ними. Увага може спиратися на далекі підказки.",
           "items": [
             [
-              "Запит (Q)",
-              "Інформація, яку шукає токен"
+              "Токен",
+              "Фрагмент тексту, інколи частина слова"
             ],
             [
-              "Ключ (K)",
-              "Допомагає оцінити відповідність токена запиту"
+              "Векторне подання",
+              "Вивчений список чисел"
             ],
             [
-              "Значення (V)",
-              "Інформація, яку об’єднуємо за вагами"
+              "Позиція",
+              "Місце фрагмента у послідовності"
+            ],
+            [
+              "Самоувага",
+              "Які інші фрагменти важливі для значення"
             ]
           ],
           "labels": [
             "Запит",
-            "Ключ",
-            "Значення"
+            "Числа",
+            "Контекст"
           ]
         },
         {
-          "title": "Запусти механізм уваги",
-          "prompt": "Розташуй чотири кроки обчислення уваги.",
-          "why": "Оцінки ділять на квадратний корінь із розмірності ключа. Softmax формує ваги. Зважені значення дають результат.",
+          "title": "Згенеруй ще один токен",
+          "prompt": "Модель прочитала запит. Упорядкуй кроки жадібної генерації та початок наступного циклу.",
+          "why": "Доданий токен стає контекстом для наступного прогнозу. Інший вибір може змінити решту відповіді.",
           "items": [
-            "Порівняй запит із ключами",
-            "Масштабуй оцінки",
-            "Застосуй softmax, щоб сума ваг дорівнювала 1",
-            "Помнож значення на ваги й додай"
+            "Оціни можливі наступні токени",
+            "Обери токен з найвищою оцінкою",
+            "Додай його в кінець тексту",
+            "Зроби прогноз за довшим текстом"
           ],
           "labels": [
-            "Оцінки уваги",
-            "Зважена інформація"
+            "Поточний текст",
+            "Наступний токен"
           ]
         },
         {
-          "title": "Об’єднай два значення",
-          "prompt": "Ваги уваги — 0.75 і 0.25. Відповідні значення — 8 і 4. Який результат?",
-          "why": "Помнож кожне значення на його вагу й додай: 0.75 × 8 + 0.25 × 4 = 7.",
+          "title": "Порівняй два шляхи",
+          "prompt": "A починається з 60%, B з 40%. Найкращі наступні токени мають шанси 50% і 90% відповідно. Перемнож імовірності кожного шляху. Який переможе після двох токенів, якщо зберегти обидва?",
+          "why": "A отримує 0.60 × 0.50 = 0.30. B отримує 0.40 × 0.90 = 0.36. Жадібний вибір почав би з A. Обидва шляхи показують перевагу продовження B.",
           "items": [
-            "6",
-            "7",
-            "12"
+            "A з 60%",
+            "B з 36%",
+            "A з 30%"
           ],
           "labels": [
-            "Ваги та значення",
-            "Об’єднаний результат"
+            "Два початки",
+            "Оцінки двох токенів"
           ]
         },
         {
-          "title": "Обери вид уваги",
-          "prompt": "Помісти кожен приклад під відповідний вид уваги.",
-          "why": "Увага визначає, які позиції обмінюються інформацією. Кілька голів паралельно вчать різні зв’язки. Шари прямого поширення обробляють кожну позицію.",
+          "title": "Знайди зв’язок займенника",
+          "prompt": "Пес нюхає кістку. Дівчинка дивиться від воріт. Зістав кожне речення з тим, кого чи що найімовірніше позначає займенник.",
+          "why": "Слово «загавкав» вказує на попередній іменник. Самоувага пов’язує підказки через межі речень.",
           "items": [
             [
-              "Самоувага",
-              "Запити, ключі та значення з однієї послідовності"
+              "Пес",
+              "Він загавкав."
             ],
             [
-              "Перехресна увага",
-              "Запити з однієї послідовності, ключі та значення — з іншої"
+              "Кістка",
+              "Вона була в землі, обгризена з обох кінців."
             ],
             [
-              "Каузальна самоувага",
-              "Токен бачить попередні токени, але не наступні"
+              "Дівчинка",
+              "Вона помахала вчительці."
             ]
           ],
           "labels": [
-            "Позиції токенів",
-            "Зв’язки уваги"
+            "Іменники",
+            "Підказки"
           ]
         },
         {
@@ -6820,7 +7298,7 @@ export const translations = {
         {
           "title": "Перевір плавну відповідь",
           "prompt": "Модель назвала дослідження та авторів, але дослідження вигадане. Чи може плавна відповідь містити галюцинацію?",
-          "why": "Вигадане посилання — галюцинація. Плавний текст не доводить існування джерела.",
+          "why": "Вигадане посилання є галюцинацією. Модель може передбачити правдоподібну послідовність слів без перевірки існування джерела.",
           "items": [
             "Правда",
             "Неправда"
@@ -6879,6 +7357,89 @@ export const translations = {
           "labels": [
             "Людські оцінки",
             "Докази"
+          ]
+        },
+        {
+          "title": "Порахуй фрагменти",
+          "prompt": "Умовний токенізатор показує [re] [play] [ing] [now]. Скільки токенів отримує модель для «replaying now»?",
+          "why": "Кожна пара дужок позначає токен. Тут перше слово має три частини. Інший токенізатор може поділити його інакше.",
+          "items": [
+            "2",
+            "3",
+            "4"
+          ],
+          "labels": [
+            "Два слова",
+            "Фрагменти в дужках"
+          ]
+        },
+        {
+          "title": "Прочитай карту слів",
+          "prompt": "На графіку FT слова «sea» й «ocean» близькі після зведення багатьох вимірів до двох. Що це означає?",
+          "why": "Графік стискає багато значень для показу. Схожі контексти зближують слова, хоча сталий вислів може вимагати конкретного слова.",
+          "items": [
+            "Вони часто трапляються у схожих контекстах",
+            "Їх можна міняти місцями в кожному вислові",
+            "Модель зберігає лише два числа на слово"
+          ],
+          "labels": [
+            "Вживання",
+            "Два виміри"
+          ]
+        },
+        {
+          "title": "Поміняй ролі",
+          "prompt": "«Maya helps Sami» стає «Sami helps Maya». Кожне слово трапляється один раз. Що змінилося?",
+          "why": "Порядок допомагає визначити, хто кому допомагає. Самого підрахунку слів для цього недостатньо.",
+          "items": [
+            "Кількість токенів за поділу на три слова",
+            "Позиції двох імен",
+            "Написання дієслова"
+          ],
+          "labels": [
+            "Maya helps Sami",
+            "Sami helps Maya"
+          ]
+        },
+        {
+          "title": "Що змінюється в роботі?",
+          "prompt": "Видавець тестує генеративну систему. Зістав спостереження з питаннями, які вони ілюструють.",
+          "why": "Створення контенту може зекономити час, змінити завдання й викликати питання щодо навчальних даних. Це різні наслідки.",
+          "items": [
+            [
+              "Продуктивність",
+              "Редактор готує чернетку вдвічі швидше"
+            ],
+            [
+              "Ризик автоматизації",
+              "Команда гадає, чи програма перебере рутинні завдання"
+            ],
+            [
+              "Права на навчальні дані",
+              "Автори питають про дозвіл на використання творів"
+            ],
+            [
+              "Генерація",
+              "Опис перетворюється на нову ілюстрацію"
+            ]
+          ],
+          "labels": [
+            "Видавництво",
+            "Генеративний засіб"
+          ]
+        },
+        {
+          "title": "Обери підпис для музею",
+          "prompt": "Який підпис описує прорив 2017 року зі статті?",
+          "why": "Вісім дослідників представили трансформер у 2017 році. Паралельна обробка прискорила навчання порівняно з послідовною обробкою рекурентних мереж.",
+          "items": [
+            "Рекурентна мережа вперше обробила всі позиції паралельно",
+            "Дослідники створили перший двійковий нейрон",
+            "Дослідники Google представили трансформер, здатний обробляти багато позицій разом"
+          ],
+          "labels": [
+            "2017 рік",
+            "Навчання"
           ]
         }
       ]

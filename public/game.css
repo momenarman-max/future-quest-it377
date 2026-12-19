@@ -752,22 +752,6 @@ figure .chart {
 .range-c {
   fill: var(--sun);
 }
-.xor {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  width: 130px;
-  gap: var(--space-xs);
-  margin: auto;
-}
-.xor b {
-  display: block;
-  background: var(--paper);
-  border: var(--frame);
-}
-.xor div:first-child b,
-.xor div:last-child b {
-  background: var(--sun);
-}
 .combo {
   margin: 20px 0 0;
   background: var(--sun);
@@ -1868,7 +1852,7 @@ li + li {
 }
 
 .lab-foot,
-.dispatch-note {
+.neuron-trial {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1921,17 +1905,17 @@ li + li {
   padding: var(--space-sm);
   overflow-wrap: anywhere;
 }
-.dispatch-note {
+.neuron-trial {
   background: var(--ice);
   border-inline-start: 4px solid var(--navy);
   padding: var(--space-md);
   border-radius: var(--corner);
   margin: 0;
 }
-.dispatch-note b {
+.neuron-trial b {
   flex: 1 1 155px;
 }
-.dispatch-note .ico {
+.neuron-trial .ico {
   width: 2rem;
   height: 2rem;
 }
@@ -1950,7 +1934,7 @@ li + li {
   min-width: 48px;
   font-variant-numeric: tabular-nums;
 }
-.dispatch-note:focus-visible {
+.neuron-trial:focus-visible {
   outline: 3px solid var(--navy);
   outline-offset: 2px;
 }
@@ -1970,4 +1954,52 @@ li + li {
     columns: 2;
     column-gap: 2.5rem;
   }
+}
+
+.neuron-figure {
+  display: block;
+  margin-inline: auto;
+  width: min(100%, 254px);
+  font-size: 14px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+.neuron-figure text {
+  direction: ltr;
+  unicode-bidi: isolate;
+  fill: currentColor;
+}
+.neuron-figure.network {
+  width: min(100%, 450px);
+}
+.neuron-study {
+  display: grid;
+  gap: var(--space-xs);
+  justify-items: center;
+  margin-block: var(--space-sm);
+}
+dialog:has(.lecture-image) {
+  width: min(96%, 1240px);
+}
+.lecture-image {
+  overflow: auto;
+  max-height: 65dvh;
+  margin-top: var(--space-sm);
+}
+.lecture-image .slide {
+  display: block;
+  width: 100%;
+  max-width: none;
+}
+.lecture-image.enlarged .slide {
+  min-width: 1280px;
+}
+[data-do="zoomSlide"] {
+  margin-top: var(--space-sm);
+}
+.meter b {
+  transition: transform 150ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .meter b { transition: none; }
 }

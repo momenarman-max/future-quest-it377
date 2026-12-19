@@ -27,12 +27,12 @@ import { icons } from '../public/symbols.js'
 
 test('All translations use the same playable course, answer keys and illustrated examples', () => {
   assert.equal(keysFor('class').length, 24)
-  assert.equal(new Set(keysFor('full')).size, 72)
-  assert.equal(new Set(keysFor('cases')).size, 25)
+  assert.equal(new Set(keysFor('full')).size, 80)
+  assert.equal(new Set(keysFor('cases')).size, 33)
   for (const lang of ['en', 'ar', 'uk']) {
     const data = course(lang)
     assert.equal(data.length, 8)
-    assert.equal(data.flatMap((m) => m.examples).length, 90)
+    assert.equal(data.flatMap((m) => m.examples).length, 96)
     for (const key of keysFor('full')) {
       const q = questionOf(key, data)
       assert.ok(q.title && q.prompt && q.why && q.items.length > 1, key)
@@ -123,8 +123,11 @@ test('All labs have useful non-winning starting states and achievable goals', ()
   assert.equal(simulate(3, [66]).error, 6)
   assert.equal(simulate(6, [1, 0]).sum, -0.5)
   assert.equal(simulate(6, [1, 1]).out, 1)
-  assert.equal(simulate(7, [25]).sum, 5)
-  assert.equal(simulate(7, [75]).sum, 7)
+  assert.deepEqual(simulate(7, [75]), { solved: true, left: 15, right: 20, greedy: 'A', beam: 'B' })
+  assert.equal(simulate(7, [80]).beam, '=')
+  assert.equal(simulate(7, [85]).beam, 'A')
+  assert.equal(simulate(7, [50]).greedy, '=')
+  assert.equal(validLab(7, { values: [76] }), false)
   assert.equal(simulate(8, [1, 0, 1, 0, 1]).solved, false)
   assert.equal(simulate(8, [0, 1, 0, 1, 1]).solved, false)
 })
@@ -151,13 +154,13 @@ test('A duel gives each team four questions, preserves solo saves and cannot unl
   assert.equal(0, state.stars.filter(Boolean).length)
 })
 
-test('Every reference points to an available page, reading, or explicitly supplemental item', () => {
-  const limits = { 1: 8, 2: 8, 3: 6, 4: 10, 5: 9, S: 11, G: 12, N: 6, P: 14 }
+test('Every reference uses one of the two PDFs, slide 11, or a named topic in the FT reading', () => {
+  const limits = { T: 40, 5: 9, S: 11 }
   function validate(source) {
     assert.ok(source)
     for (const code of source.replace(/^\*/, '').split(' ')) {
-      if (['X', 'F'].includes(code)) continue
-      const match = /^([1-5SGNP])\.(\d+)(?:-(\d+))?$/.exec(code)
+      if (/^F\.(tokens|context|training|uses|decoding|checks)$/.test(code)) continue
+      const match = /^([T5S])\.(\d+)(?:-(\d+))?$/.exec(code)
       assert.ok(match, code)
       const [, file, start, end = start] = match
       assert.ok(+start > 0 && +start <= +end && +end <= limits[file], code)
@@ -178,7 +181,7 @@ test('Every reference points to an available page, reading, or explicitly supple
         assert.ok(!titles.has(q.title), q.title)
         titles.add(q.title)
         assert.ok(q.items.flat().every(Boolean) && q.visual.labels.every(Boolean), q.title)
-        if (q.caseStudy) {
+        if (q.caseStudy || q.source.includes('S.') || q.source.includes('F.')) {
           assert.ok(q.visual.icons.every((name) => icons[name]))
           assert.equal(q.visual.labels.length, q.visual.icons.length)
           assert.notEqual(q.source, 'X')
@@ -192,14 +195,23 @@ test('Every reference points to an available page, reading, or explicitly supple
   }
 })
 
-test('Reading route excludes supplemental exercises, and class and case sets use supported questions', () => {
+test('Lectures 1–5 and Chapter 6 partition the bank without gaps or duplicate questions', () => {
   assert.equal(keysFor('lectures').length, 52)
   assert.deepEqual(
     keysFor('lectures'),
     keysFor('full').filter((key) => +key[0] < 6),
   )
-  assert.equal(keysFor('full').filter((key) => questionOf(key).source === 'X').length, 7)
-  for (const key of [...keysFor('cases'), ...keysFor('class')]) assert.notEqual(questionOf(key).source, 'X')
+  assert.equal(keysFor('chapter6').length, 28)
+  assert.deepEqual([...keysFor('lectures'), ...keysFor('chapter6')], keysFor('full'))
+  assert.equal(keysFor('6').length, 12)
+  assert.equal(keysFor('7').length, 16)
+  for (const key of keysFor('6')) assert.match(questionOf(key).source, /^\*?S\.11$/)
+  for (const key of keysFor('7')) assert.match(questionOf(key).source, /^\*?F\./)
+  for (const lang of ['en', 'ar', 'uk'])
+    assert.doesNotMatch(
+      JSON.stringify(course(lang).slice(6)),
+      /n8n|XOR|backpropagation|softmax|QKV|agent type|ticket|cross-attention|الانتشار العكسي|البلاغات/i,
+    )
   const oldLengths = [4, 6, 4, 7, 4, 7, 6, 9]
   const oldKeys = oldLengths.flatMap((n, m) => Array.from({ length: n }, (_, q) => m + '-' + q))
   assert.deepEqual(
@@ -257,17 +269,59 @@ test('Matrix permits either expression of adoption, never two dependent axes', (
   ])
   assert.equal(simulate(10, [1, 1, 0, 0, 0]).duplicate, true)
 })
-test('Missing, urgent, unverified and routine reports follow distinct routes', () => {
-  const lab = newLab(6, true)
-  const route = (route) => interact(6, lab, { dataset: { route } })
+test('All four binary pairs are tested, with retries and progress across reloads', () => {
+  const state = fresh()
+  const run = (state.runs.chapter6 = begin('chapter6'))
+  const lab = (run.lab = newLab(6, true))
+  const predict = (predict) => interact(6, lab, { dataset: { predict } })
   assert.equal(labId(6, lab), 11)
-  assert.equal(route('2'), false)
-  assert.equal(simulate(11, lab.values).step, 0)
-  for (const n of [0, 3, 1]) assert.equal(route(String(n)), false)
-  assert.equal(route('2'), true)
+  assert.equal(predict('1'), false)
+  assert.deepEqual(simulate(11, lab.values), { solved: false, step: 0, failed: true })
+  for (const n of [0, 1, 0]) {
+    assert.equal(predict(String(n)), false)
+    assert.deepEqual(restore(JSON.stringify(state)), state)
+  }
+  assert.equal(predict('0'), true)
   assert.equal(interact(6, lab, { dataset: { reset: '' } }), false)
   assert.deepEqual(lab, newLab(6, true))
   assert.equal(validLab(0, lab), false)
+  assert.equal(validLab(6, { alternate: true, values: [4, 0] }), false)
+})
+test('Migrate older saves without crediting replaced material or losing the lecture scores', () => {
+  for (const mode of ['full', 'cases', 'class', '6', '7', 'lectures']) {
+    const s = fresh()
+    s.stars[6] = 2
+    const run = (s.runs[mode] = begin(mode))
+    delete run.edition
+    run.path = run.path.filter((k) => !/^6-(9|10|11)$|^7-1[1-5]$/.test(k))
+    run.screen = 'results'
+    run.at = run.path.length - 1
+    run.results = Object.fromEntries(run.path.map((key) => [key, 'correct']))
+    const restored = restore(JSON.stringify(s))
+    const migrated = restored.runs[mode]
+    assert.deepEqual(migrated.path, keysFor(mode))
+    if (mode !== 'lectures')
+      assert.deepEqual(migrated.previousScore, { right: run.path.length, answered: run.path.length })
+    assert.equal(restored.stars[6], 2)
+    for (const k of keysFor(mode).filter((key) => key[0] < '6')) assert.equal(migrated.results[k], 'correct')
+    if (mode === 'lectures') assert.equal(migrated.screen, 'results')
+    else {
+      assert.equal(migrated.screen, 'lab')
+      assert.equal(current(migrated), mode === '7' ? '7-2' : mode === 'cases' ? '6-7' : '6-0')
+      assert.equal(migrated.results[current(migrated)], undefined)
+    }
+    assert.deepEqual(restore(JSON.stringify(restored)), restored)
+  }
+})
+test('The revised edition keeps a checked chapter question on a second reload', () => {
+  const s = fresh()
+  const run = (s.runs.chapter6 = begin('chapter6'))
+  run.screen = 'question'
+  run.draft = draftFor(questionOf('6-0'))
+  run.draft.pick = 1
+  check(run)
+  assert.equal(points(run), 10)
+  assert.deepEqual(restore(JSON.stringify(s)), s)
 })
 test('Slide 11 requires a strict threshold, including when the sum is exactly zero', () => {
   const lab = newLab(6)

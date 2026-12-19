@@ -1,47 +1,51 @@
 import { tr as t, esc } from './ui.js'
 
-// 1–5 use the page numbers printed on the individual PDFs. An asterisk
-// marks a classroom adaptation, where the setting or numbers are invented.
+// T and 5 refer to PDF pages, S to the numbered slide and F to reading topics.
+// A leading asterisk flags an invented exercise that applies the cited idea.
 export const labSources = [
-  '*1.3-4 5.4',
-  '*2.2-3 2.6-7',
-  '*3.3',
-  '*4.3',
+  '*T.3-4 5.4',
+  '*T.12 T.17',
+  '*T.23',
+  '*T.30',
   '*5.4',
   '*5.4 5.8',
   '*S.11',
-  'X',
-  '*5.4-5 G.12',
-  '*4.4',
+  '*F.decoding',
+  '*5.4-5 F.checks',
+  '*T.31',
   '*5.4 5.7-8',
-  '*N.2-3',
+  '*S.11',
 ]
-
+const topics = {
+  training: ['Training', 'التدريب', 'Навчання'],
+  tokens: ['Tokens and embeddings', 'الوحدات والتضمين', 'Токени та вектори'],
+  context: ['Context and attention', 'السياق والانتباه', 'Контекст та увага'],
+  decoding: ['Choosing tokens', 'اختيار الوحدات', 'Вибір токенів'],
+  checks: ['Checking claims', 'فحص الادعاءات', 'Перевірка тверджень'],
+  uses: ['Uses and risks', 'الاستخدامات والمخاطر', 'Застосування та ризики'],
+}
 export function sourceText(key) {
-  const [file, pages] = key.split('.')
-  if (file === 'X') return t('Extra practice', 'تدريب إضافي', 'Додаткова вправа')
-  if (file === 'F') return t('Financial Times reading', 'قراءة Financial Times', 'Стаття Financial Times')
-  if (file === 'S') return t('Perceptron slide ', 'شريحة Perceptron رقم ', 'Слайд про перцептрон ') + pages
-  const title =
-    {
-      G: t('Topic Guide', 'دليل المراجعة', 'Посібник'),
-      N: t('n8n assignment', 'تمرين n8n', 'Завдання n8n'),
-      P: t('City project', 'مشروع المدينة', 'Проєкт міста'),
-    }[file] || (file === '5' ? '5_Scenarios.pdf' : file + '.pdf')
-  return title + t(' · p. ', ' · ص ', ' · с. ') + pages.replace('-', '–')
+  const [file, part] = key.split('.')
+  if (file === 'F') return 'Financial Times · ' + t(...topics[part])
+  if (file === 'S') return t('Perceptron slide ', 'شريحة Perceptron رقم ', 'Слайд про перцептрон ') + part
+  const title = file === 'T' ? t('Trends (توجهات)', 'توجهات', 'Тенденції (توجهات)') : '5_Scenarios.pdf'
+  return title + t(' · p. ', ' · ص ', ' · с. ') + part.replace('-', '–')
 }
 
 export function cite(source) {
   const label = source.startsWith('*') ? t('Practice based on', 'تطبيق على', 'Вправа за матеріалами') : ''
-  const refs = source
-    .replace(/^\*/, '')
-    .split(' ')
+  const keys = source.replace(/^\*/, '').split(' ')
+  const refs = keys
+    .filter((key) => !key.startsWith('F.'))
     .map((key) => {
-      const text = sourceText(key)
-      const [file, ...rest] = text.split(' · ')
-      const name = /^\d/.test(file) ? `<bdi dir="ltr">${esc(file)}</bdi>` : esc(file)
-      return `<bdi>${name}${rest.length ? ' · ' + esc(rest[0]) : ''}</bdi>`
+      const [file, part] = sourceText(key).split(' · ')
+      const text = `<bdi>${esc(file)}</bdi>${part ? ' · <bdi>' + esc(part) + '</bdi>' : ''}`
+      return text
     })
-    .join(' / ')
-  return `<p class="source">${label}${label ? ' ' : ''}${refs}</p>`
+  const reading = keys.filter((key) => key.startsWith('F.')).map((key) => sourceText(key).split(' · ')[1])
+  if (reading.length)
+    refs.push(
+      `<a href="https://ig.ft.com/generative-ai/" target="_blank" rel="noopener noreferrer"><bdi>Financial Times</bdi> · ${esc(reading.join(' / '))}</a>`,
+    )
+  return `<p class="source">${label}${label ? ' ' : ''}${refs.join(' / ')}</p>`
 }

@@ -1,3 +1,4 @@
+import { neuronDiagram } from './neuron.js'
 import { cite, labSources } from './sources.js'
 import { tr as t, icon, button, esc } from './ui.js'
 
@@ -44,7 +45,15 @@ const rounds = [
   [60, 10, 95, 40, 20],
   [32, 70, 55, 25, 45],
 ]
-const routes = [0, 3, 1, 2]
+// Test all four combinations. The first trial lands exactly on the threshold.
+const trials = [
+  [1, 1],
+  [1, 0],
+  [0, 0],
+  [0, 1],
+]
+const trialSum = ([x, y]) => 2 * x - y
+const neuronFires = (inputs) => Number(trialSum(inputs) > 1)
 export function newLab(m, alternate = false) {
   const lab = { hint: false, alternate: Boolean(alternate && caseLabs[m]) }
   return { ...lab, values: defaults[labId(m, lab)].slice() }
@@ -60,7 +69,13 @@ export function validLab(m, lab) {
   if (v.length !== defaults[id].length) return false
   const [a, b] = v
   if (id === 9) return a >= 0 && a <= 100 && a % 5 === 0 && (b === 0 || b === 1)
-  if (id === 11) return a >= 0 && a <= routes.length && b >= -1 && b < 4
+  if (id === 11)
+    return (
+      a >= 0 &&
+      a <= trials.length &&
+      (b === -1 || (a < trials.length && (b === 0 || b === 1) && b !== neuronFires(trials[a])))
+    )
+  if (id === 7) return a >= 0 && a <= 100 && a % 5 === 0
   if (v.length > 1) return v.every((n) => n === 0 || n === 1)
   return a >= (id === 0 ? -1 : 0) && a <= [2, 2, 0, 120, 0, 0, 0, 100][id]
 }
@@ -86,8 +101,11 @@ export function simulate(index, v) {
       return { solved: sum > 0, bias, sum, out: Number(sum > 0) }
     }
     case 7: {
-      const sum = (a * 8 + (100 - a) * 4) / 100
-      return { solved: sum === 7, sum }
+      // Percent scores for two equal-length sequences, with one continuation each.
+      const left = a / 5
+      const right = ((100 - a) * 4) / 5
+      const leading = (x, y) => (x === y ? '=' : x > y ? 'A' : 'B')
+      return { solved: a === 75, left, right, greedy: leading(a, 100 - a), beam: leading(left, right) }
     }
     case 9: {
       const estimates = rounds[b]
@@ -101,7 +119,7 @@ export function simulate(index, v) {
       return { solved, count, duplicate: Boolean(a && b), fixed: !!v[3], minor: !!v[4] }
     }
     case 11:
-      return { solved: a === routes.length, step: a, failed: b !== -1 }
+      return { solved: a === trials.length, step: a, failed: b !== -1 }
     case 8: {
       const spent = v.reduce((cost, value, i) => cost + value * [3, 2, 2, 1, 1][i], 0)
       const tests = [v[1] || v[0], v[2], v[4]]
@@ -129,7 +147,7 @@ function challenge(m, v, s) {
     case 10:
       return chooseAxes(v, s)
     case 11:
-      return routeTicket(s)
+      return testNeuron(s)
     case 0:
       return [
         t('A campus in 2040', 'جامعة عام 2040', 'Університет у 2040 році'),
@@ -310,7 +328,8 @@ function challenge(m, v, s) {
         switcher(0, `<bdi>x₁ = ${a}</bdi>`, a) +
           switcher(1, `<bdi>x₂ = ${b}</bdi>`, b) +
           `<div class="bias-options" role="group" aria-label="${t('Bias', 'الانحياز', 'Зміщення')}"><b>${t('Bias', 'الانحياز', 'Зміщення')}</b>${[1.5, 1, 0.5].map((bias, i) => `<button dir="ltr" data-bias="${i}" aria-pressed="${s.bias === bias}">−${bias}</button>`).join('')}</div>`,
-        `<div class="formula" dir="ltr">${a} + ${b} − ${s.bias} = ${s.sum}</div>` +
+        neuronDiagram({ values: v, bias: s.bias, out: s.out }) +
+          `<div class="formula" dir="ltr">${a} + ${b} − ${s.bias} = ${s.sum}</div>` +
           signal(t('Output', 'الناتج', 'Вихід') + ' ' + s.out, s.out) +
           (s.sum === 0
             ? t(
@@ -320,28 +339,39 @@ function challenge(m, v, s) {
               )
             : ''),
         t(
-          'As on slide 11, the weighted sum plus the bias must be greater than zero.',
-          'حسب الشريحة 11، لازم المجموع الموزون مع الانحياز يتجاوز الصفر.',
-          'Як на слайді 11, зважена сума зі зміщенням має перевищувати нуль.',
+          'The slide requires a sum above the threshold. This exercise uses a threshold of zero.',
+          'تشترط الشريحة تجاوز العتبة. في هذا التمرين اخترنا عتبة تساوي صفرًا.',
+          'На слайді сума має перевищувати поріг. У цій вправі поріг дорівнює нулю.',
         ),
       ]
-    case 7:
+    case 7: {
+      const winner = (code) => (code === '=' ? t('Tie', 'تعادل', 'Нічия') : code)
       return [
-        t('Balance attention', 'وازِن الانتباه', 'Збалансуй увагу'),
+        t('Greedy or beam search?', 'بحث جشع أم بحث بالحزمة؟', 'Жадібний чи променевий пошук?'),
         t(
-          'Combine values 8 and 4 to get 7. Move the first weight. The two weights must add up to 1.',
-          'ادمج القيمتين 8 و4 لتحصل على 7. حرّك الوزن الأول. مجموع الوزنين يساوي 1.',
-          'Поєднай значення 8 і 4, щоб отримати 7. Рухай першу вагу. Сума ваг дорівнює 1.',
+          'Make A three times as likely as B for the first token. Greedy takes the leader. Beam search keeps both. Which path leads after two tokens?',
+          'اجعل احتمال A ثلاثة أضعاف احتمال B في الخطوة الأولى. يختار البحث الجشع المتصدّر ويحتفظ بحث الحزمة بالمسارين. أيهما يتقدّم بعد وحدتين؟',
+          'Зроби A утричі ймовірнішим за B на першому кроці. Жадібний пошук бере лідера, променевий зберігає обидва шляхи. Хто лідирує після двох токенів?',
         ),
-        slider(0, 100, 5, a, t('Weight of the first value', 'وزن القيمة الأولى', 'Вага першого значення')),
-        meter(a, `<bdi>${a}% / ${100 - a}%</bdi>`) +
-          `<div class="formula" dir="ltr">${a / 100} × 8 + ${(100 - a) / 100} × 4 = ${s.sum}</div>`,
+        slider(
+          0,
+          100,
+          5,
+          a,
+          t('First token · Chance of A', 'الوحدة الأولى · احتمال A', 'Перший токен · Імовірність A'),
+        ),
+        `<span>${t('Greedy', 'الجشع', 'Жадібний')} · <b>${winner(s.greedy)}</b> <bdi dir="ltr">(A ${a}% / B ${100 - a}%)</bdi></span>` +
+          `<span>${t('Multiply by each best next-token chance.', 'اضرب في احتمال أفضل وحدة تالية لكل مسار.', 'Помнож на шанс найкращого наступного токена.')}</span>` +
+          meter(s.left, `<bdi dir="ltr">A · ${a}% × 20% = ${s.left}%</bdi>`) +
+          meter(s.right, `<bdi dir="ltr">B · ${100 - a}% × 80% = ${s.right}%</bdi>`) +
+          `<span>${t('Beam search', 'بحث الحزمة', 'Променевий')} · <b>${winner(s.beam)}</b></span>`,
         t(
-          'Give the larger value three times the weight of the smaller one.',
-          'أعطِ القيمة الأكبر ثلاثة أضعاف وزن الصغرى.',
-          'Надай більшому значенню втричі більшу вагу.',
+          'Divide 100% into four equal shares. Give three to A and one to B.',
+          'قسّم 100% إلى أربعة أجزاء متساوية. أعطِ A ثلاثة أجزاء وB جزءًا واحدًا.',
+          'Поділи 100% на чотири рівні частини. Дай три для A й одну для B.',
         ),
       ]
+    }
     case 8: {
       const items = [
         t('Full local server', 'خادم محلي كامل', 'Локальний сервер'),
@@ -384,7 +414,7 @@ export function labHtml(m, lab) {
     : {
         3: t('Delphi lab', 'مختبر دلفي', 'Метод Дельфі'),
         5: t('Choose axes', 'اختيار المحاور', 'Вибір осей'),
-        6: t('City desk', 'مكتب البلاغات', 'Міські заявки'),
+        6: t('Test four pairs', 'اختبر أربعة أزواج', 'Чотири пари'),
       }[m]
   return `<h2 id="lab-title" tabindex="-1">${title}</h2><p>${prompt}</p>
     <div class="controls">${controls}</div>
@@ -405,12 +435,12 @@ export function interact(m, lab, target) {
   if (range !== undefined) v[0] = Number(target.value)
   const id = labId(m, lab)
   if (id === 9 && target.dataset.publish !== undefined && v[1] === 0 && simulate(id, v).matched) v[1] = 1
-  if (id === 11 && target.dataset.route !== undefined && v[0] < routes.length) {
-    const action = Number(target.dataset.route)
-    if (action === routes[v[0]]) {
+  if (id === 11 && target.dataset.predict !== undefined && v[0] < trials.length) {
+    const prediction = Number(target.dataset.predict)
+    if (prediction === neuronFires(trials[v[0]])) {
       v[0]++
       v[1] = -1
-    } else v[1] = action
+    } else v[1] = prediction
   }
   if (id === 11 && target.dataset.reset !== undefined) lab.values = [0, -1]
   return simulate(id, lab.values).solved
@@ -522,86 +552,42 @@ function chooseAxes(v, s) {
   ]
 }
 
-function routeTicket(s) {
-  const reports = [
-    t(
-      '“The streetlight is out.” No address was supplied.',
-      '«ضوّ الشارع مطفّي». ما وصل عنوان.',
-      '«Ліхтар не працює». Адресу не вказано.',
-    ),
-    t(
-      'New report of an open manhole. The address is verified and the urgency flag is on.',
-      'بلاغ جديد عن فتحة صرف مكشوفة. العنوان مؤكّد والبلاغ معلّم كعاجل.',
-      'Нове звернення про відкритий люк. Адресу перевірено, позначено як термінове.',
-    ),
-    t(
-      'A waste collection report. The address failed both lookup attempts in Al-Khalil.',
-      'بلاغ نفايات. فشل التحقّق من العنوان بالصيغتين داخل الخليل.',
-      'Звернення про сміття. Обидві спроби перевірки адреси в Аль-Халілі не вдалися.',
-    ),
-    t(
-      'The streetlight caller sent an address. It is verified. The request is routine.',
-      'صاحب بلاغ الإنارة بعت العنوان وتحقّقنا منه. الطلب عادي.',
-      'Автор звернення про ліхтар надіслав адресу. Її перевірено. Заявка звичайна.',
-    ),
-  ]
-  const responses = [
-    t('Ask for an address', 'اطلب العنوان', 'Запитати адресу'),
-    t(
-      'Explain failed verification, no ticket',
-      'وضّح فشل التحقّق دون تسجيل',
-      'Пояснити відмову без реєстрації',
-    ),
-    t('Issue and confirm a ticket', 'سجّل التذكرة وأكّدها', 'Створити й підтвердити заявку'),
-    t(
-      'Issue, confirm and alert the operator',
-      'سجّل وأكّد ونبّه المشغّل',
-      'Зареєструвати, підтвердити й сповістити оператора',
-    ),
-  ]
-  const explanation = [
-    t(
-      'A missing field calls for a follow-up before verification.',
-      'الحقل الناقص لازم نطلبه قبل التحقّق.',
-      'Уточни відсутні дані перед перевіркою.',
-    ),
-    t(
-      'An urgent verified request needs both a ticket and an operator alert.',
-      'البلاغ العاجل المؤكّد بحاجة لتذكرة وتنبيه للمشغّل.',
-      'Перевірена термінова заявка потребує реєстрації та сповіщення.',
-    ),
-    t(
-      'Both checks failed. Tell the resident why no ticket was created.',
-      'فشلت المحاولتان. وضّح للمواطن ليش ما تسجّلت تذكرة.',
-      'Обидві перевірки не вдалися. Поясни мешканцю відсутність реєстрації.',
-    ),
-    t(
-      'A verified routine request gets a ticket without an urgent alert.',
-      'الطلب العادي المؤكّد بحصل على تذكرة بدون تنبيه عاجل.',
-      'Перевірену звичайну заявку реєструють без термінового сповіщення.',
-    ),
-  ]
-  const step = s.step
+function testNeuron(s) {
+  const { step, solved, failed } = s
+  const prediction = t('Output', 'الناتج', 'Вихід')
+  const [x, y] = trials[step] || []
+  const last = failed ? step : step - 1
+  const equation = ([a, b]) => `<bdi dir="ltr">2 × ${a} − ${b} = ${trialSum([a, b])}</bdi>`
+  const feedback = () => {
+    if (last < 0) return t('Try the first pair.', 'جرّب الزوج الأول.', 'Спробуй першу пару.')
+    const inputs = trials[last]
+    const note =
+      trialSum(inputs) === 1
+        ? t('Equality gives 0.', 'المساواة تعطي 0.', 'За рівності маємо 0.')
+        : neuronFires(inputs)
+          ? t('Above 1 gives 1.', 'تجاوز العتبة يعطي 1.', 'Понад 1 дає 1.')
+          : t('Below 1 gives 0.', 'أقل من العتبة يعطي 0.', 'Менше 1 дає 0.')
+    return `<span>${failed ? t('Try again', 'أعد المحاولة', 'Спробуй ще раз') : t('Correct', 'صحيح', 'Правильно')} · ${equation(inputs)} · ${note}</span>`
+  }
   return [
-    t('Work the city desk', 'استلم مكتب البلاغات', 'Опрацюй міські заявки'),
+    t('Test four input pairs', 'اختبر أربعة أزواج من المدخلات', 'Перевір чотири пари входів'),
     t(
-      'Route four simulated messages using the n8n assignment rules. All actions stay in the game.',
-      'وجّه أربع رسائل افتراضية حسب تمرين n8n. كل الإجراءات داخل اللعبة.',
-      'Скеруй чотири умовні повідомлення за правилами завдання n8n. Усі дії залишаються в грі.',
+      'Predict each output. The weights are 2 and −1, with no bias. Only a sum above 1 turns the neuron on.',
+      'توقّع كل ناتج. الوزنان 2 و‎−1‎ دون انحياز. تنشط الخلية فقط عندما يتجاوز المجموع 1.',
+      'Передбач виходи. Ваги 2 і −1, без зміщення. Нейрон активується, лише коли сума перевищує 1.',
     ),
-    s.solved
+    solved
       ? `<button data-reset>${t('Try again', 'جرّب مجدّدًا', 'Спробувати знову')}</button>`
-      : `<div class="dispatch-note" tabindex="-1" role="status">${icon('phone')}<b>${reports[step]}</b></div><div class="choices">${responses.map((text, i) => `<button data-route="${i}">${text}</button>`).join('')}</div>`,
+      : `<div class="neuron-trial" tabindex="-1">${icon('brain')}<b dir="ltr">x₁ = ${x}, x₂ = ${y}<br>2 × ${x} − ${y} &gt; 1 ?</b></div><div class="choices">${[0, 1].map((i) => `<button data-predict="${i}">${prediction} ${i}</button>`).join('')}</div>`,
     meter(step * 25, `<bdi>${step} / 4</bdi>`) +
-      (s.failed
-        ? explanation[step]
-        : step
-          ? explanation[step - 1]
-          : t('Check address status first.', 'راجع حالة العنوان أوّلًا.', 'Спочатку перевір стан адреси.')),
+      feedback() +
+      (solved
+        ? trials.map((pair) => `<span>${equation(pair)} → ${prediction} ${neuronFires(pair)}</span>`).join('')
+        : ''),
     t(
-      'Only verified addresses get a ticket. Alert the operator when urgency is true.',
-      'فقط العناوين المؤكّدة بتحصل على تذكرة. نبّه المشغّل للحالات العاجلة.',
-      'Заявку реєструють лише після перевірки адреси. Про термінові випадки повідомляють оператора.',
+      'Double the first input and subtract the second. A sum of exactly 1 still gives 0.',
+      'ضاعف المدخل الأول واطرح الثاني. إذا كان المجموع 1 بالضبط فالناتج 0.',
+      'Подвой перший вхід і відніми другий. Якщо сума дорівнює 1, вихід усе ще 0.',
     ),
   ]
 }

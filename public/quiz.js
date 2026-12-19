@@ -106,8 +106,6 @@ export function actionsHtml(q, d, reviewing) {
 
 export function diagram({ visual: v }) {
   const [a, b] = v.labels.map(esc)
-  if (v.kind === 'xor')
-    return `<figure><div class="xor" dir="ltr">${['01', '11', '00', '10'].map((k, i) => `<div>${k}<b>${i === 0 || i === 3 ? 1 : 0}</b></div>`).join('')}</div><figcaption>${a}</figcaption></figure>`
   if (v.kind === 'break' || v.kind === 'cone')
     return `<figure><svg class="chart" viewBox="0 0 200 90" aria-hidden="true">${
       v.kind === 'cone'

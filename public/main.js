@@ -21,6 +21,7 @@ import {
   review,
 } from './engine.js'
 import { cite } from './sources.js'
+import { neuronDiagram } from './neuron.js'
 import { newLab, interact, labHtml, simulate, labId, caseLabs } from './labs.js'
 import { controlsHtml, actionsHtml, answer, diagram } from './quiz.js'
 
@@ -81,9 +82,11 @@ const modeName = (mode) =>
         ? t('Case Quest', 'تحدّيات تطبيقية', 'Практичні кейси')
         : mode === 'lectures'
           ? t('Lectures 1–5', 'المحاضرات 1–5', 'Лекції 1–5')
-          : mode === 'full'
-            ? t('Full practice', 'التدريب الكامل', 'Повна практика')
-            : missions[mode].short
+          : mode === 'chapter6'
+            ? t('Chapter 6', 'الفصل السادس', 'Розділ 6')
+            : mode === 'full'
+              ? t('Full practice', 'التدريب الكامل', 'Повна практика')
+              : missions[mode].short
 const here = () => (page === 'bonus' ? 8 : islandOf(current(run)))
 const mapName = () => t('World Map', 'خريطة العالم', 'Карта світу')
 const guideName = () => t('Field Guide', 'دليل المساق', 'Довідник')
@@ -158,6 +161,9 @@ function mapHtml() {
     </div>
   </section>`
 }
+const slideTitle = () => t('Perceptron · Slide 11', 'الـPerceptron · الشريحة 11', 'Перцептрон · Слайд 11')
+const slideImage = () => `<img class="slide" src="./art/perceptron.jpg" loading="lazy" alt="${slideTitle()}">`
+const viewSlide = () => button('slide', t('View slide 11', 'اعرض الشريحة 11', 'Слайд 11'), 'small', 'search')
 function lesson(m) {
   const data = missions[m]
   return `<h2>${esc(data.lesson.title)}</h2><p>${esc(data.lesson.setup)}</p><p>${esc(data.lesson.reveal)}</p>
@@ -167,7 +173,7 @@ function lesson(m) {
 function goal(m, topic) {
   if (run.mode === 'lectures' && m === 0)
     return t(
-      'Review five readings across six islands. After each answer, check the file and page below the explanation.',
+      'Review five lectures across six islands. Each explanation points to a page in the Trends or Scenarios PDF.',
       'راجع المحاضرات الخمس عبر ست جزر. بعد كل إجابة بتلاقي الملف والصفحة تحت التفسير.',
       'Повтори п’ять лекцій на шести островах. Після кожної відповіді звір файл і сторінку під поясненням.',
     )
@@ -190,12 +196,13 @@ function labPage(m) {
       <p>${final ? t('Your eight crystals are ready. The university needs a plan that survives a surprise.', 'جمعت ثماني بلورات. الجامعة بحاجة لخطة تصمد أمام المفاجآت.', 'Вісім кристалів зібрано. Університету потрібен стійкий план.') : goal(m, topic)}</p>
       ${final ? '' : `<div class="actions">${button('notes', t('Lesson', 'الدرس', 'Урок'), 'small', 'book')}${button('examples', t('Examples', 'أمثلة', 'Приклади'), 'small')}</div>`}
     </aside>
-    <section class="sheet lab">${labHtml(m, final ? bonus : run.lab)}</section>
+    <section class="sheet lab">${labHtml(m, final ? bonus : run.lab)}${final ? '' : previousScore()}</section>
     </div></section>`
 }
 function questionPage() {
   const m = here(),
     q = questionOf(current(run), missions)
+  const showNeuron = ['6-1', '6-5', '6-9'].includes(current(run))
   const route = run.review || run
   const seen = route.at + (run.draft.checked !== null ? 1 : 0)
   const total = route.path.length
@@ -216,7 +223,8 @@ function questionPage() {
         ${diagram(q)}${run.mode !== 'duel' && !run.review && combo > 1 ? `<strong class="combo">${icon('bolt')}${combo} ${t('in a row', 'على التوالي', 'поспіль')}</strong>` : ''}
       </aside>
       <section class="sheet challenge">
-        <h1>${esc(q.title)}</h1>${q.source === 'X' && run.draft.checked === null ? cite(q.source) : ''}<p>${esc(q.prompt)}</p>
+        <h1>${esc(q.title)}</h1><p>${esc(q.prompt)}</p>
+        ${showNeuron ? `<div class="neuron-study">${neuronDiagram({ zoom: current(run) === '6-5' })}${viewSlide()}</div>` : ''}
         <div id="choices">${controlsHtml(q, run.draft)}</div>
         <div id="actions">${actionsHtml(q, run.draft, !!run.review)}</div>
       </section>
@@ -278,6 +286,12 @@ function duelResults() {
         .join('')}</details>
   </section>`
 }
+function previousScore() {
+  if (!run.previousScore?.answered) return ''
+  const { right, answered } = run.previousScore
+  return `<p class="source">${t('Before the Chapter 6 update', 'قبل تحديث الفصل السادس', 'До оновлення розділу 6')} <bdi>${Number(right)} / ${Number(answered)}</bdi> · ${t('Play resumes at the first replaced question. Earlier answers and best stars carry over.', 'تُستأنف الجولة من أول سؤال تغيّر، مع الاحتفاظ بالإجابات السابقة له وأفضل النجوم.', 'Гра продовжується з першого зміненого завдання. Попередні відповіді й найкращі зірки збережено.')}</p>`
+}
+
 function resultsHtml() {
   if (run.mode === 'duel') return duelResults()
   const missed = pending(run),
@@ -286,7 +300,7 @@ function resultsHtml() {
     fixed = Object.values(run.results).filter((v) => v === 'fixed').length
   const mList = [...new Set(run.path.map(islandOf))]
   return `<section class="sheet report">
-    <h1>${modeName(run.mode)} — ${resultsLabel()}</h1>
+    <h1>${modeName(run.mode)} — ${resultsLabel()}</h1>${previousScore()}
     <p>${t('First try', 'المحاولة الأولى', 'Перша спроба')} <bdi>${right} / ${run.path.length}</bdi> &nbsp; <bdi>${points(run)} XP</bdi></p>
     ${fixed ? `<p>${t('Corrected in review', 'تصحيحات المراجعة', 'Виправлено під час повторення')} ${fixed}</p>` : ''}
     <div class="actions">
@@ -345,12 +359,13 @@ function libraryHtml() {
       <input type="search" id="search" value="${esc(query)}" aria-label="${t('Search', 'ابحث', 'Пошук')}" placeholder="${t(`Search ${size} examples`, `ابحث في ${size} مثالًا`, `Пошук серед ${size} прикладів`)}">
       ${button('go-' + lib, t('Play island', 'العب الجزيرة', 'Грати'), 'primary', 'play')}
       ${button('go-lectures', modeName('lectures') + ' (' + keysFor('lectures').length + ')', '', 'book')}
+      ${button('go-chapter6', modeName('chapter6') + ' (' + keysFor('chapter6').length + ')', '', 'chip')}
       ${run && run.screen !== 'results' ? button('resume', resume()) : ''}
     </div>
     <details><summary>${t('Lesson and course sources', 'الدرس ومراجع المساق', 'Урок і джерела курсу')}</summary>
       ${lesson(lib)}
-      <p class="source">${t('Page numbers refer to the individual course files. Practice cases use invented details. Extra practice goes beyond the available readings.', 'أرقام الصفحات حسب كل ملف من ملفات المساق. الحالات التطبيقية فيها تفاصيل افتراضية، والتدريب الإضافي بتوسّع خارج القراءات المتاحة.', 'Номери сторінок відповідають окремим файлам курсу. У вправах є вигадані деталі. Додаткові завдання виходять за межі наявних матеріалів.')}</p>
-      ${lib === 6 ? `<img class="slide" src="./art/perceptron.jpg" loading="lazy" alt="${t('Perceptron lecture slide', 'شريحة الخلية العصبية', 'Слайд лекції про перцептрон')}">` : ''}
+      <p class="source">${t('Pages refer to the combined Trends PDF and the Scenarios PDF. Chapter 6 uses slide 11 and the Financial Times reading. Practice cases use invented details.', 'الصفحات حسب ملف «توجهات» المجمّع وملف السيناريوهات. يعتمد الفصل السادس على الشريحة 11 ومقال Financial Times. الحالات التطبيقية تستخدم تفاصيل افتراضية.', 'Сторінки відповідають збірнику лекцій і файлу сценаріїв. Розділ 6 спирається на слайд 11 і статтю Financial Times. У вправах є вигадані деталі.')}</p>
+      ${lib === 6 ? slideImage() + viewSlide() : ''}
       ${lib === 7 ? '<a target="_blank" rel="noreferrer" href="https://ig.ft.com/generative-ai/">Financial Times — Generative AI exists because of the transformer</a>' : ''}
     </details>
     <div class="examples" aria-live="polite">${examplesHtml()}</div>
@@ -391,6 +406,12 @@ function render(keep = false) {
 }
 function show(name) {
   if (popup.open) popup.close()
+  if (
+    location.hash === '#chapter6' &&
+    ['home', 'map', 'library'].includes(name) &&
+    location.protocol !== 'file:'
+  )
+    history.replaceState(null, '', location.pathname + location.search)
   if ((name === 'home' || name === 'map') && run?.mode === 'duel') run = state.runs[state.last]
   page = name
   render()
@@ -400,7 +421,7 @@ function modal(title, html) {
   popup.showModal()
   popup.scrollTop = 0
 }
-function launch(mode, restart = false) {
+function launch(mode, restart = false, playSound = true) {
   const prev = state.runs[mode]
   if (!restart && prev) {
     confirmMode = mode
@@ -415,7 +436,7 @@ function launch(mode, restart = false) {
   }
   run = state.runs[mode] = begin(mode)
   state.last = mode
-  sound('start')
+  if (playSound) sound('start')
   show('run')
   fly()
 }
@@ -449,8 +470,8 @@ function help() {
     helpName(),
     `<p>${t('The campus beacon went dark in 2040. Help your robot recover eight crystals and switch it back on.', 'انطفأت منارة الجامعة عام 2040. ساعد الروبوت في جمع ثماني بلورات وإعادتها للعمل.', 'У 2040 році маяк університету згас. Допоможи роботу зібрати вісім кристалів і ввімкнути його.')}</p>
     <ol>
-      <li>${t('Play a lab and three questions on each island. On the World Map choose Case Quest for the new cases, or Full practice for every question.', 'جرّب مختبر وثلاثة أسئلة بكل جزيرة. من الخريطة اختَر تحدّيات تطبيقية للأسئلة الجديدة أو التدريب الكامل لكل الأسئلة.', 'На кожному острові є дослід і три завдання. На карті є нові практичні кейси або повний набір завдань.')}</li>
-      <li>${t('For the five readings only, choose Lectures 1–5 in the Field Guide.', 'لمراجعة الملفات الخمسة فقط اختَر المحاضرات 1–5 من دليل المساق.', 'Щоб повторити лише п’ять лекцій, вибери «Лекції 1–5» у довіднику.')}</li>
+      <li>${t('Play a lab and three questions on each island. On the World Map choose Case Quest for practical cases or Full practice for every question.', 'جرّب مختبر وثلاثة أسئلة بكل جزيرة. من الخريطة اختَر تحدّيات تطبيقية للحالات العملية أو التدريب الكامل لكل الأسئلة.', 'На кожному острові є дослід і три завдання. На карті є нові практичні кейси або повний набір завдань.')}</li>
+      <li>${t('Open the Field Guide to play Lectures 1–5 or Chapter 6 separately.', 'من دليل المساق اختَر المحاضرات 1–5 أو الفصل السادس لمراجعته بشكل مستقل.', 'У довіднику можна окремо пройти «Лекції 1–5» або «Розділ 6».')}</li>
       <li>${t('Finish an island with at least one correct answer to earn a crystal. A perfect first try earns three stars.', 'أنهِ الجزيرة بإجابة صحيحة واحدة على الأقل لتحصل على بلورتها. إذا صحّت كل إجاباتك من المحاولة الأولى تكسب ثلاث نجوم.', 'Заверши острів з хоча б однією правильною відповіддю для кристала. Усі правильні з першого разу дають три зірки.')}</li>
       <li>${t('Each correct first answer earns 10 XP. Review missed answers at the end without changing your original score.', 'كل إجابة صحيحة من أول محاولة تكسبك عشر نقاط خبرة. راجع الأخطاء في النهاية دون تغيير نتيجتك الأصلية.', 'За правильну першу відповідь отримуєш 10 XP. Повторення в кінці не змінює початковий бал.')}</li>
     </ol>
@@ -521,6 +542,16 @@ const actions = {
   examples: () => {
     lib = here()
     actions.library()
+  },
+  slide: () =>
+    modal(
+      slideTitle(),
+      `<div class="lecture-image" dir="ltr" tabindex="0">${slideImage()}</div>
+    <button class="btn small" data-do="zoomSlide" aria-pressed="false">${icon('search')}${t('Zoom', 'تكبير', 'Збільшити')}</button>`,
+    ),
+  zoomSlide: () => {
+    const enlarged = $('.lecture-image', popup).classList.toggle('enlarged')
+    $('[data-do="zoomSlide"]', popup).setAttribute('aria-pressed', String(enlarged))
   },
   notes: () =>
     modal(esc(missions[here()].name), lesson(here()) + button('examples', guideName(), 'small', 'book')),
@@ -630,8 +661,8 @@ function refreshLab(target) {
     wrap.innerHTML = labHtml(m, lab)
     const focus = target?.matches('[data-publish]')
       ? $('[data-range]', wrap)
-      : target?.matches('[data-route],[data-reset]')
-        ? $('.dispatch-note', wrap) || $('[data-do="solve"]', wrap)
+      : target?.matches('[data-predict],[data-reset]')
+        ? $('.neuron-trial', wrap) || $('[data-do="solve"]', wrap)
         : index < 0
           ? $('[data-do="hint"]')
           : wrap.querySelectorAll('button')[index]
@@ -725,3 +756,10 @@ document.addEventListener('keydown', (e) => {
 })
 setLang(lang)
 render()
+function openChapterLink() {
+  if (location.hash !== '#chapter6') return
+  if (popup.open) popup.close()
+  launch('chapter6', false, false)
+}
+window.addEventListener('hashchange', openChapterLink)
+openChapterLink()
