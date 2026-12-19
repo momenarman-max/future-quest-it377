@@ -1,4 +1,5 @@
 import { original, translations } from './course.js'
+import { validLab } from './labs.js'
 
 export function course(lang) {
   if (lang === 'en') return original
@@ -25,6 +26,9 @@ const pairs = [
   ['5-3', '5-4'],
   ['6-4', '7-4'],
   ['7-1', '7-8'],
+  ['0-5', '1-8'],
+  ['2-6', '4-5'],
+  ['3-7', '6-6'],
 ]
 function duelPath() {
   return shuffled(pairs)
@@ -38,7 +42,10 @@ const indexes = (items) => items.map((_, i) => i)
 export const islands = indexes(original)
 export const keysFor = (mode) =>
   (islands.includes(+mode) ? [+mode] : islands).flatMap((m) =>
-    (mode === 'class' ? original[m].lesson.featured : indexes(original[m].questions)).map((q) => m + '-' + q),
+    (mode === 'class' ? original[m].lesson.featured : indexes(original[m].questions))
+      .filter((q) => mode !== 'cases' || original[m].questions[q].caseStudy)
+      .filter((q) => mode !== 'lectures' || /^\*?[1-5]\./.test(original[m].questions[q].source))
+      .map((q) => m + '-' + q),
   )
 export const islandOf = (key) => +key.split('-')[0]
 export const questionOf = (key, missions = original) => missions[islandOf(key)].questions[+key.split('-')[1]]
@@ -143,11 +150,26 @@ export function review(run) {
   run.screen = 'question'
 }
 
+// Keep an in-progress original run on its exact route, including review and shuffled answers.
+function originalRoute(mode) {
+  return keysFor(mode).filter((key) => !questionOf(key).caseStudy)
+}
+export const isPreviousRoute = (run) =>
+  run.mode !== 'duel' &&
+  run.mode !== 'cases' &&
+  run.mode !== 'lectures' &&
+  run.mode !== 'class' &&
+  run.path.length !== keysFor(run.mode).length &&
+  JSON.stringify(run.path) === JSON.stringify(originalRoute(run.mode))
+
 function validRun(key, run) {
-  if (String(run.mode) !== key || !['class', 'full', 'duel', ...islands.map(String)].includes(key))
+  if (
+    String(run.mode) !== key ||
+    !['class', 'full', 'cases', 'lectures', 'duel', ...islands.map(String)].includes(key)
+  )
     return false
   if (!['lab', 'question', 'recap', 'results'].includes(run.screen)) return false
-  const path = key === 'duel' ? run.path : keysFor(key)
+  const path = key === 'duel' || isPreviousRoute(run) ? run.path : keysFor(key)
   if (
     key === 'duel' &&
     (!Array.isArray(path) ||
@@ -174,19 +196,7 @@ function validRun(key, run) {
     )
   )
     return false
-  if (run.lab) {
-    const v = run.lab.values
-    if (!Array.isArray(v) || !v.every(Number.isInteger)) return false
-    const m = islandOf(run.path[run.at])
-    if (m === 4) {
-      if (new Set(v).size !== v.length || !v.every((n) => n >= 0 && n <= 2)) return false
-    } else if ([2, 5, 6].includes(m)) {
-      if (v.length !== 2 || !v.every((n) => n === 0 || n === 1)) return false
-    } else {
-      const max = [2, 2, 0, 120, 0, 0, 0, 100][m]
-      if (v.length !== 1 || v[0] < (m === 0 ? -1 : 0) || v[0] > max) return false
-    }
-  }
+  if (run.lab && !validLab(islandOf(path[run.at]), run.lab)) return false
   const d = run.draft
   if (!d) return true
   const ids = indexes(questionOf(current(run)).items)

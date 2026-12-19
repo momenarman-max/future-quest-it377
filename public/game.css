@@ -1866,3 +1866,108 @@ li + li {
     display: inline-flex;
   }
 }
+
+.lab-foot,
+.dispatch-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-block-start: var(--space-md);
+}
+.lab-foot {
+  justify-content: space-between;
+}
+.lab-foot .source {
+  margin: 0;
+}
+.feedback .source,
+.example .source {
+  font-size: 0.875rem;
+  color: var(--navy);
+  margin-block: 0.6rem 0;
+}
+.panel-votes {
+  display: flex;
+  gap: 0.5rem;
+  align-items: end;
+  min-height: 110px;
+  border-bottom: 2px solid var(--ink);
+}
+.bar-vote {
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.bar-vote i {
+  display: block;
+  width: min(70%, 42px);
+  height: calc(var(--vote) * 0.76);
+  background: var(--sun);
+  border: 2px solid var(--ink);
+  border-bottom: none;
+}
+.axis-worlds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+}
+.axis-worlds span {
+  background: var(--white);
+  border: 2px solid var(--good);
+  border-radius: var(--corner);
+  padding: var(--space-sm);
+  overflow-wrap: anywhere;
+}
+.dispatch-note {
+  background: var(--ice);
+  border-inline-start: 4px solid var(--navy);
+  padding: var(--space-md);
+  border-radius: var(--corner);
+  margin: 0;
+}
+.dispatch-note b {
+  flex: 1 1 155px;
+}
+.dispatch-note .ico {
+  width: 2rem;
+  height: 2rem;
+}
+
+.bias-options {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+  align-items: center;
+}
+.bias-options b {
+  flex: 1 0 auto;
+}
+.bias-options button {
+  justify-content: center;
+  min-width: 48px;
+  font-variant-numeric: tabular-nums;
+}
+.dispatch-note:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.study-list ul {
+  margin-block: 0 var(--space-sm);
+  padding-inline-start: 1.2rem;
+}
+.study-list li {
+  break-inside: avoid;
+}
+.study-list .source {
+  margin-block: 0 var(--space-xs);
+}
+@media (min-width: 700px) {
+  .study-list ul {
+    columns: 2;
+    column-gap: 2.5rem;
+  }
+}

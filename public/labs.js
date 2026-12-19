@@ -1,3 +1,4 @@
+import { cite, labSources } from './sources.js'
 import { tr as t, icon, button, esc } from './ui.js'
 
 const world = () => [
@@ -23,10 +24,46 @@ const world = () => [
   ),
 ]
 
-export const newLab = (index) => ({
-  values: [[-1], [0], [0, 0], [120], [], [0, 0], [0, 0], [50], [0, 0, 0, 0, 0]][index].slice(),
-  hint: false,
-})
+export const caseLabs = { 3: 9, 5: 10, 6: 11 }
+export const labId = (m, lab) => (lab.alternate ? caseLabs[m] : m)
+const defaults = [
+  [-1],
+  [0],
+  [0, 0],
+  [120],
+  [],
+  [0, 0],
+  [0, 0],
+  [50],
+  [0, 0, 0, 0, 0],
+  [0, 0],
+  [0, 0, 0, 0, 0],
+  [0, -1],
+]
+const rounds = [
+  [60, 10, 95, 40, 20],
+  [32, 70, 55, 25, 45],
+]
+const routes = [0, 3, 1, 2]
+export function newLab(m, alternate = false) {
+  const lab = { hint: false, alternate: Boolean(alternate && caseLabs[m]) }
+  return { ...lab, values: defaults[labId(m, lab)].slice() }
+}
+
+export function validLab(m, lab) {
+  const v = lab.values,
+    id = labId(m, lab)
+  if (!Array.isArray(v) || !v.every(Number.isInteger) || !defaults[id]) return false
+  if (id === 4) return new Set(v).size === v.length && v.every((x) => x >= 0 && x <= 2)
+  if (id === 6 && v.length === 3)
+    return v.slice(0, 2).every((n) => n === 0 || n === 1) && v[2] >= 0 && v[2] <= 2
+  if (v.length !== defaults[id].length) return false
+  const [a, b] = v
+  if (id === 9) return a >= 0 && a <= 100 && a % 5 === 0 && (b === 0 || b === 1)
+  if (id === 11) return a >= 0 && a <= routes.length && b >= -1 && b < 4
+  if (v.length > 1) return v.every((n) => n === 0 || n === 1)
+  return a >= (id === 0 ? -1 : 0) && a <= [2, 2, 0, 120, 0, 0, 0, 100][id]
+}
 
 export function simulate(index, v) {
   const [a, b] = v
@@ -44,13 +81,27 @@ export function simulate(index, v) {
     case 5:
       return { solved: a === 1 && b === 1, id: a + 2 * b }
     case 6: {
-      const sum = a + b - 1.5
-      return { solved: sum >= 0, sum, out: Number(sum >= 0) }
+      const bias = [1.5, 1, 0.5][v[2] ?? 0]
+      const sum = a + b - bias
+      return { solved: sum > 0, bias, sum, out: Number(sum > 0) }
     }
     case 7: {
       const sum = (a * 8 + (100 - a) * 4) / 100
       return { solved: sum === 7, sum }
     }
+    case 9: {
+      const estimates = rounds[b]
+      const sorted = estimates.slice().sort((x, y) => x - y)
+      const median = sorted[2]
+      return { solved: b === 1 && a === median, median, sorted, estimates, round: b, matched: a === median }
+    }
+    case 10: {
+      const count = v.reduce((n, x) => n + x, 0)
+      const solved = count === 2 && Boolean(v[2] && (a || b))
+      return { solved, count, duplicate: Boolean(a && b), fixed: !!v[3], minor: !!v[4] }
+    }
+    case 11:
+      return { solved: a === routes.length, step: a, failed: b !== -1 }
     case 8: {
       const spent = v.reduce((cost, value, i) => cost + value * [3, 2, 2, 1, 1][i], 0)
       const tests = [v[1] || v[0], v[2], v[4]]
@@ -73,6 +124,12 @@ const meter = (percent, label) =>
 function challenge(m, v, s) {
   const [a, b] = v
   switch (m) {
+    case 9:
+      return delphi(a, s)
+    case 10:
+      return chooseAxes(v, s)
+    case 11:
+      return routeTicket(s)
     case 0:
       return [
         t('A campus in 2040', 'جامعة عام 2040', 'Університет у 2040 році'),
@@ -246,17 +303,26 @@ function challenge(m, v, s) {
       return [
         t('Fire the neuron', 'فعّل الخلية العصبية', 'Активуй нейрон'),
         t(
-          'Turn the output to 1. Both weights are 1, the bias is −1.5 and the threshold is zero.',
-          'اجعل الناتج 1. الوزنان 1 والانحياز ‎−1.5‎ والعتبة صفر.',
-          'Отримай вихід 1. Обидві ваги дорівнюють 1, зміщення −1,5 і поріг нуль.',
+          'Make the neuron fire. Both weights are 1. Change the bias to test what happens exactly at zero.',
+          'فعّل الخلية. الوزنان 1. غيّر الانحياز واختبر شو بصير لما المجموع يساوي صفر بالضبط.',
+          'Отримай вихід 1. Обидві ваги дорівнюють 1. Зміни зміщення й перевір, що буде за нульової суми.',
         ),
-        switcher(0, `<bdi>x₁ = ${a}</bdi>`, a) + switcher(1, `<bdi>x₂ = ${b}</bdi>`, b),
-        `<div class="formula" dir="ltr">${a} + ${b} − 1.5 = ${s.sum}</div>` +
-          signal(t('Output', 'الناتج', 'Вихід') + ' ' + s.out, s.out),
+        switcher(0, `<bdi>x₁ = ${a}</bdi>`, a) +
+          switcher(1, `<bdi>x₂ = ${b}</bdi>`, b) +
+          `<div class="bias-options" role="group" aria-label="${t('Bias', 'الانحياز', 'Зміщення')}"><b>${t('Bias', 'الانحياز', 'Зміщення')}</b>${[1.5, 1, 0.5].map((bias, i) => `<button dir="ltr" data-bias="${i}" aria-pressed="${s.bias === bias}">−${bias}</button>`).join('')}</div>`,
+        `<div class="formula" dir="ltr">${a} + ${b} − ${s.bias} = ${s.sum}</div>` +
+          signal(t('Output', 'الناتج', 'Вихід') + ' ' + s.out, s.out) +
+          (s.sum === 0
+            ? t(
+                'At equality the output stays 0. The sum must exceed zero.',
+                'عند المساواة الناتج بظلّ 0. لازم المجموع يتجاوز الصفر.',
+                'За рівності вихід 0. Сума має перевищувати нуль.',
+              )
+            : ''),
         t(
-          'The neuron fires when the weighted sum plus the bias reaches zero or higher.',
-          'تعمل الخلية عندما يصبح المجموع الموزون مع الانحياز صفرًا أو أكثر.',
-          'Нейрон спрацьовує, коли зважена сума зі зміщенням досягає нуля або більше.',
+          'As on slide 11, the weighted sum plus the bias must be greater than zero.',
+          'حسب الشريحة 11، لازم المجموع الموزون مع الانحياز يتجاوز الصفر.',
+          'Як на слайді 11, зважена сума зі зміщенням має перевищувати нуль.',
         ),
       ]
     case 7:
@@ -310,22 +376,232 @@ function challenge(m, v, s) {
 }
 
 export function labHtml(m, lab) {
-  const sim = simulate(m, lab.values)
-  const [title, prompt, controls, output, hint] = challenge(m, lab.values, sim)
-  return `<h2 id="lab-title">${title}</h2><p>${prompt}</p>
+  const id = labId(m, lab)
+  const sim = simulate(id, lab.values)
+  const [title, prompt, controls, output, hint] = challenge(id, lab.values, sim)
+  const swap = lab.alternate
+    ? t('Original lab', 'المختبر الأصلي', 'Основний дослід')
+    : {
+        3: t('Delphi lab', 'مختبر دلفي', 'Метод Дельфі'),
+        5: t('Choose axes', 'اختيار المحاور', 'Вибір осей'),
+        6: t('City desk', 'مكتب البلاغات', 'Міські заявки'),
+      }[m]
+  return `<h2 id="lab-title" tabindex="-1">${title}</h2><p>${prompt}</p>
     <div class="controls">${controls}</div>
     <output aria-live="polite" class="readout ${sim.solved ? 'ok' : ''}">${output}${sim.solved ? `<strong>${icon('check')}${t('Target reached', 'تحقّق الهدف', 'Мети досягнуто')}</strong>` : ''}</output>
     <div class="actions"><button class="btn primary" data-do="solve" ${sim.solved ? '' : 'disabled'}>${m === 8 ? t('Activate', 'تشغيل', 'Активувати') : t('Start challenges', 'ابدأ التحديات', 'До завдань')}</button>
-    ${button('hint', t('Hint', 'تلميح', 'Підказка'), 'text', 'help')}</div>${lab.hint ? `<p class="hint">${esc(hint)}</p>` : ''}`
+    ${button('hint', t('Hint', 'تلميح', 'Підказка'), 'text', 'help')}</div>${lab.hint ? `<p class="hint">${esc(hint)}</p>` : ''}
+    <div class="lab-foot">${cite(labSources[id])}${caseLabs[m] ? button('changeLab', swap, 'small', 'sliders') : ''}</div>`
 }
 
 export function interact(m, lab, target) {
   const { flip, select, sequence, range } = target.dataset
   const v = lab.values
+  if (target.dataset.bias !== undefined) v[2] = +target.dataset.bias
   if (flip !== undefined) v[+flip] = 1 - v[+flip]
   if (select !== undefined) v[0] = +select
   if (sequence !== undefined)
     lab.values = v.includes(+sequence) ? v.filter((n) => n !== +sequence) : [...v, +sequence]
   if (range !== undefined) v[0] = Number(target.value)
-  return simulate(m, lab.values).solved
+  const id = labId(m, lab)
+  if (id === 9 && target.dataset.publish !== undefined && v[1] === 0 && simulate(id, v).matched) v[1] = 1
+  if (id === 11 && target.dataset.route !== undefined && v[0] < routes.length) {
+    const action = Number(target.dataset.route)
+    if (action === routes[v[0]]) {
+      v[0]++
+      v[1] = -1
+    } else v[1] = action
+  }
+  if (id === 11 && target.dataset.reset !== undefined) lab.values = [0, -1]
+  return simulate(id, lab.values).solved
+}
+
+function delphi(value, s) {
+  const estimates = s.estimates
+    .map((n, i) => `<span class="bar-vote" style="--vote:${n}px"><b>${n}%</b><i></i></span>`)
+    .join('')
+  const feedback = s.matched
+    ? `<bdi dir="ltr">${s.sorted.map((x) => x + '%').join(' · ')}</bdi>` +
+      (s.round === 0
+        ? `<button class="btn small" data-publish>${t('Share the median and request revisions', 'شارك الوسيط واطلب مراجعة التقديرات', 'Повідомити медіану й попросити нові оцінки')}</button>`
+        : t(
+            'The median moved from 40% to 45%. Estimates are closer, but the whole panel could still share a bias.',
+            'انتقل الوسيط من 40% إلى 45%. التقديرات تقاربت، لكن ممكن يظلّ في تحيّز مشترك بين الخبراء.',
+            'Медіана зросла з 40% до 45%. Оцінки зблизились, але спільне упередження досі можливе.',
+          ))
+    : t(
+        'How many estimates are below your mark? Aim for two below and two above.',
+        'كم تقدير تحت اختيارك؟ خلّي تقديرين تحته وتقديرين فوقه.',
+        'Скільки оцінок нижчі від твого числа? Потрібно дві нижчі й дві вищі.',
+      )
+  return [
+    t('Run a Delphi panel', 'أدِر جولتين من دلفي', 'Проведи раунди Дельфі'),
+    t(
+      'Five experts privately estimate AI adoption by 2035. Set the median for each round.',
+      'خمسة خبراء قدّروا بشكل مستقل نسبة تبنّي الذكاء الاصطناعي بحلول 2035. اضبط الوسيط بكل جولة.',
+      'П’ятеро експертів анонімно оцінюють поширення ШІ до 2035 року. Встанови медіану для кожного раунду.',
+    ),
+    `<b>${t('Anonymous round', 'جولة مجهولة الهوية', 'Анонімний раунд')} <bdi>${s.round + 1} / 2</bdi></b><div class="panel-votes" dir="ltr">${estimates}</div>` +
+      slider(0, 100, 5, value, t('Median (%)', 'الوسيط (%)', 'Медіана (%)')),
+    meter(value, `<bdi>${value}%</bdi>`) + feedback,
+    t(
+      'Sort the five numbers. The third number is the median. Only the group statistic goes back to the experts.',
+      'رتّب الأرقام الخمسة. الرقم الثالث هو الوسيط. الخبراء بستلموا إحصائية المجموعة فقط.',
+      'Розташуй п’ять чисел за зростанням. Третє число є медіаною. Експертам передають лише групову статистику.',
+    ),
+  ]
+}
+
+function chooseAxes(v, s) {
+  const options = [
+    t(
+      'Share of AI users · high impact, uncertain',
+      'نسبة مستخدمي الذكاء الاصطناعي · أثر كبير، غير مؤكّدة',
+      'Частка користувачів ШІ · великий вплив, непевна',
+    ),
+    t(
+      'Share of non-users · high impact, uncertain',
+      'نسبة غير المستخدمين · أثر كبير، غير مؤكّدة',
+      'Частка тих, хто не користується ШІ · великий вплив, непевна',
+    ),
+    t(
+      'Privacy rules · high impact, uncertain',
+      'قواعد الخصوصية · أثر كبير، غير مؤكّدة',
+      'Правила приватності · великий вплив, непевні',
+    ),
+    t(
+      'Signed lease · high impact, fixed',
+      'عقد إيجار موقّع · أثر كبير، محسوم',
+      'Укладена оренда · великий вплив, фіксована',
+    ),
+    t(
+      'Logo colour · low impact, uncertain',
+      'لون الشعار · أثر محدود، غير مؤكّد',
+      'Колір логотипа · малий вплив, непевний',
+    ),
+  ]
+  const result = s.solved
+    ? `<div class="axis-worlds">${(v[0] ? [2, 3, 0, 1] : [3, 2, 1, 0]).map((i) => `<span>${world()[i]}</span>`).join('')}</div>`
+    : s.duplicate
+      ? t(
+          'Users and non-users add up to 100%. They cannot vary independently.',
+          'مجموع المستخدمين وغير المستخدمين 100%. ما بقدروا يتغيّروا باستقلال.',
+          'Разом користувачі та решта становлять 100%. Ці частки взаємозалежні.',
+        )
+      : s.fixed
+        ? t(
+            'The lease is already signed. Keep it in all four worlds.',
+            'العقد موقّع. احتفظ فيه بكل العوالم الأربعة.',
+            'Договір підписано. Врахуй його в усіх світах.',
+          )
+        : s.minor
+          ? t(
+              'Set aside the low-impact factor.',
+              'استبعد العامل قليل الأثر.',
+              'Відклади маловпливовий чинник.',
+            )
+          : t(
+              'Select two factors that can vary independently.',
+              'اختَر عاملين ممكن يتغيّروا بشكل مستقل.',
+              'Вибери два незалежні чинники.',
+            )
+  return [
+    t('Design the 2×2 matrix', 'صمّم مصفوفة 2×2', 'Створи матрицю 2×2'),
+    t(
+      'Which two critical uncertainties create four different futures for campus tutoring?',
+      'أي عاملين حاسمين وغير مؤكّدين بصنعوا أربع مستقبلات مختلفة للتدريس بالجامعة؟',
+      'Які дві критичні невизначеності дають чотири варіанти навчання?',
+    ),
+    options.map((item, i) => switcher(i, item, v[i])).join(''),
+    `<b>${t('Axes selected', 'المحاور المختارة', 'Обрані осі')} <bdi>${s.count} / 2</bdi></b>` + result,
+    t(
+      'Pair adoption or its opposite with a factor that can change separately.',
+      'اربط التبنّي أو عكسه بعامل ممكن يتغيّر لحاله.',
+      'Поєднай поширення або його протилежність з окремим чинником.',
+    ),
+  ]
+}
+
+function routeTicket(s) {
+  const reports = [
+    t(
+      '“The streetlight is out.” No address was supplied.',
+      '«ضوّ الشارع مطفّي». ما وصل عنوان.',
+      '«Ліхтар не працює». Адресу не вказано.',
+    ),
+    t(
+      'New report of an open manhole. The address is verified and the urgency flag is on.',
+      'بلاغ جديد عن فتحة صرف مكشوفة. العنوان مؤكّد والبلاغ معلّم كعاجل.',
+      'Нове звернення про відкритий люк. Адресу перевірено, позначено як термінове.',
+    ),
+    t(
+      'A waste collection report. The address failed both lookup attempts in Al-Khalil.',
+      'بلاغ نفايات. فشل التحقّق من العنوان بالصيغتين داخل الخليل.',
+      'Звернення про сміття. Обидві спроби перевірки адреси в Аль-Халілі не вдалися.',
+    ),
+    t(
+      'The streetlight caller sent an address. It is verified. The request is routine.',
+      'صاحب بلاغ الإنارة بعت العنوان وتحقّقنا منه. الطلب عادي.',
+      'Автор звернення про ліхтар надіслав адресу. Її перевірено. Заявка звичайна.',
+    ),
+  ]
+  const responses = [
+    t('Ask for an address', 'اطلب العنوان', 'Запитати адресу'),
+    t(
+      'Explain failed verification, no ticket',
+      'وضّح فشل التحقّق دون تسجيل',
+      'Пояснити відмову без реєстрації',
+    ),
+    t('Issue and confirm a ticket', 'سجّل التذكرة وأكّدها', 'Створити й підтвердити заявку'),
+    t(
+      'Issue, confirm and alert the operator',
+      'سجّل وأكّد ونبّه المشغّل',
+      'Зареєструвати, підтвердити й сповістити оператора',
+    ),
+  ]
+  const explanation = [
+    t(
+      'A missing field calls for a follow-up before verification.',
+      'الحقل الناقص لازم نطلبه قبل التحقّق.',
+      'Уточни відсутні дані перед перевіркою.',
+    ),
+    t(
+      'An urgent verified request needs both a ticket and an operator alert.',
+      'البلاغ العاجل المؤكّد بحاجة لتذكرة وتنبيه للمشغّل.',
+      'Перевірена термінова заявка потребує реєстрації та сповіщення.',
+    ),
+    t(
+      'Both checks failed. Tell the resident why no ticket was created.',
+      'فشلت المحاولتان. وضّح للمواطن ليش ما تسجّلت تذكرة.',
+      'Обидві перевірки не вдалися. Поясни мешканцю відсутність реєстрації.',
+    ),
+    t(
+      'A verified routine request gets a ticket without an urgent alert.',
+      'الطلب العادي المؤكّد بحصل على تذكرة بدون تنبيه عاجل.',
+      'Перевірену звичайну заявку реєструють без термінового сповіщення.',
+    ),
+  ]
+  const step = s.step
+  return [
+    t('Work the city desk', 'استلم مكتب البلاغات', 'Опрацюй міські заявки'),
+    t(
+      'Route four simulated messages using the n8n assignment rules. All actions stay in the game.',
+      'وجّه أربع رسائل افتراضية حسب تمرين n8n. كل الإجراءات داخل اللعبة.',
+      'Скеруй чотири умовні повідомлення за правилами завдання n8n. Усі дії залишаються в грі.',
+    ),
+    s.solved
+      ? `<button data-reset>${t('Try again', 'جرّب مجدّدًا', 'Спробувати знову')}</button>`
+      : `<div class="dispatch-note" tabindex="-1" role="status">${icon('phone')}<b>${reports[step]}</b></div><div class="choices">${responses.map((text, i) => `<button data-route="${i}">${text}</button>`).join('')}</div>`,
+    meter(step * 25, `<bdi>${step} / 4</bdi>`) +
+      (s.failed
+        ? explanation[step]
+        : step
+          ? explanation[step - 1]
+          : t('Check address status first.', 'راجع حالة العنوان أوّلًا.', 'Спочатку перевір стан адреси.')),
+    t(
+      'Only verified addresses get a ticket. Alert the operator when urgency is true.',
+      'فقط العناوين المؤكّدة بتحصل على تذكرة. نبّه المشغّل للحالات العاجلة.',
+      'Заявку реєструють лише після перевірки адреси. Про термінові випадки повідомляють оператора.',
+    ),
+  ]
 }

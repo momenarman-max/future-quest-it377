@@ -1,6 +1,8 @@
 import { $, tr as t, langs, button, tool, icon, bot, island, esc, sound, effects, burst } from './ui.js'
 import {
   course,
+  keysFor,
+  isPreviousRoute,
   islands,
   duelScore,
   current,
@@ -18,7 +20,8 @@ import {
   pending,
   review,
 } from './engine.js'
-import { newLab, interact, labHtml, simulate } from './labs.js'
+import { cite } from './sources.js'
+import { newLab, interact, labHtml, simulate, labId, caseLabs } from './labs.js'
 import { controlsHtml, actionsHtml, answer, diagram } from './quiz.js'
 
 const app = $('#app'),
@@ -74,9 +77,13 @@ const modeName = (mode) =>
     ? duelName()
     : mode === 'class'
       ? t('Class quest', 'مسار الصف', 'Маршрут курсу')
-      : mode === 'full'
-        ? t('Full practice', 'التدريب الكامل', 'Повна практика')
-        : missions[mode].short
+      : mode === 'cases'
+        ? t('Case Quest', 'تحدّيات تطبيقية', 'Практичні кейси')
+        : mode === 'lectures'
+          ? t('Lectures 1–5', 'المحاضرات 1–5', 'Лекції 1–5')
+          : mode === 'full'
+            ? t('Full practice', 'التدريب الكامل', 'Повна практика')
+            : missions[mode].short
 const here = () => (page === 'bonus' ? 8 : islandOf(current(run)))
 const mapName = () => t('World Map', 'خريطة العالم', 'Карта світу')
 const guideName = () => t('Field Guide', 'دليل المساق', 'Довідник')
@@ -144,8 +151,9 @@ function mapHtml() {
     </div>
     <div class="actions">
       ${run ? button('results', t('My progress', 'تقدّمي', 'Мій прогрес'), '', 'chart') : ''}
-      ${button('go-class', modeName('class') + ' (24)', 'primary', 'play')}
-      ${route('full', modeName('full') + ' (47)')}
+      ${button('go-class', modeName('class') + ' (' + keysFor('class').length + ')', 'primary', 'play')}
+      ${button('go-cases', modeName('cases') + ' (' + keysFor('cases').length + ')', '', 'sliders')}
+      ${route('full', modeName('full') + ' (' + keysFor('full').length + ')')}
       ${button('bonus', (state.final ? t('Beacon online', 'المنارة تعمل', 'Маяк увімкнено') : t('Final beacon', 'المنارة الأخيرة', 'Фінальний маяк')) + ' ' + count() + '/8', 'dark', 'gem')}
     </div>
   </section>`
@@ -154,9 +162,15 @@ function lesson(m) {
   const data = missions[m]
   return `<h2>${esc(data.lesson.title)}</h2><p>${esc(data.lesson.setup)}</p><p>${esc(data.lesson.reveal)}</p>
     <ul>${data.notes.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
-    <p class="source">${esc(data.ref)}</p>`
+    ${cite(data.reading)}`
 }
 function goal(m, topic) {
+  if (run.mode === 'lectures' && m === 0)
+    return t(
+      'Review five readings across six islands. After each answer, check the file and page below the explanation.',
+      'راجع المحاضرات الخمس عبر ست جزر. بعد كل إجابة بتلاقي الملف والصفحة تحت التفسير.',
+      'Повтори п’ять лекцій на шести островах. Після кожної відповіді звір файл і сторінку під поясненням.',
+    )
   if (m === 0 && count() === 0 && run.mode !== '0')
     return t(
       'The campus beacon is dark. Earn one crystal on each of eight islands to bring it back online.',
@@ -202,7 +216,7 @@ function questionPage() {
         ${diagram(q)}${run.mode !== 'duel' && !run.review && combo > 1 ? `<strong class="combo">${icon('bolt')}${combo} ${t('in a row', 'على التوالي', 'поспіль')}</strong>` : ''}
       </aside>
       <section class="sheet challenge">
-        <h1>${esc(q.title)}</h1><p>${esc(q.prompt)}</p>
+        <h1>${esc(q.title)}</h1>${q.source === 'X' && run.draft.checked === null ? cite(q.source) : ''}<p>${esc(q.prompt)}</p>
         <div id="choices">${controlsHtml(q, run.draft)}</div>
         <div id="actions">${actionsHtml(q, run.draft, !!run.review)}</div>
       </section>
@@ -281,6 +295,17 @@ function resultsHtml() {
       ${full ? button('restart', t('Play again', 'العب مجددًا', 'Зіграти ще')) : ''}
       ${button('print', t('Print report', 'اطبع التقرير', 'Друкувати звіт'), '', 'printer')}
     </div>
+    ${
+      missed.length
+        ? `<details class="study-list" open><summary>${t('What to revisit', 'شو تراجع؟', 'Що повторити')} (${missed.length})</summary>
+    <ul>${missed
+      .map((key) => {
+        const question = questionOf(key, missions)
+        return `<li><b>${esc(question.title)}</b>${cite(question.source)}</li>`
+      })
+      .join('')}</ul></details>`
+        : ''
+    }
     ${mList
       .map((m) => {
         const s = stats(run, m),
@@ -295,34 +320,36 @@ function resultsHtml() {
 }
 function examplesHtml() {
   const list = missions
-    .flatMap((m, i) => m.examples.map((item) => ({ item, i })))
+    .flatMap((m, i) => m.examples.map((item, j) => ({ item, i, source: m.exampleSources[j] })))
     .filter(({ item, i }) =>
       query ? item.join(' ').toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()) : i === lib,
     )
   return (
     list
       .map(
-        ({ item: [name, img, desc], i }) => `<article class="example">${icon(img)}<div>
-    <h2>${esc(name)}</h2><p>${esc(desc)}</p>${query ? button('topic-' + i, esc(missions[i].short), 'text small') : ''}</div></article>`,
+        ({ item: [name, img, desc], i, source }) => `<article class="example">${icon(img)}<div>
+    <h2>${esc(name)}</h2><p>${esc(desc)}</p>${cite(source)}${query ? button('topic-' + i, esc(missions[i].short), 'text small') : ''}</div></article>`,
       )
       .join('') ||
     `<p>${t('No examples found. Try another term.', 'ما في نتائج. جرّب كلمة ثانية.', 'Збігів немає. Спробуй інше слово.')}</p>`
   )
 }
 function libraryHtml() {
+  const size = missions.reduce((sum, m) => sum + m.examples.length, 0)
   return `<section class="sheet library">
     <h1>${guideName()}</h1>
     <div class="lib-tools">
       <select aria-label="${t('Topic', 'الموضوع', 'Тема')}" id="chapter">
         ${missions.map((m, i) => `<option value="${i}" ${i === lib ? 'selected' : ''}>${i + 1}. ${esc(m.name)}</option>`).join('')}
       </select>
-      <input type="search" id="search" value="${esc(query)}" aria-label="${t('Search', 'ابحث', 'Пошук')}" placeholder="${t('Search 78 examples', 'ابحث في 78 مثالًا', 'Пошук серед 78 прикладів')}">
+      <input type="search" id="search" value="${esc(query)}" aria-label="${t('Search', 'ابحث', 'Пошук')}" placeholder="${t(`Search ${size} examples`, `ابحث في ${size} مثالًا`, `Пошук серед ${size} прикладів`)}">
       ${button('go-' + lib, t('Play island', 'العب الجزيرة', 'Грати'), 'primary', 'play')}
+      ${button('go-lectures', modeName('lectures') + ' (' + keysFor('lectures').length + ')', '', 'book')}
       ${run && run.screen !== 'results' ? button('resume', resume()) : ''}
     </div>
     <details><summary>${t('Lesson and course sources', 'الدرس ومراجع المساق', 'Урок і джерела курсу')}</summary>
       ${lesson(lib)}
-      <p class="source">${t('The original IT377 game also cites PPU E-Class lectures, the study guides and the following slides.', 'تستند اللعبة الأصلية أيضًا إلى محاضرات PPU E-Class وأدلّة المراجعة والشرائح التالية.', 'Оригінальна гра IT377 також посилається на лекції PPU E-Class, навчальні матеріали та ці слайди.')} <bdi>توجهات (2).pdf</bdi> / <bdi>5_Scenarios.pdf</bdi></p>
+      <p class="source">${t('Page numbers refer to the individual course files. Practice cases use invented details. Extra practice goes beyond the available readings.', 'أرقام الصفحات حسب كل ملف من ملفات المساق. الحالات التطبيقية فيها تفاصيل افتراضية، والتدريب الإضافي بتوسّع خارج القراءات المتاحة.', 'Номери сторінок відповідають окремим файлам курсу. У вправах є вигадані деталі. Додаткові завдання виходять за межі наявних матеріалів.')}</p>
       ${lib === 6 ? `<img class="slide" src="./art/perceptron.jpg" loading="lazy" alt="${t('Perceptron lecture slide', 'شريحة الخلية العصبية', 'Слайд лекції про перцептрон')}">` : ''}
       ${lib === 7 ? '<a target="_blank" rel="noreferrer" href="https://ig.ft.com/generative-ai/">Financial Times — Generative AI exists because of the transformer</a>' : ''}
     </details>
@@ -339,7 +366,7 @@ function ending() {
 }
 function render(keep = false) {
   const active = page === 'run' ? run.screen : page
-  if (active === 'lab') run.lab ??= newLab(here())
+  if (active === 'lab') run.lab ??= newLab(here(), run.mode === 'cases')
   if (active === 'question') run.draft ??= draftFor(questionOf(current(run)))
   document.body.dataset.screen = active
   header()
@@ -380,6 +407,7 @@ function launch(mode, restart = false) {
     modal(
       modeName(mode),
       `<p>${t('Answered', 'أجبت عن', 'Відповіді')} <bdi>${Object.keys(prev.results).length} / ${prev.path.length}</bdi></p>
+      ${isPreviousRoute(prev) ? `<p>${t('This save follows the earlier question set. Start over for the expanded set or choose Case Quest to play the new questions separately.', 'هاي الجولة محفوظة بالأسئلة السابقة. ابدأ من جديد للمجموعة الموسّعة أو اختَر تحدّيات تطبيقية لتجربة الأسئلة الجديدة لحالها.', 'Ця спроба має попередній набір завдань. Почни заново для повного набору або обери практичні кейси для нових завдань.')}</p>` : ''}
       <p>${t('Restarting replaces this run. Best stars stay saved.', 'البدء من جديد يستبدل هذه الجولة. أفضل نجومك محفوظة.', 'Нова гра замінить цю спробу. Найкращі зірки збережуться.')}</p>
       <div class="actions">${button('load', prev.screen === 'results' ? resultsLabel() : resume(), 'primary')}${button('replace', t('Start over', 'ابدأ من جديد', 'Спочатку'))}</div>`,
     )
@@ -421,7 +449,8 @@ function help() {
     helpName(),
     `<p>${t('The campus beacon went dark in 2040. Help your robot recover eight crystals and switch it back on.', 'انطفأت منارة الجامعة عام 2040. ساعد الروبوت في جمع ثماني بلورات وإعادتها للعمل.', 'У 2040 році маяк університету згас. Допоможи роботу зібрати вісім кристалів і ввімкнути його.')}</p>
     <ol>
-      <li>${t('Try the lab on each island, then solve three challenges on the class quest. The World Map also has all 47 practice questions.', 'جرّب مختبر كل جزيرة ثم حلّ ثلاثة تحديات في مسار الصف. من الخريطة يمكنك اختيار التدريب الكامل بكل أسئلته الـ47.', 'Пройди дослід і три завдання на кожному острові. На карті можна вибрати всі 47 завдань.')}</li>
+      <li>${t('Play a lab and three questions on each island. On the World Map choose Case Quest for the new cases, or Full practice for every question.', 'جرّب مختبر وثلاثة أسئلة بكل جزيرة. من الخريطة اختَر تحدّيات تطبيقية للأسئلة الجديدة أو التدريب الكامل لكل الأسئلة.', 'На кожному острові є дослід і три завдання. На карті є нові практичні кейси або повний набір завдань.')}</li>
+      <li>${t('For the five readings only, choose Lectures 1–5 in the Field Guide.', 'لمراجعة الملفات الخمسة فقط اختَر المحاضرات 1–5 من دليل المساق.', 'Щоб повторити лише п’ять лекцій, вибери «Лекції 1–5» у довіднику.')}</li>
       <li>${t('Finish an island with at least one correct answer to earn a crystal. A perfect first try earns three stars.', 'أنهِ الجزيرة بإجابة صحيحة واحدة على الأقل لتحصل على بلورتها. إذا صحّت كل إجاباتك من المحاولة الأولى تكسب ثلاث نجوم.', 'Заверши острів з хоча б однією правильною відповіддю для кристала. Усі правильні з першого разу дають три зірки.')}</li>
       <li>${t('Each correct first answer earns 10 XP. Review missed answers at the end without changing your original score.', 'كل إجابة صحيحة من أول محاولة تكسبك عشر نقاط خبرة. راجع الأخطاء في النهاية دون تغيير نتيجتك الأصلية.', 'За правильну першу відповідь отримуєш 10 XP. Повторення в кінці не змінює початковий бал.')}</li>
     </ol>
@@ -513,9 +542,17 @@ const actions = {
     refreshLab()
     $('.hint')?.scrollIntoView({ block: 'nearest' })
   },
+  changeLab: () => {
+    const m = here()
+    if (page !== 'run' || run.screen !== 'lab' || !caseLabs[m]) return
+    run.lab = newLab(m, !run.lab.alternate)
+    render(true)
+    $('#lab-title').focus()
+  },
   solve: () => {
     const final = page === 'bonus'
-    if (!simulate(here(), final ? bonus.values : run.lab.values).solved) return
+    const currentLab = final ? bonus : run.lab
+    if (!simulate(labId(here(), currentLab), currentLab.values).solved) return
     if (final) {
       state.final = true
       sound('finish')
@@ -577,7 +614,7 @@ function refreshLab(target) {
   const lab = page === 'bonus' ? bonus : run.lab
   const m = here()
   if (target) {
-    const was = simulate(m, lab.values).solved
+    const was = simulate(labId(m, lab), lab.values).solved
     const now = interact(m, lab, target)
     if (now && !was) sound('good')
     else if (!target.matches('input')) sound()
@@ -587,11 +624,17 @@ function refreshLab(target) {
     const temp = document.createElement('div')
     temp.innerHTML = labHtml(m, lab)
     $('output', wrap).replaceWith($('output', temp))
-    $('[data-do="solve"]', wrap).disabled = !simulate(m, lab.values).solved
+    $('[data-do="solve"]', wrap).disabled = !simulate(labId(m, lab), lab.values).solved
   } else {
     const index = [...wrap.querySelectorAll('button')].indexOf(target)
     wrap.innerHTML = labHtml(m, lab)
-    const focus = index < 0 ? $('[data-do="hint"]') : wrap.querySelectorAll('button')[index]
+    const focus = target?.matches('[data-publish]')
+      ? $('[data-range]', wrap)
+      : target?.matches('[data-route],[data-reset]')
+        ? $('.dispatch-note', wrap) || $('[data-do="solve"]', wrap)
+        : index < 0
+          ? $('[data-do="hint"]')
+          : wrap.querySelectorAll('button')[index]
     focus?.focus({ preventScroll: true })
   }
   save()

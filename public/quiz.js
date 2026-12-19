@@ -1,4 +1,5 @@
 import { tr as t, esc, word, button, icon } from './ui.js'
+import { cite } from './sources.js'
 import { ready, pair } from './engine.js'
 
 const mark = (correct) => icon(correct ? 'check' : 'close')
@@ -100,7 +101,7 @@ export function actionsHtml(q, d, reviewing) {
   return `<section tabindex="-1" id="feedback" class="feedback ${d.checked ? 'right' : 'wrong'}" role="status">
     <h2>${mark(d.checked)} ${d.checked ? (reviewing ? t('Corrected', 'تمّ التصحيح', 'Виправлено') : t('Correct! +10 XP', 'إجابة صحيحة! ‎+10 XP‎', 'Правильно! +10 XP')) : t('Let’s review', 'نراجعها معًا', 'Розберімося')}</h2>
     <p>${esc(q.why)}</p>${d.checked ? '' : `<div class="solution"><strong>${t('Correct answer', 'الإجابة الصحيحة', 'Правильна відповідь')}</strong> ${solution}</div>`}
-    </section><div class="actions">${button('next', t('Continue', 'متابعة', 'Далі'), 'primary', 'play')}</div>`
+    ${cite(q.source)}</section><div class="actions">${button('next', t('Continue', 'متابعة', 'Далі'), 'primary', 'play')}</div>`
 }
 
 export function diagram({ visual: v }) {

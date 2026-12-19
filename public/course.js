@@ -1,4 +1,4 @@
-// Mission order, assessment keys and examples from the original IT377 game.
+// Keep question indices stable for saved games. Source keys are documented in sources.js.
 export const original = [
   {
     "name": "Future Thinking",
@@ -9,9 +9,9 @@ export const original = [
       "Foresight compares several futures to help us choose what to do today.",
       "A ten-year view gives change time to grow. A study can show a link without proving its cause.",
       "A future artifact makes an imagined world feel real. Think of the lab-grown meat menu or the smart kitchen.",
-      "The Futures Cone shows more outcomes further ahead. Systems thinking connects parts. Future shock is confusion from fast change."
+      "The Futures Cone shows more outcomes further ahead. Systems thinking connects parts. Future shock is confusion from fast change.",
+      "The study tracked profitability and market capitalisation growth separately over seven years."
     ],
-    "ref": "PPU Lecture 1 and IT377 study guides",
     "questions": [
       {
         "type": "choice",
@@ -34,7 +34,8 @@ export const original = [
           "Assume that university life will stay the same."
         ],
         "answer": 1,
-        "why": "Foresight explores a range of possible futures so we can prepare and make better choices today."
+        "why": "Foresight explores a range of possible futures so we can prepare and make better choices today.",
+        "source": "*1.3"
       },
       {
         "type": "tf",
@@ -56,7 +57,8 @@ export const original = [
           "False"
         ],
         "answer": 1,
-        "why": "The study shows a link. It does not prove that foresight alone caused higher profits. The lecture also shows how a confident expert prediction can fail."
+        "why": "The study shows a link. It does not prove that foresight alone caused higher profits. The lecture also shows how a confident expert prediction can fail.",
+        "source": "1.4 1.2"
       },
       {
         "type": "choice",
@@ -79,7 +81,8 @@ export const original = [
           "An artifact from the future"
         ],
         "answer": 2,
-        "why": "The team made an object from an imagined future. People can use it to discuss what life there might be like."
+        "why": "The team made an object from an imagined future. People can use it to discuss what life there might be like.",
+        "source": "*1.5-6"
       },
       {
         "type": "match",
@@ -111,14 +114,108 @@ export const original = [
           ]
         ],
         "answer": null,
-        "why": "Fast change can confuse us. Systems thinking connects parts, and the cone shows how the range of futures grows."
+        "why": "Fast change can confuse us. Systems thinking connects parts, and the cone shows how the range of futures grows.",
+        "source": "1.7 2.1-2"
+      },
+      {
+        "type": "match",
+        "title": "Read the study",
+        "prompt": "Match each result to what the figure actually measures in the lecture.",
+        "visual": {
+          "icons": [
+            "chart",
+            "clock"
+          ],
+          "labels": [
+            "2008",
+            "2015"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          [
+            "33% higher",
+            "Profitability compared with average firms"
+          ],
+          [
+            "200% higher",
+            "Growth in market capitalisation compared with average firms"
+          ],
+          [
+            "Seven years",
+            "Time between the 2008 and 2015 measurements"
+          ]
+        ],
+        "answer": null,
+        "why": "The researchers compared preparedness with later performance. A growth rate and a company’s total value measure different things.",
+        "source": "1.4",
+        "caseStudy": true
+      },
+      {
+        "type": "choice",
+        "title": "Choose a time horizon",
+        "prompt": "Two departments disagree about next year’s budget. Why might IFTF ask them to imagine the campus in ten years?",
+        "visual": {
+          "icons": [
+            "university",
+            "clock"
+          ],
+          "labels": [
+            "Budget today",
+            "Campus in ten years"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          "Longer forecasts always have smaller errors.",
+          "A decade is the only valid planning period.",
+          "A longer view can ease today’s disputes and make room for major changes."
+        ],
+        "answer": 2,
+        "why": "A decade gives changes time to grow. It can help the team agree on a desirable direction while there is still time to act.",
+        "source": "*1.3-4",
+        "caseStudy": true
+      },
+      {
+        "type": "drop",
+        "title": "Open the food museum",
+        "prompt": "Place the idea behind each imagined object next to its exhibit.",
+        "visual": {
+          "icons": [
+            "fridge",
+            "receipt"
+          ],
+          "labels": [
+            "Kitchen",
+            "Exhibits"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          [
+            "Microbiome game",
+            "A sensor and food choices help collect varied microbes"
+          ],
+          [
+            "Churchill’s Carnery",
+            "Grow a cut of meat without raising a whole animal"
+          ],
+          [
+            "Clever Kitchen Agents",
+            "Appliances compare offers and place orders"
+          ]
+        ],
+        "answer": null,
+        "why": "Each exhibit turns a present development into something visitors can question. Who controls the sensor data or the order?",
+        "source": "1.5-6",
+        "caseStudy": true
       }
     ],
     "examples": [
       [
         "Tesla's wireless vision",
         "phone",
-        "The lecture uses Tesla's 1909 idea of personal wireless messages to show how a small clue can lead to a much bigger future."
+        "The lecture attributes a vision of personal wireless messages to Tesla in 1909. Check the original before quoting the date or wording."
       ],
       [
         "Metcalfe's Internet prediction",
@@ -133,7 +230,7 @@ export const original = [
       [
         "Foresight and firm results",
         "chart",
-        "The lecture reports higher profits and faster market-value growth for firms it calls vigilant. The study shows a link, not cause and effect."
+        "In the lecture sample, vigilant firms had about 33% higher profitability and 200% higher growth in market capitalisation than average firms. This is an association."
       ],
       [
         "Microbiome food game",
@@ -159,6 +256,11 @@ export const original = [
         "New practice · Library planning",
         "book",
         "Imagine a library with several possible ways to lend books in ten years. Ask which choice today could help in more than one world."
+      ],
+      [
+        "Who counts as vigilant?",
+        "clock",
+        "A firm compares how much foresight its environment requires with how mature its practices are. A good fit is the focus of the study."
       ]
     ],
     "lesson": {
@@ -184,7 +286,20 @@ export const original = [
       },
       "recap": "Explore several possible futures to make a better choice today.",
       "bridge": "Start by looking for real signs that something is changing."
-    }
+    },
+    "exampleSources": [
+      "1.1-2",
+      "1.2",
+      "1.4",
+      "1.4",
+      "1.5",
+      "1.5",
+      "1.6",
+      "*1.5-6",
+      "*1.3-4",
+      "1.4"
+    ],
+    "reading": "1.1-7 2.1-2"
   },
   {
     "name": "Signals",
@@ -195,9 +310,9 @@ export const original = [
       "The course goes from signals to drivers, then forecasts, then scenarios.",
       "A signal is a real clue we can check now. A pattern repeats. A trend moves in one direction over time.",
       "Ask what changed, why it changed, what it could become, and if we want that future.",
-      "Follow a clue to its original source and save dated examples."
+      "Follow a clue to its original source and save dated examples.",
+      "A fair judgement names both the benefit and who could be left out."
     ],
-    "ref": "PPU Lecture 2 and the 24-task game review",
     "questions": [
       {
         "type": "order",
@@ -221,7 +336,8 @@ export const original = [
           "Write scenarios"
         ],
         "answer": null,
-        "why": "A signal is an early clue. A driver explains the change. A forecast asks how it might grow. A scenario shows life in one possible world."
+        "why": "A signal is an early clue. A driver explains the change. A forecast asks how it might grow. A scenario shows life in one possible world.",
+        "source": "2.2"
       },
       {
         "type": "choice",
@@ -245,7 +361,8 @@ export const original = [
           "Driver"
         ],
         "answer": 2,
-        "why": "The sale is one real event we can check. One event can be a signal."
+        "why": "The sale is one real event we can check. One event can be a signal.",
+        "source": "2.6-7"
       },
       {
         "type": "match",
@@ -277,7 +394,8 @@ export const original = [
           ]
         ],
         "answer": null,
-        "why": "A pattern repeats. A trend has a direction over time. A driver explains why the change is happening."
+        "why": "A pattern repeats. A trend has a direction over time. A driver explains why the change is happening.",
+        "source": "*2.2-3 2.7"
       },
       {
         "type": "drop",
@@ -311,7 +429,8 @@ export const original = [
           ]
         ],
         "answer": null,
-        "why": "The farm trial, the law and the public design reveal are real events. A proposed city can be a signal when the design is shown."
+        "why": "The farm trial, the law and the public design reveal are real events. A proposed city can be a signal when the design is shown.",
+        "source": "2.4-6"
       },
       {
         "type": "order",
@@ -335,7 +454,8 @@ export const original = [
           "Is this a future we want?"
         ],
         "answer": null,
-        "why": "First describe the shift. Then find its cause, imagine what it could become, and discuss the benefits and risks."
+        "why": "First describe the shift. Then find its cause, imagine what it could become, and discuss the benefits and risks.",
+        "source": "2.6"
       },
       {
         "type": "choice",
@@ -358,7 +478,84 @@ export const original = [
           "A guess about fashion in 2040"
         ],
         "answer": 0,
-        "why": "The reported event is the clue. The article helps you find it. The lecture also uses a Mars Base visit site and a working-memory study as real clues."
+        "why": "The reported event is the clue. The article helps you find it. The lecture also uses a Mars Base visit site and a working-memory study as real clues.",
+        "source": "2.3-6"
+      },
+      {
+        "type": "choice",
+        "title": "A floating city headline",
+        "prompt": "A headline says a floating city will house thousands. What can a signal scanner verify from the Oceanix example?",
+        "visual": {
+          "icons": [
+            "city",
+            "search"
+          ],
+          "labels": [
+            "Oceanix",
+            "Evidence"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          "Thousands already live there.",
+          "A design was presented at a UN discussion.",
+          "Every coastal city will adopt the design."
+        ],
+        "answer": 1,
+        "why": "The public presentation happened. Capacity and survival in storms are claims about the proposed design that need separate evidence.",
+        "source": "2.4-6",
+        "caseStudy": true
+      },
+      {
+        "type": "order",
+        "title": "Build a signal log",
+        "prompt": "You have no topic leads yet. Follow the trail from a broad search to a record you can revisit.",
+        "visual": {
+          "icons": [
+            "search",
+            "book"
+          ],
+          "labels": [
+            "Search",
+            "Log"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          "Search for the future of clothing",
+          "Follow a specific jacket mentioned in the results",
+          "Check its launch date against the original announcement",
+          "Save the event, date and source for later comparison"
+        ],
+        "answer": null,
+        "why": "Following a small detail to a more specific source is the rabbit-hole method. Dates and repeat scans help detect patterns.",
+        "source": "*2.7",
+        "caseStudy": true
+      },
+      {
+        "type": "choice",
+        "title": "Debate the virtual runway",
+        "prompt": "Which comment answers “Do we want this future?” with a benefit, a risk and a reasoned position?",
+        "visual": {
+          "icons": [
+            "jacket",
+            "people"
+          ],
+          "labels": [
+            "Digital show",
+            "Access"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          "Open the show globally, with a low-data option so slow connections do not exclude students.",
+          "Avatar sales may double in ten years if more brands join.",
+          "Digital identity and gaming culture drive demand for outfits."
+        ],
+        "answer": 0,
+        "why": "The last question asks for a judgement. Defend either position by weighing who gains access and who could be left out.",
+        "source": "*2.6-7",
+        "caseStudy": true
       }
     ],
     "examples": [
@@ -406,6 +603,11 @@ export const original = [
         "New practice · A campus pilot",
         "university",
         "Imagine one campus lending digital textbooks for the first time. In this practice case, that specific launch is the signal."
+      ],
+      [
+        "Rabbit-hole search",
+        "search",
+        "Follow a small detail to a launch or trial, check dates and save it. Set an RSS feed to catch later developments."
       ]
     ],
     "lesson": {
@@ -433,7 +635,20 @@ export const original = [
       },
       "recap": "A signal is one clue. A pattern repeats. A trend moves in one direction over time.",
       "bridge": "Use those clues to find the force behind the change."
-    }
+    },
+    "exampleSources": [
+      "2.4",
+      "2.4-5",
+      "2.5",
+      "2.5",
+      "2.5-6",
+      "2.6-7",
+      "*2.2 2.6-7",
+      "2.7",
+      "*2.3",
+      "2.7"
+    ],
+    "reading": "2.1-7"
   },
   {
     "name": "Drivers of Change",
@@ -444,9 +659,9 @@ export const original = [
       "A driver is a force already changing the world. Use a short “from X to Y” sentence.",
       "A global driver has a wide effect. A local or field-specific driver affects a certain group or place.",
       "The Internet of Things (IoT) links physical objects so they can share data. Haptics sends feedback through touch.",
-      "Smart clothes can receive data, take an action, or change what a person feels or does."
+      "Smart clothes can receive data, take an action, or change what a person feels or does.",
+      "Ask who controls the rules and data, who can challenge an error and who bears responsibility."
     ],
-    "ref": "PPU Lecture 3 and the 24-task game review",
     "questions": [
       {
         "type": "match",
@@ -478,7 +693,8 @@ export const original = [
           ]
         ],
         "answer": null,
-        "why": "Drivers can affect the whole world or one setting. The last set of clues points to a shift from human decisions to more decisions made by algorithms."
+        "why": "Drivers can affect the whole world or one setting. The last set of clues points to a shift from human decisions to more decisions made by algorithms.",
+        "source": "3.2"
       },
       {
         "type": "tf",
@@ -502,7 +718,8 @@ export const original = [
           "False"
         ],
         "answer": 0,
-        "why": "The phone sends match data to the shirt. The shirt sends information to the fan through touch."
+        "why": "The phone sends match data to the shirt. The shirt sends information to the fan through touch.",
+        "source": "3.3"
       },
       {
         "type": "choice",
@@ -525,7 +742,8 @@ export const original = [
           "From digital shops to physical runways"
         ],
         "answer": 0,
-        "why": "Both items give a cue that changes what a person does. The connected wardrobe and the dress that reacts to stress also show clothes taking a more active role."
+        "why": "Both items give a cue that changes what a person does. The connected wardrobe and the dress that reacts to stress also show clothes taking a more active role.",
+        "source": "3.3-4"
       },
       {
         "type": "order",
@@ -548,7 +766,96 @@ export const original = [
           "Write the shift from X to Y"
         ],
         "answer": null,
-        "why": "Start with several real examples. A clear driver explains what they share and which way things are moving."
+        "why": "Start with several real examples. A clear driver explains what they share and which way things are moving.",
+        "source": "3.5"
+      },
+      {
+        "type": "order",
+        "title": "Trace the changing wardrobe",
+        "prompt": "Put the lecture’s three shifts in order of increasing influence on the wearer.",
+        "visual": {
+          "icons": [
+            "shoe",
+            "jacket"
+          ],
+          "labels": [
+            "Connected objects",
+            "Influence"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          "Ordinary garments become connected",
+          "Connected garments begin to make decisions",
+          "Clothes move from showing feelings to shaping them"
+        ],
+        "answer": null,
+        "why": "A navigation shoe receives data. An unused item might initiate a sale. A sports top can prompt a change in breathing.",
+        "source": "3.4",
+        "caseStudy": true
+      },
+      {
+        "type": "drop",
+        "title": "Inspect the prototypes",
+        "prompt": "Connect each wearable to the data or mechanism that makes it work.",
+        "visual": {
+          "icons": [
+            "phone",
+            "jacket"
+          ],
+          "labels": [
+            "Data",
+            "Response"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          [
+            "Lechal",
+            "A navigation app sends a left or right cue over Bluetooth"
+          ],
+          [
+            "Connected wardrobe",
+            "RFID tags track how often an item is worn"
+          ],
+          [
+            "Chromat",
+            "A dress expands in response to stress signals"
+          ],
+          [
+            "Vitali",
+            "A vibration and app guide a breathing exercise"
+          ]
+        ],
+        "answer": null,
+        "why": "The wardrobe was a research idea. A public demonstration or campaign can count as a signal before a product is widely sold.",
+        "source": "3.3-4",
+        "caseStudy": true
+      },
+      {
+        "type": "choice",
+        "title": "Who can challenge the decision?",
+        "prompt": "A hiring tool rejects an applicant by mistake. Which question examines the shift in power identified in the drivers lecture?",
+        "visual": {
+          "icons": [
+            "chip",
+            "people"
+          ],
+          "labels": [
+            "Hiring tool",
+            "Responsibility"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          "How fast did the software load?",
+          "Who sets the rejection rules and who can overturn the result?",
+          "How many jobs were advertised last month?"
+        ],
+        "answer": 1,
+        "why": "An algorithm can move control to whoever sets its rules. Asking who can review a decision reveals how responsibility is shared.",
+        "source": "*3.2 3.5",
+        "caseStudy": true
       }
     ],
     "examples": [
@@ -585,7 +892,7 @@ export const original = [
       [
         "Internet of Clothes",
         "jacket",
-        "A research idea uses tags to track how often clothes are worn. A forgotten item could send a message or suggest donating it."
+        "In a research concept, RFID tags track wear. A neglected garment might text its owner or offer itself for donation or sale. Mass adoption is unproven."
       ],
       [
         "Chromat dress",
@@ -601,6 +908,11 @@ export const original = [
         "New practice · Connected school items",
         "tag",
         "Imagine school bags and lab kits that can report their location. Try describing the shift from passive objects to objects that share data."
+      ],
+      [
+        "Power in algorithmic decisions",
+        "people",
+        "If a system screens applicants, ask who controls the criteria, who is responsible for errors and who has the skills to question the result."
       ]
     ],
     "lesson": {
@@ -626,7 +938,21 @@ export const original = [
       },
       "recap": "A driver explains why several signals are moving in the same direction.",
       "bridge": "Once you see the force, ask what could happen if it keeps growing."
-    }
+    },
+    "exampleSources": [
+      "3.2",
+      "3.2",
+      "3.2",
+      "3.3",
+      "3.3",
+      "3.4",
+      "3.4",
+      "3.4",
+      "3.2-3",
+      "*3.2",
+      "3.2"
+    ],
+    "reading": "3.1-5"
   },
   {
     "name": "Forecasting and Food",
@@ -636,10 +962,10 @@ export const original = [
     "notes": [
       "A forecast says what could happen under clear assumptions. A structural break can make old data less useful.",
       "The four methods use past data, expert views, system models, or several possible worlds.",
-      "Combinatorial forecasting combines signals that affect one another. A clear forecast gives a date, a daily-life outcome and a barrier.",
-      "Possible asks if there is a real path. Plausible asks if evidence supports it. Provocative asks what it makes us rethink."
+      "Combine at least three signals in the same area. Explain how they interact, state the shift, then describe daily life by a specific date.",
+      "Possible asks if there is a real path. Plausible asks if evidence supports it. Provocative asks what it makes us rethink.",
+      "Test all three criteria, revise the weakest and ask who gains, who loses and whether we want that future."
     ],
-    "ref": "PPU Lecture 4 and the 24-task game review",
     "questions": [
       {
         "type": "choice",
@@ -662,7 +988,8 @@ export const original = [
           "A Delphi round"
         ],
         "answer": 1,
-        "why": "The old link stopped holding. A trend line that uses that link can give a poor forecast after the break."
+        "why": "The old link stopped holding. A trend line that uses that link can give a poor forecast after the break.",
+        "source": "4.3"
       },
       {
         "type": "order",
@@ -687,7 +1014,8 @@ export const original = [
           "Ask experts to revise in the next round"
         ],
         "answer": null,
-        "why": "Delphi uses several rounds, anonymous answers and controlled feedback. Experts can still share the same bias."
+        "why": "Delphi uses several rounds, anonymous answers and controlled feedback. Experts can still share the same bias.",
+        "source": "4.4"
       },
       {
         "type": "choice",
@@ -710,7 +1038,8 @@ export const original = [
           "The problem is that models use too few interviews."
         ],
         "answer": 1,
-        "why": "Correct maths cannot fix a wrong assumption. The lecture uses the housing crisis as an example."
+        "why": "Correct maths cannot fix a wrong assumption. The lecture uses the housing crisis as an example.",
+        "source": "4.5"
       },
       {
         "type": "match",
@@ -746,12 +1075,13 @@ export const original = [
           ]
         ],
         "answer": null,
-        "why": "Past data can extend a trend. System models link variables. Feedback returns to the start. Scenarios test a plan in several worlds."
+        "why": "Past data can extend a trend. System models link variables. Feedback returns to the start. Scenarios test a plan in several worlds.",
+        "source": "*4.3-6"
       },
       {
         "type": "order",
         "title": "Build the future kitchen",
-        "prompt": "Put the three steps of combinatorial forecasting in order.",
+        "prompt": "Order the three broad stages of a combinatorial forecast before applying the detailed checklist.",
         "visual": {
           "icons": [
             "tag",
@@ -766,12 +1096,13 @@ export const original = [
           "kind": "flow"
         },
         "items": [
-          "Choose signals in the same area",
-          "Ask how they help or limit each other",
-          "Describe a possible outcome with a date"
+          "Identify key signals",
+          "Analyse how they interact",
+          "Model possible outcomes"
         ],
         "answer": null,
-        "why": "A label can guide low-carbon choices. A printer can shape the meal. Virtual reality can change how it tastes to the diner. How a VR experience changes meat choices was still open in the lecture."
+        "why": "Carbon labels could guide the ingredients a printer uses. VR may then affect perceived taste. Whether the cow simulation changed meat consumption was still open.",
+        "source": "4.7-9"
       },
       {
         "type": "drop",
@@ -803,7 +1134,8 @@ export const original = [
           ]
         ],
         "answer": null,
-        "why": "A working printer makes a path possible. Cost and time affect how plausible wide use is. The taste question challenges our idea of free choice."
+        "why": "A working printer makes a path possible. Cost and time affect how plausible wide use is. The taste question challenges our idea of free choice.",
+        "source": "*4.2 4.9"
       },
       {
         "type": "choice",
@@ -828,7 +1160,160 @@ export const original = [
           "Printed food is the only future."
         ],
         "answer": 1,
-        "why": "The date sets a time frame. The labels and printable meals show a real change. Cost explains what could slow it."
+        "why": "The date sets a time frame. The labels and printable meals show a real change. Cost explains what could slow it.",
+        "source": "*4.9"
+      },
+      {
+        "type": "choice",
+        "title": "Restore the air traffic index",
+        "prompt": "Set 2019 revenue passenger kilometres (RPK) to 100. The reading reports a drop of about 66% in 2020. What is the new index?",
+        "visual": {
+          "icons": [
+            "plane",
+            "chart"
+          ],
+          "labels": [
+            "RPK 100",
+            "2020"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          "66",
+          "94",
+          "34"
+        ],
+        "answer": 2,
+        "why": "100 × (1 − 0.66) = 34. The 66 measures what was lost. Even the earlier fit of R² = 0.984 did not guarantee a stable relationship with GDP.",
+        "source": "*4.3",
+        "caseStudy": true
+      },
+      {
+        "type": "choice",
+        "title": "Challenge the Delphi panel",
+        "prompt": "After three anonymous rounds, robot makers agree on a launch date. None has studied household budgets. What is the main risk?",
+        "visual": {
+          "icons": [
+            "people",
+            "robot"
+          ],
+          "labels": [
+            "Three rounds",
+            "Home robot"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          "A shared blind spot about affordability",
+          "Participants know each other’s names",
+          "There was only a single round"
+        ],
+        "answer": 0,
+        "why": "Anonymous feedback can reduce pressure. If all experts overlook the same barrier, agreement can still lead to an implausible date.",
+        "source": "*4.4",
+        "caseStudy": true
+      },
+      {
+        "type": "match",
+        "title": "What did VR actually show?",
+        "prompt": "Classify each statement by its evidence in the food lecture.",
+        "visual": {
+          "icons": [
+            "goggles",
+            "cow"
+          ],
+          "labels": [
+            "Perception",
+            "Behaviour"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          [
+            "Reported finding",
+            "Identical cheese seemed more pungent in a virtual barn"
+          ],
+          [
+            "Open question",
+            "Would seeing life as a cow reduce meat consumption?"
+          ],
+          [
+            "Unsupported leap",
+            "VR can completely replace the flavour of any meal"
+          ]
+        ],
+        "answer": null,
+        "why": "Cornell tested perceived intensity in different settings. The Stanford example asked a different question about later behaviour. Its outcome was still pending in the reading.",
+        "source": "4.8",
+        "caseStudy": true
+      },
+      {
+        "type": "order",
+        "title": "Write a forecast for the cafeteria",
+        "prompt": "Use the six-step checklist from the end of the lecture.",
+        "visual": {
+          "icons": [
+            "search",
+            "branch",
+            "people"
+          ],
+          "labels": [
+            "Signals",
+            "Interaction",
+            "Impact"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          "Choose three or more signals in the same area",
+          "Find how they enable or limit one another",
+          "Name the combined shift from X to Y",
+          "Describe daily life at a specific future date",
+          "Test possible, plausible and provocative, then revise",
+          "Ask who gains, who loses and whether we want it"
+        ],
+        "answer": null,
+        "why": "The combined shift explains what emerges from the interaction. Testing the forecast and judging its consequences are separate steps.",
+        "source": "4.9",
+        "caseStudy": true
+      },
+      {
+        "type": "drop",
+        "title": "Choose a forecasting method",
+        "prompt": "Route each brief to the method that fits the evidence available.",
+        "visual": {
+          "icons": [
+            "chart",
+            "sliders"
+          ],
+          "labels": [
+            "Evidence",
+            "Method"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          [
+            "Trend extrapolation",
+            "Extend a stable sales series by one year"
+          ],
+          [
+            "Delphi",
+            "Ask experts privately in rounds where records are scarce"
+          ],
+          [
+            "System modelling",
+            "Simulate feedback between energy costs and demand"
+          ],
+          [
+            "Scenario planning",
+            "Stress-test one plan in several different futures"
+          ]
+        ],
+        "answer": null,
+        "why": "Stable data can support extrapolation. Structured expert feedback helps with sparse data. Models capture relationships. Scenarios test decisions when conditions could change sharply.",
+        "source": "4.3-6",
+        "caseStudy": true
       }
     ],
     "examples": [
@@ -880,12 +1365,22 @@ export const original = [
       [
         "The future meal",
         "receipt",
-        "By the early 2040s, the lecture imagines a meal using printed food, a virtual taste setting and carbon data. Cost and food habits could slow adoption."
+        "The main forecast imagines software shaping taste, nutrition and carbon impact in the early 2040s. The reading also mentions an earlier version set around 2035."
       ],
       [
         "New practice · Try a slow rollout",
         "printer",
         "Suppose only some restaurants can pay for food printers. Ask what evidence would support wider use by the proposed date."
+      ],
+      [
+        "Inside Delphi",
+        "people",
+        "Anonymous questionnaires, repeated rounds, a statistical summary and controlled feedback help experts reconsider their estimates. A panel can still share a bias."
+      ],
+      [
+        "Food forecast scorecard",
+        "tag",
+        "The reading rates possibility and provocation high, plausibility medium to high. Cost, food traditions and trust in printed food can slow adoption."
       ]
     ],
     "lesson": {
@@ -913,7 +1408,23 @@ export const original = [
       },
       "recap": "Pick a method that fits the evidence. Check the assumptions before trusting the forecast.",
       "bridge": "Turn your forecast into a world where people live and make choices."
-    }
+    },
+    "exampleSources": [
+      "4.3",
+      "4.4",
+      "4.4-5",
+      "4.5",
+      "*4.4-5",
+      "4.7",
+      "4.8",
+      "4.8",
+      "4.8",
+      "4.9",
+      "*4.9",
+      "4.4",
+      "4.9"
+    ],
+    "reading": "4.1-9"
   },
   {
     "name": "Scenario Lab",
@@ -924,9 +1435,9 @@ export const original = [
       "A scenario shows how people live in one possible world. It describes how they got there.",
       "Make it believable, consistent, different, useful for a decision, and able to challenge an assumption.",
       "Trend scenarios follow a baseline. Alternatives explore key unknowns. Normative scenarios work back from a goal. Wild cards test a shock.",
-      "Try the same decision in several worlds and see where it works."
+      "Try the same decision in several worlds and see where it works.",
+      "Watch for anchoring on today, selecting only confirming evidence and staying silent for the sake of group agreement."
     ],
-    "ref": "5_Scenarios.pdf and the IT377 study guides",
     "questions": [
       {
         "type": "choice",
@@ -949,7 +1460,8 @@ export const original = [
           "In one, teachers check each reply. In the other, students use AI on their own."
         ],
         "answer": 2,
-        "why": "A different rule changes what people do each day. A small number change can leave the world much the same."
+        "why": "A different rule changes what people do each day. A small number change can leave the world much the same.",
+        "source": "*5.2"
       },
       {
         "type": "match",
@@ -987,7 +1499,8 @@ export const original = [
           ]
         ],
         "answer": null,
-        "why": "A trend gives a baseline, alternatives explore uncertainty, a normative scenario works toward a goal, and a wild card tests how well a team handles a rare shock."
+        "why": "A trend gives a baseline, alternatives explore uncertainty, a normative scenario works toward a goal, and a wild card tests how well a team handles a rare shock.",
+        "source": "5.3-4"
       },
       {
         "type": "order",
@@ -1011,7 +1524,8 @@ export const original = [
           "Decide what to start today"
         ],
         "answer": null,
-        "why": "Backcasting is the method of planning back from a desired outcome. The normative scenario describes that desired future and its path."
+        "why": "Backcasting is the method of planning back from a desired outcome. The normative scenario describes that desired future and its path.",
+        "source": "5.4"
       },
       {
         "type": "tf",
@@ -1033,7 +1547,92 @@ export const original = [
           "False"
         ],
         "answer": 1,
-        "why": "Scenarios reveal where a plan can fail. Test each option across worlds. Teams also use this to plan flexible products, prepare for shocks and build shared goals."
+        "why": "Scenarios reveal where a plan can fail. Test each option across worlds. Teams also use this to plan flexible products, prepare for shocks and build shared goals.",
+        "source": "5.4-5"
+      },
+      {
+        "type": "match",
+        "title": "Spot the planning bias",
+        "prompt": "The council is preparing for 2036. Diagnose each habit.",
+        "visual": {
+          "icons": [
+            "people",
+            "search"
+          ],
+          "labels": [
+            "Council",
+            "Bias"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          [
+            "Anchoring on the present",
+            "We use today’s rules unchanged as our only future."
+          ],
+          [
+            "Confirmation bias",
+            "We keep only interviews that support our proposal."
+          ],
+          [
+            "Groupthink",
+            "I see a problem but stay silent to preserve agreement."
+          ]
+        ],
+        "answer": null,
+        "why": "Comparing several worlds gives the group a reason to challenge its starting point, seek conflicting evidence and invite dissent.",
+        "source": "*5.1",
+        "caseStudy": true
+      },
+      {
+        "type": "choice",
+        "title": "Repair a contradiction",
+        "prompt": "The city has a strict carbon cap and very cheap electricity. What would make the story internally consistent?",
+        "visual": {
+          "icons": [
+            "bolt",
+            "factory"
+          ],
+          "labels": [
+            "Power price",
+            "Carbon cap"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          "Give the scenario a higher probability.",
+          "Explain how surplus solar power meets demand under the cap.",
+          "Change the scenario name to Green City."
+        ],
+        "answer": 1,
+        "why": "A cause must connect the conditions. A credible source of low-carbon supply can explain how a strict cap coexists with cheap electricity.",
+        "source": "*5.2",
+        "caseStudy": true
+      },
+      {
+        "type": "choice",
+        "title": "Learn from the oil shock",
+        "prompt": "What made Shell’s earlier exploration of a price jump useful when the 1973 shock arrived, according to the reading?",
+        "visual": {
+          "icons": [
+            "chart",
+            "branch"
+          ],
+          "labels": [
+            "Price shock",
+            "Readiness"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          "It proved that one exact price was certain.",
+          "It prevented the shock from affecting oil markets.",
+          "Planners had already considered how to respond to a sharp rise."
+        ],
+        "answer": 2,
+        "why": "The value of scenario planning lies in how it changes decisions. A forecast can supply numbers for a world where the old assumptions fail.",
+        "source": "5.2-4",
+        "caseStudy": true
       }
     ],
     "examples": [
@@ -1081,6 +1680,16 @@ export const original = [
         "New practice · Different class rules",
         "book",
         "Imagine two classes with equal AI use. One checks every reply with a teacher, and one lets students use AI on their own. The rules make the worlds distinct."
+      ],
+      [
+        "Five checks for a story",
+        "book",
+        "Could it happen? Do the details fit together? Does it differ in structure? Does it affect a decision? Does it challenge an assumption?"
+      ],
+      [
+        "Stakeholders at the table",
+        "people",
+        "Involve people who can influence a decision and those it affects. Building scenarios together helps them discuss uncertainty in shared terms."
       ]
     ],
     "lesson": {
@@ -1106,7 +1715,21 @@ export const original = [
       },
       "recap": "A scenario describes daily life in one possible world. Backcasting works from a goal back to today.",
       "bridge": "Use several worlds to test what the university should do."
-    }
+    },
+    "exampleSources": [
+      "5.3",
+      "5.1",
+      "5.3-4",
+      "5.4",
+      "*5.4-5",
+      "*5.1-3",
+      "5.5",
+      "5.2",
+      "*5.2",
+      "5.2",
+      "5.5 5.9"
+    ],
+    "reading": "5.1-5"
   },
   {
     "name": "University Council",
@@ -1117,9 +1740,9 @@ export const original = [
       "Three Horizons: improve the current work, test an expansion, then explore a new business.",
       "In the Futures Cone, probable means likely. Preferable means wanted. Projected means current trends continue.",
       "PESTLE sorts outside forces. Pick two important and independent unknowns to build four worlds.",
-      "Write a short card for each world. Then pick an action that helps in every world and a sign to watch."
+      "Write a short card for each world. Then pick an action that helps in every world and a sign to watch.",
+      "Keep high-impact, fairly certain changes in every world. Set aside low-impact factors."
     ],
-    "ref": "5_Scenarios.pdf, IT377 guides and the 24-task game review",
     "questions": [
       {
         "type": "match",
@@ -1153,7 +1776,8 @@ export const original = [
           ]
         ],
         "answer": null,
-        "why": "The firm can work on horizons at the same time. H1 protects the core. H2 tries an expansion. H3 explores new options."
+        "why": "The firm can work on horizons at the same time. H1 protects the core. H2 tries an expansion. H3 explores new options.",
+        "source": "5.5-6"
       },
       {
         "type": "match",
@@ -1201,7 +1825,8 @@ export const original = [
           ]
         ],
         "answer": null,
-        "why": "The cone gets wider over time. A future can be preferable without being probable. Students can want a free AI tutor, but funding and rules affect how likely it is."
+        "why": "The cone gets wider over time. A future can be preferable without being probable. Students can want a free AI tutor, but funding and rules affect how likely it is.",
+        "source": "5.6"
       },
       {
         "type": "drop",
@@ -1245,7 +1870,8 @@ export const original = [
           ]
         ],
         "answer": null,
-        "why": "PESTLE covers outside factors. A team's own strengths or weaknesses are a better fit for SWOT."
+        "why": "PESTLE covers outside factors. A team's own strengths or weaknesses are a better fit for SWOT.",
+        "source": "*5.7"
       },
       {
         "type": "choice",
@@ -1268,7 +1894,8 @@ export const original = [
           "Level of AI use and strength of privacy rules"
         ],
         "answer": 2,
-        "why": "These factors can both have a large impact, and their futures are uncertain. Pick axes that can vary independently. The number already enrolled is known."
+        "why": "These factors can both have a large impact, and their futures are uncertain. Pick axes that can vary independently. The number already enrolled is known.",
+        "source": "*5.4 5.8"
       },
       {
         "type": "choice",
@@ -1291,7 +1918,8 @@ export const original = [
           "High use + weak privacy rules"
         ],
         "answer": 0,
-        "why": "Many students using the tool means high use. Limits on data collection mean strong privacy rules."
+        "why": "Many students using the tool means high use. Limits on data collection mean strong privacy rules.",
+        "source": "*5.4"
       },
       {
         "type": "choice",
@@ -1314,7 +1942,8 @@ export const original = [
           "A list of unrelated guesses"
         ],
         "answer": 1,
-        "why": "Use the same template across worlds: name and type, daily life, drivers, effects on the team and its project, likelihood, and key actions."
+        "why": "Use the same template across worlds: name and type, daily life, drivers, effects on the team and its project, likelihood, and key actions.",
+        "source": "5.8"
       },
       {
         "type": "match",
@@ -1342,11 +1971,114 @@ export const original = [
           ],
           [
             "Predetermined element",
-            "Keep a known, high-impact factor in all four worlds"
+            "Carry a high-impact, fairly certain change into every world"
           ]
         ],
         "answer": null,
-        "why": "Watch the signpost to see which world is forming. Take the no-regret action now. Carry known high-impact facts across the worlds."
+        "why": "A signpost tells you which world may be forming. A no-regret move helps across worlds. Include high-impact, low-uncertainty developments in every world.",
+        "source": "*5.8-9"
+      },
+      {
+        "type": "drop",
+        "title": "Filter the PESTLE list",
+        "prompt": "The council rated four factors. Decide where each belongs.",
+        "visual": {
+          "icons": [
+            "grid",
+            "search"
+          ],
+          "labels": [
+            "Outside forces",
+            "Screening"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          [
+            "Every scenario",
+            "A high-impact demographic shift is fairly certain"
+          ],
+          [
+            "Candidate axis",
+            "Future regulation has high impact and high uncertainty"
+          ],
+          [
+            "Set aside",
+            "A highly uncertain trend has negligible impact"
+          ],
+          [
+            "Internal review",
+            "Our own team lacks data skills"
+          ]
+        ],
+        "answer": null,
+        "why": "Rank external factors by impact and uncertainty. An internal weakness belongs in an internal assessment such as SWOT.",
+        "source": "*5.7-8",
+        "caseStudy": true
+      },
+      {
+        "type": "order",
+        "title": "Zoom out from campus",
+        "prompt": "Order the layers in the lecture’s onion diagram from the centre outwards.",
+        "visual": {
+          "icons": [
+            "university",
+            "globe"
+          ],
+          "labels": [
+            "Centre",
+            "Outer ring"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          "Organisation and its own resources",
+          "Market and customers",
+          "Industry, suppliers and competitors",
+          "Wider operating environment"
+        ],
+        "answer": null,
+        "why": "A university sits within a market and an industry. Demographic, political and ecological forces act across the outer environment.",
+        "source": "5.7",
+        "caseStudy": true
+      },
+      {
+        "type": "match",
+        "title": "Complete the scenario template",
+        "prompt": "Assign each note to its place in the scenario file.",
+        "visual": {
+          "icons": [
+            "book",
+            "people"
+          ],
+          "labels": [
+            "Scenario card",
+            "Project"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          [
+            "Drivers and causes",
+            "A rise in energy costs led to local computing limits"
+          ],
+          [
+            "Project implications",
+            "The prototype now needs a lower-power mode"
+          ],
+          [
+            "Likelihood",
+            "The team rates this world as medium probability"
+          ],
+          [
+            "Actions and insights",
+            "Test the low-power mode this term and track costs"
+          ]
+        ],
+        "answer": null,
+        "why": "Name and type each scenario. Describe daily life in the present tense and include effects on both the organisation and its project. A likelihood rating still leaves other worlds worth testing.",
+        "source": "*5.8-9",
+        "caseStudy": true
       }
     ],
     "examples": [
@@ -1378,7 +2110,7 @@ export const original = [
       [
         "Watch for a signpost",
         "receipt",
-        "The course uses class renewals and a draft student-data policy as signs to watch."
+        "In this campus exercise, subscription renewals and a draft data policy are signposts that help us tell which world is developing."
       ],
       [
         "Train staff in any world",
@@ -1389,6 +2121,16 @@ export const original = [
         "New practice · Compare two axes",
         "branch",
         "Try student trust and student trust in AI as separate axes. They may overlap too much. Find a second factor that can change on its own."
+      ],
+      [
+        "From PESTLE to axes",
+        "grid",
+        "Use evidence for three to five factors per letter. Prioritise impact and uncertainty. Select two critical uncertainties that can vary independently."
+      ],
+      [
+        "Eight fields for one scenario",
+        "book",
+        "Give the name, type and present-tense story. Describe effects on the organisation and the project separately. Add drivers, likelihood and actions."
       ]
     ],
     "lesson": {
@@ -1414,7 +2156,20 @@ export const original = [
       },
       "recap": "Use horizons to plan over time. Use a 2×2 grid to test uncertainties, then choose actions that help across worlds.",
       "bridge": "Next, look at how an AI system observes, decides and acts."
-    }
+    },
+    "exampleSources": [
+      "5.5-6",
+      "*5.7",
+      "5.7",
+      "*5.4",
+      "5.8",
+      "*5.9",
+      "*5.9",
+      "*5.4",
+      "5.7-8",
+      "5.8"
+    ],
+    "reading": "5.4-9"
   },
   {
     "name": "Agents and Neural Networks",
@@ -1425,32 +2180,33 @@ export const original = [
       "An agent observes, decides and acts. A sensor reads the world. An actuator can change it.",
       "Agent types include simple reflex, model-based, goal-based, utility-based and learning agents.",
       "A neural network passes inputs through weighted connections to an output. Loss measures error. Backpropagation helps update weights.",
-      "A perceptron adds weighted inputs and a bias. A threshold gives 0 or 1. One straight boundary cannot separate XOR."
+      "A perceptron adds weighted inputs and a bias. A threshold gives 0 or 1. A single straight boundary cannot separate the two XOR classes.",
+      "Slide 11 uses a strict threshold. The city project shows how several agents share work. Agent types, backpropagation and XOR are extra practice."
     ],
-    "ref": "IT377 Midterm Study Guide and Comprehensive Review, AI sections and the supplied Perceptron slide",
     "questions": [
       {
         "type": "order",
-        "title": "Book a study session",
-        "prompt": "Put the calendar agent's actions in order.",
+        "title": "Add a study task",
+        "prompt": "A Telegram user asks the n8n task manager to add a study task. Put the agent’s actions in order.",
         "visual": {
           "icons": [
-            "robot",
-            "clock"
+            "phone",
+            "book"
           ],
           "labels": [
-            "Calendar agent",
-            "Study session"
+            "Telegram",
+            "Task table"
           ],
           "kind": "flow"
         },
         "items": [
-          "Read the free time slots",
-          "Choose a slot that fits",
-          "Add the session to the calendar if allowed"
+          "Read the incoming message",
+          "Choose the add_task tool",
+          "Create the new task in the table"
         ],
         "answer": null,
-        "why": "An agent observes, decides and then acts. A camera may be a sensor on a robot, while a motor acts on the robot's choice."
+        "why": "The trigger delivers the request. The agent picks a tool for the intent. list_task would show open tasks, while close_task would mark one complete.",
+        "source": "*N.1"
       },
       {
         "type": "match",
@@ -1490,7 +2246,8 @@ export const original = [
           ]
         ],
         "answer": null,
-        "why": "Reflex uses a rule. A model keeps state. A goal guides the plan. Utility compares results. Learning improves from experience."
+        "why": "Reflex uses a rule. A model keeps state. A goal guides the plan. Utility compares results. Learning improves from experience.",
+        "source": "X"
       },
       {
         "type": "choice",
@@ -1513,7 +2270,8 @@ export const original = [
           "The bias measures it. The input fixes all weights."
         ],
         "answer": 0,
-        "why": "Loss measures the error. Backpropagation finds the gradient, which helps the training method update the weights. Nonlinear activations help a network learn more complex rules."
+        "why": "Loss measures the error. Backpropagation finds the gradient, which helps the training method update the weights. Nonlinear activations help a network learn more complex rules.",
+        "source": "X"
       },
       {
         "type": "order",
@@ -1538,12 +2296,13 @@ export const original = [
           "Apply the threshold to return 0 or 1"
         ],
         "answer": null,
-        "why": "The original perceptron uses binary inputs and gives one binary output. The weights set how much each input matters. The threshold turns the total into a choice."
+        "why": "On slide 11, binary inputs carry weights. A sum above the threshold gives 1. Equality or a lower sum gives 0.",
+        "source": "S.11"
       },
       {
         "type": "choice",
         "title": "Run a perceptron",
-        "prompt": "Inputs are (1, 1), weights are (2, −1), and bias is −0.5. Output is 1 when z ≥ 0. What does it return?",
+        "prompt": "Inputs are (1, 1), weights are (2, −1), and bias is −0.5. Output is 1 when z > 0. What does it return?",
         "visual": {
           "icons": [
             "chip",
@@ -1561,7 +2320,8 @@ export const original = [
           "z = 1, output 0"
         ],
         "answer": 1,
-        "why": "Multiply each input by its weight, add the two results, and add the bias: 2 − 1 − 0.5 = 0.5. That meets the rule for output 1."
+        "why": "Multiply each input by its weight and add the bias. 2 − 1 − 0.5 = 0.5. The sum exceeds zero, so the output is 1.",
+        "source": "*S.11"
       },
       {
         "type": "tf",
@@ -1583,7 +2343,98 @@ export const original = [
           "False"
         ],
         "answer": 1,
-        "why": "The two 1s are in opposite corners. No straight line can split them from both 0s. One perceptron can model AND or OR, while a network with more layers can model XOR."
+        "why": "The two 1s are in opposite corners. No straight line can split them from both 0s. One perceptron can model AND or OR, while a network with more layers can model XOR.",
+        "source": "X"
+      },
+      {
+        "type": "choice",
+        "title": "Test the exact threshold",
+        "prompt": "Use slide 11’s strict rule. Inputs are (1, 1), weights are (2, −1), bias is −1. Output is 1 only if z > 0. What happens?",
+        "visual": {
+          "icons": [
+            "chip",
+            "sliders"
+          ],
+          "labels": [
+            "Weighted sum",
+            "Threshold 0"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          "z = 0, output 0",
+          "z = 0, output 1",
+          "z = 1, output 1"
+        ],
+        "answer": 0,
+        "why": "2 × 1 − 1 × 1 − 1 = 0. Equality fails a strict greater-than test. Check the comparison sign before applying a step function.",
+        "source": "*S.11",
+        "caseStudy": true
+      },
+      {
+        "type": "order",
+        "title": "Verify a city request",
+        "prompt": "A resident reports a broken streetlight without an address. Order the successful path in the n8n exercise.",
+        "visual": {
+          "icons": [
+            "phone",
+            "city"
+          ],
+          "labels": [
+            "Message",
+            "Ticket"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          "Ask for the missing address",
+          "Separate the house number and normalise the street",
+          "Verify the address within Al-Khalil",
+          "Register the verified request with a unique ticket ID",
+          "Send confirmation with the ID and category"
+        ],
+        "answer": null,
+        "why": "A missing address requires a follow-up. If verification fails, explain the failure and leave the request unregistered.",
+        "source": "N.2-3",
+        "caseStudy": true
+      },
+      {
+        "type": "drop",
+        "title": "Route an outage report",
+        "prompt": "A city team needs help during an outage. Match each specialist with its task in the project example.",
+        "visual": {
+          "icons": [
+            "city",
+            "branch"
+          ],
+          "labels": [
+            "City services",
+            "Agent network"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          [
+            "Citizen services",
+            "Register and classify the complaint"
+          ],
+          [
+            "Grid monitoring",
+            "Identify affected areas from grid conditions"
+          ],
+          [
+            "Route optimisation",
+            "Suggest suitable routes"
+          ],
+          [
+            "Repair dispatch",
+            "Organise a crew and track repairs"
+          ]
+        ],
+        "answer": null,
+        "why": "A coordination agent passes requests between modules. The network view shows which agent sent information and which task was delegated.",
+        "source": "P.7 P.11",
+        "caseStudy": true
       }
     ],
     "examples": [
@@ -1615,7 +2466,7 @@ export const original = [
       [
         "Perceptron AND example",
         "grid",
-        "With weights (1, 1), bias −1.5 and a rule of z ≥ 0, (1, 1) gives 1 and the other inputs give 0."
+        "With weights (1, 1), bias −1.5 and a rule of z > 0, (1, 1) gives 1 and the other inputs give 0."
       ],
       [
         "Why XOR needs more",
@@ -1626,6 +2477,16 @@ export const original = [
         "New practice · Second input",
         "sliders",
         "Use the practice weights (2, −1) and bias −0.5. For input (0, 1), z is −1.5, so the output is 0 under the stated rule."
+      ],
+      [
+        "n8n and city reports",
+        "phone",
+        "Extract details, ask for any missing address, normalise and verify it in Al-Khalil. Register valid requests and alert the operator for urgent cases."
+      ],
+      [
+        "A multi-agent city",
+        "city",
+        "A citizen services agent classifies a report. A coordinator delegates work to grid, transport or repair specialists. The network shows the handoffs."
       ]
     ],
     "lesson": {
@@ -1651,7 +2512,20 @@ export const original = [
       },
       "recap": "Agents observe, decide and act. A perceptron weighs inputs and uses a threshold to give 0 or 1.",
       "bridge": "Next, see how a transformer uses context to choose the next token."
-    }
+    },
+    "exampleSources": [
+      "X",
+      "X",
+      "X",
+      "S.11",
+      "S.11 X",
+      "*S.11",
+      "X",
+      "*S.11",
+      "N.1-3",
+      "P.7 P.11"
+    ],
+    "reading": "S.11 N.1-3 P.7 P.11 X"
   },
   {
     "name": "Transformer Workshop",
@@ -1662,9 +2536,9 @@ export const original = [
       "Generative AI creates new content. A large language model learns patterns from text and writes by predicting the next token, then repeating.",
       "Tokenisation splits text. Embeddings turn tokens into lists of numbers. Position tells the model where tokens are.",
       "Self-attention links each token with useful context. Query asks, key helps find a match, and value carries the information.",
-      "A fluent reply can invent facts. Grounding checks evidence. RLHF uses human feedback to guide behaviour."
+      "A fluent reply can invent facts. Grounding checks evidence. RLHF uses human feedback to guide behaviour.",
+      "The reading covers context, decoding and verification. The detailed attention calculations and variants are extra practice."
     ],
-    "ref": "IT377 study guides, two-sided review and the 24-task game review, plus the Financial Times transformer explainer",
     "questions": [
       {
         "type": "order",
@@ -1687,7 +2561,8 @@ export const original = [
           "Use attention to link tokens to their context"
         ],
         "answer": null,
-        "why": "A token can be a word or part of one. An embedding is a list of learned numbers. Position and nearby words help the model tell a river bank from a bank loan."
+        "why": "A token can be a word or part of one. An embedding is a list of learned numbers. Position and nearby words help the model tell a river bank from a bank loan.",
+        "source": "G.11"
       },
       {
         "type": "choice",
@@ -1710,7 +2585,8 @@ export const original = [
           "The letter i at the start"
         ],
         "answer": 0,
-        "why": "Self-attention uses words around a token to help find its meaning. Rates point to money. Hearing about a topic can point to curiosity."
+        "why": "Self-attention uses words around a token to help find its meaning. Rates point to money. Hearing about a topic can point to curiosity.",
+        "source": "F G.11"
       },
       {
         "type": "match",
@@ -1744,7 +2620,8 @@ export const original = [
           ]
         ],
         "answer": null,
-        "why": "Compare a query with the keys. Use the scores to make weights, then combine the values."
+        "why": "Compare a query with the keys. Use the scores to make weights, then combine the values.",
+        "source": "X"
       },
       {
         "type": "order",
@@ -1768,7 +2645,8 @@ export const original = [
           "Add the values after multiplying by their weights"
         ],
         "answer": null,
-        "why": "The scores are scaled by the square root of the key size. Softmax makes weights. The weighted values give the result."
+        "why": "The scores are scaled by the square root of the key size. Softmax makes weights. The weighted values give the result.",
+        "source": "X"
       },
       {
         "type": "choice",
@@ -1791,7 +2669,8 @@ export const original = [
           "12"
         ],
         "answer": 1,
-        "why": "Multiply each value by its weight, then add: 0.75 × 8 + 0.25 × 4 = 7."
+        "why": "Multiply each value by its weight, then add: 0.75 × 8 + 0.25 × 4 = 7.",
+        "source": "X"
       },
       {
         "type": "drop",
@@ -1823,7 +2702,8 @@ export const original = [
           ]
         ],
         "answer": null,
-        "why": "Attention controls which positions can share information. Multi-head attention can learn several kinds of links in parallel. Feed-forward layers process each position."
+        "why": "Attention controls which positions can share information. Multi-head attention can learn several kinds of links in parallel. Feed-forward layers process each position.",
+        "source": "X"
       },
       {
         "type": "match",
@@ -1855,7 +2735,8 @@ export const original = [
           ]
         ],
         "answer": null,
-        "why": "Greedy keeps one path. Beam keeps several candidates. Both use the model's next-token scores. In the FT example, the paths describe the Financial Times in different ways, so the whole phrase matters."
+        "why": "Greedy keeps one path. Beam keeps several candidates. Both use the model's next-token scores. In the FT example, the paths describe the Financial Times in different ways, so the whole phrase matters.",
+        "source": "F G.12"
       },
       {
         "type": "tf",
@@ -1877,7 +2758,8 @@ export const original = [
           "False"
         ],
         "answer": 0,
-        "why": "A made-up reference is a hallucination. Smooth language does not prove that a source is real."
+        "why": "A made-up reference is a hallucination. Smooth language does not prove that a source is real.",
+        "source": "G.12"
       },
       {
         "type": "choice",
@@ -1900,7 +2782,67 @@ export const original = [
           "Use human preferences to change the model's usual behaviour."
         ],
         "answer": 0,
-        "why": "Grounding checks that the source exists and backs the claim. RLHF uses human feedback to improve the model's behaviour."
+        "why": "Grounding checks that the source exists and backs the claim. RLHF uses human feedback to improve the model's behaviour.",
+        "source": "G.12"
+      },
+      {
+        "type": "choice",
+        "title": "Training or writing?",
+        "prompt": "A student says parallel training means a language model writes an entire reply at once. Which explanation fits the reading?",
+        "visual": {
+          "icons": [
+            "chip",
+            "book"
+          ],
+          "labels": [
+            "Training",
+            "Generation"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          "Every training step must wait for generated text.",
+          "Training can process many positions together. Autoregressive writing adds one token, then predicts again.",
+          "The model chooses the final token before it sees the prompt."
+        ],
+        "answer": 1,
+        "why": "A transformer can train across positions in parallel. During autoregressive generation the next prediction depends on the continuation already chosen.",
+        "source": "G.11 F",
+        "caseStudy": true
+      },
+      {
+        "type": "match",
+        "title": "Investigate a polished citation",
+        "prompt": "A tutor invents a paper. Separate the problem from two ways of improving answers.",
+        "visual": {
+          "icons": [
+            "people",
+            "search"
+          ],
+          "labels": [
+            "Human rankings",
+            "Evidence"
+          ],
+          "kind": "flow"
+        },
+        "items": [
+          [
+            "Hallucination",
+            "A convincing title refers to a paper that never existed"
+          ],
+          [
+            "Grounding",
+            "Retrieve the paper and check that a passage supports the claim"
+          ],
+          [
+            "RLHF",
+            "Use human rankings of alternative answers to guide training"
+          ]
+        ],
+        "answer": null,
+        "why": "Preference feedback can shape behaviour. A preferred answer can still contain a false claim, so inspect the evidence for that specific claim.",
+        "source": "*G.12",
+        "caseStudy": true
       }
     ],
     "examples": [
@@ -1935,9 +2877,9 @@ export const original = [
         "Context helps separate the bank of a river from a bank that lends money."
       ],
       [
-        "Trophy and suitcase",
-        "book",
-        "In the study guide, words about size and fit help link “it” to the trophy. Nearby words help resolve the meaning."
+        "Crane on a building site",
+        "factory",
+        "A crane lifting a steel beam is a machine. A crane spreading its wings is a bird. The surrounding words change the reading."
       ],
       [
         "Query, key and value",
@@ -1947,7 +2889,7 @@ export const original = [
       [
         "A weighted attention result",
         "chart",
-        "The guide gives values 8 and 4 with weights 0.75 and 0.25. Multiply and add to get 7."
+        "In this exercise the values are 8 and 4 with weights 0.75 and 0.25. Multiply each pair and add to get 7."
       ],
       [
         "Greedy and beam search",
@@ -1973,6 +2915,11 @@ export const original = [
         "New practice · Check a book citation",
         "book",
         "Imagine a model gives a book title and a quote. Look up the book, check the author and see whether the quote supports the claim."
+      ],
+      [
+        "RNN and transformer",
+        "chip",
+        "A recurrent network processes the sequence step by step. A transformer can train on many positions in parallel, while autoregressive generation still adds one token at a time."
       ]
     ],
     "lesson": {
@@ -1998,9 +2945,28 @@ export const original = [
       },
       "recap": "A transformer uses context to build text one token at a time. Grounding checks whether its claims are backed by evidence.",
       "bridge": "Use Review to try any challenge you missed."
-    }
+    },
+    "exampleSources": [
+      "F",
+      "F G.11",
+      "F",
+      "F G.11",
+      "F",
+      "*G.11",
+      "G.11",
+      "X",
+      "X",
+      "G.12",
+      "F",
+      "F",
+      "G.12",
+      "*G.12",
+      "G.11 F"
+    ],
+    "reading": "F G.11-12 X"
   }
 ];
+
 export const translations = {
   "ar": [
     {
@@ -2011,9 +2977,9 @@ export const translations = {
         "الاستشراف بقارن عدّة مستقبلات حتى يساعدنا نقرّر شو نعمل اليوم.",
         "عشر سنوات بتعطي وقت للتغيّر. الدراسة ممكن تبيّن علاقة بدون إثبات السبب.",
         "قطعة من المستقبل بتخلّي العالم المتخيّل ملموسًا. فكّر بقائمة مطعم اللحم المزروع أو المطبخ الذكي.",
-        "مخروط المستقبلات بيورجي نتائج أكثر كل ما نظرنا أبعد. التفكير النظمي بيربط الأجزاء. صدمة المستقبل هي ارتباك من سرعة التغيّر."
+        "مخروط المستقبلات بيورجي نتائج أكثر كل ما نظرنا أبعد. التفكير النظمي بيربط الأجزاء. صدمة المستقبل هي ارتباك من سرعة التغيّر.",
+        "الدراسة تابعت الربحية ونموّ القيمة السوقية كمؤشّرين منفصلين خلال سبع سنوات."
       ],
-      "ref": "محاضرة PPU الأولى وأدلّة مراجعة IT377",
       "lesson": {
         "chapter": "الفصل ١",
         "title": "قرار واحد وعدّة مستقبلات",
@@ -2026,7 +2992,7 @@ export const translations = {
         [
           "رؤية تسلا للاتصال اللاسلكي",
           "phone",
-          "فكرة الرسائل اللاسلكية الشخصية سنة ١٩٠٩ بتوضّح كيف دليل صغير ممكن يقود لمستقبل أوسع."
+          "المحاضرة بتنسب لتسلا فكرة الرسائل اللاسلكية الشخصية سنة 1909. راجع المصدر الأصلي قبل اقتباس النص أو التاريخ."
         ],
         [
           "توقّع ميتكالف عن الإنترنت",
@@ -2041,7 +3007,7 @@ export const translations = {
         [
           "الاستشراف وأداء الشركات",
           "chart",
-          "الشركات المستعدّة سجّلت أرباحًا ونمو قيمة سوقية أعلى. هي علاقة رصدتها الدراسة، والسبب مش محسوم."
+          "بعيّنة المحاضرة، كانت ربحية الشركات المستعدّة أعلى بنحو 33% ونموّ قيمتها السوقية أعلى بنحو 200% من المتوسط. هاي علاقة إحصائية."
         ],
         [
           "لعبة أكل وميكروبات",
@@ -2067,6 +3033,11 @@ export const translations = {
           "تطبيق جديد · تخطيط المكتبة",
           "book",
           "تخيّل عدّة طرق لإعارة الكتب بعد عشر سنين. أي قرار اليوم بيفيد بأكثر من عالم؟"
+        ],
+        [
+          "مين الشركة المستعدّة؟",
+          "clock",
+          "بتقارن الشركة حاجة بيئتها للاستشراف مع نضج ممارساتها. التوافق بينهم محور الدراسة."
         ]
       ],
       "questions": [
@@ -2133,6 +3104,66 @@ export const translations = {
             "تغيّر سريع",
             "الحياة الجامعية"
           ]
+        },
+        {
+          "title": "اقرأ نتائج الدراسة",
+          "prompt": "طابق كل رقم مع الشيء اللي قاسه في دراسة المحاضرة.",
+          "why": "قارن الباحثون الاستعداد بأداء الشركات لاحقًا. فرّق بين نموّ القيمة السوقية وقيمة الشركة نفسها.",
+          "items": [
+            [
+              "أعلى بنسبة 33%",
+              "الربحية مقارنة بالشركات المتوسّطة"
+            ],
+            [
+              "أعلى بنسبة 200%",
+              "نموّ القيمة السوقية مقارنة بالشركات المتوسّطة"
+            ],
+            [
+              "سبع سنوات",
+              "الفترة بين قياسي 2008 و2015"
+            ]
+          ],
+          "labels": [
+            "2008",
+            "2015"
+          ]
+        },
+        {
+          "title": "اختَر أفق التخطيط",
+          "prompt": "قسمين مختلفين على ميزانية السنة الجاي. ليش معهد المستقبل IFTF ممكن يطلب منهم يتخيّلوا الجامعة بعد عشر سنين؟",
+          "why": "عقد كامل بعطي التغيّر وقت يكبر. ممكن يساعد الفريق يتّفق على مستقبل مرغوب وهو لسه قادر يشتغل لتحقيقه.",
+          "items": [
+            "التوقّع الأبعد دايمًا خطؤه أقل.",
+            "عشر سنين هي المدّة الوحيدة الصحيحة للتخطيط.",
+            "الأفق الأبعد بخفّف الخلاف الآني وبترك مجال لتغيّرات كبيرة."
+          ],
+          "labels": [
+            "ميزانية اليوم",
+            "الجامعة بعد عشر سنين"
+          ]
+        },
+        {
+          "title": "افتح متحف الطعام",
+          "prompt": "حطّ الفكرة خلف كل قطعة متخيّلة عند المعروض المناسب.",
+          "why": "كل قطعة بتحوّل تطوّر حالي لفكرة بنقدر نناقشها. مين بتحكّم ببيانات المستشعر أو بطلب الشراء؟",
+          "items": [
+            [
+              "لعبة الميكروبيوم",
+              "مستشعر وخيارات طعام لجمع ميكروبات متنوّعة"
+            ],
+            [
+              "مطعم تشرشل",
+              "تنمية قطعة لحم دون تربية حيوان كامل"
+            ],
+            [
+              "وكلاء المطبخ الأذكياء",
+              "أجهزة بتقارن العروض وبتطلب المشتريات"
+            ]
+          ],
+          "labels": [
+            "المطبخ",
+            "المعروضات"
+          ]
         }
       ]
     },
@@ -2144,9 +3175,9 @@ export const translations = {
         "نمشي من الإشارات للمحرّكات، وبعدها للتوقّعات والسيناريوهات.",
         "الإشارة دليل حقيقي يمكن فحصه اليوم. النمط بيتكرّر والاتجاه إله مسار عبر الزمن.",
         "اسأل شو تغيّر، وليش، وشو ممكن يصير، وهل بدنا هالمستقبل.",
-        "اتبع الدليل للمصدر الأصلي واحفظ أمثلة بتاريخها."
+        "اتبع الدليل للمصدر الأصلي واحفظ أمثلة بتاريخها.",
+        "الحكم المتوازن بيوضّح الفائدة ومين ممكن ينحرم منها."
       ],
-      "ref": "محاضرة PPU الثانية ومراجعة المهام الـ٢٤",
       "lesson": {
         "chapter": "الفصل ٢",
         "title": "ابدأ بعملية البيع",
@@ -2200,6 +3231,11 @@ export const translations = {
           "تطبيق جديد · تجربة بالجامعة",
           "university",
           "تخيّل جامعة بدأت تعير كتبًا رقمية لأول مرة. الإطلاق المحدّد هو الإشارة."
+        ],
+        [
+          "البحث المتشعّب",
+          "search",
+          "تتبّع تفصيل صغير لحدّ ما توصل للإطلاق أو التجربة. ثبّت التاريخ واحفظه، وتابع المستجدّات بخلاصة RSS."
         ]
       ],
       "questions": [
@@ -2308,6 +3344,49 @@ export const translations = {
             "مقال",
             "فحص المصدر"
           ]
+        },
+        {
+          "title": "عنوان عن مدينة عائمة",
+          "prompt": "عنوان بخبرنا إن مدينة عائمة رح تسكنها آلاف العائلات. شو بنقدر نوثّق من مثال Oceanix؟",
+          "why": "عرض التصميم حدث فعلي. السعة وتحمّل العواصف ادّعاءات عن التصميم المقترح، وبحاجة لأدلّة منفصلة.",
+          "items": [
+            "آلاف السكان عايشين فيها حاليًا.",
+            "انعرض تصميم في نقاش بالأمم المتحدة.",
+            "كل مدينة ساحلية رح تعتمد التصميم."
+          ],
+          "labels": [
+            "Oceanix",
+            "الدليل"
+          ]
+        },
+        {
+          "title": "ابنِ سجلّ إشارات",
+          "prompt": "لسّه ما عندك مثال محدّد. تتبّع البحث من موضوع عام لبطاقة بترجع إلها لاحقًا.",
+          "why": "تتبّع تفصيل صغير لمصدر أدق هو أسلوب Rabbit hole. توثيق التاريخ وتكرار البحث بساعدك تكتشف الأنماط.",
+          "items": [
+            "ابحث عن مستقبل الملابس",
+            "تتبّع سترة محدّدة ذُكرت بالنتائج",
+            "راجع تاريخ إطلاقها بالإعلان الأصلي",
+            "احفظ الحدث والتاريخ والمصدر للمقارنة لاحقًا"
+          ],
+          "labels": [
+            "بحث",
+            "سجلّ"
+          ]
+        },
+        {
+          "title": "ناقش عرض الأزياء الافتراضي",
+          "prompt": "أي رأي بجاوب عن «هل بدنا هالمستقبل؟» مع فائدة ومخاطرة وموقف معلّل؟",
+          "why": "السؤال الأخير بطلب حكم قيمي. بتقدر تؤيد أو تعارض إذا وزنت مين رح يستفيد ومين ممكن ينحرم.",
+          "items": [
+            "نفتح العرض عالميًا مع نسخة خفيفة حتى ما نحرم أصحاب الإنترنت البطيء.",
+            "ممكن المبيعات تتضاعف خلال عشر سنين إذا شاركت علامات أكثر.",
+            "الهوية الرقمية وثقافة الألعاب بتحرّك الطلب على الأزياء."
+          ],
+          "labels": [
+            "عرض رقمي",
+            "الوصول"
+          ]
         }
       ]
     },
@@ -2319,9 +3398,9 @@ export const translations = {
         "المحرّك قوة شغّالة بالفعل. عبّر عنها بجملة «من … إلى …».",
         "المحرّك العالمي أثره واسع. المحلي أو الخاص بمجال بيأثّر بفئة أو مكان محدّد.",
         "إنترنت الأشياء بيربط الأغراض لتشارك البيانات. وتقنية اللمس بتنقل الإشارة عبر الإحساس.",
-        "الملابس الذكية ممكن تستقبل بيانات أو تعمل إجراء أو تغيّر إحساس وسلوك الشخص."
+        "الملابس الذكية ممكن تستقبل بيانات أو تعمل إجراء أو تغيّر إحساس وسلوك الشخص.",
+        "اسأل مين بتحكّم بالقواعد والبيانات، مين براجع الخطأ ومين بتحمّل المسؤولية."
       ],
-      "ref": "محاضرة PPU الثالثة ومراجعة المهام الـ٢٤",
       "lesson": {
         "chapter": "الفصل ٣",
         "title": "قطعتان وتحوّل واحد",
@@ -2364,7 +3443,7 @@ export const translations = {
         [
           "إنترنت الملابس",
           "jacket",
-          "فكرة بحثية تتبّع مرات ارتداء الملابس. قطعة منسيّة ممكن تبعت رسالة أو تقترح التبرّع."
+          "بالفكرة البحثية، بتسجّل شرائح RFID كم مرّة انلبست القطعة. القطعة المهملة ممكن تراسل صاحبها أو تعرض حالها للتبرّع أو البيع. انتشارها بالسوق غير مثبت."
         ],
         [
           "فستان Chromat",
@@ -2380,6 +3459,11 @@ export const translations = {
           "تطبيق جديد · أدوات دراسة متصلة",
           "tag",
           "تخيّل شنط وأدوات مختبر بتخبرك بموقعها. صف التحوّل من أغراض صامتة لأغراض بتشارك بيانات."
+        ],
+        [
+          "السلطة والقرارات الخوارزمية",
+          "people",
+          "إذا النظام بفرز المتقدّمين، اسأل مين بتحكّم بالمعايير ومين بتحمّل مسؤولية الخطأ ومين عنده مهارة يفحص القرار."
         ]
       ],
       "questions": [
@@ -2447,6 +3531,61 @@ export const translations = {
             "ملاحظات ميدانية",
             "اتجاه التغيّر"
           ]
+        },
+        {
+          "title": "تتبّع تغيّر الملابس",
+          "prompt": "رتّب التحوّلات الثلاثة بالمحاضرة حسب ازدياد أثر الملابس على الشخص.",
+          "why": "الحذاء بستقبل بيانات. قطعة مهملة ممكن تعرض حالها للبيع. والقطعة الرياضية ممكن تحفّزك تغيّر تنفّسك.",
+          "items": [
+            "من ملابس عادية إلى ملابس متّصلة",
+            "من ملابس متّصلة إلى ملابس بتتّخذ قرارات",
+            "من عكس المشاعر إلى التأثير فيها"
+          ],
+          "labels": [
+            "أشياء متّصلة",
+            "تأثير"
+          ]
+        },
+        {
+          "title": "افحص النماذج",
+          "prompt": "اربط كل قطعة بالبيانات أو الآلية اللي بتشغّلها.",
+          "why": "الخزانة فكرة بحثية. عرض النموذج أو حملة تمويل ممكن يكون إشارة قبل ما ينتشر المنتج بالسوق.",
+          "items": [
+            [
+              "Lechal",
+              "تطبيق ملاحة برسل اتجاه اليمين أو اليسار عبر البلوتوث"
+            ],
+            [
+              "الخزانة المتّصلة",
+              "شرائح RFID بتتتبّع تكرار لبس القطعة"
+            ],
+            [
+              "Chromat",
+              "فستان بتمدّد استجابة لإشارات التوتّر"
+            ],
+            [
+              "Vitali",
+              "اهتزاز وتطبيق بيوجّهوا تمرين تنفّس"
+            ]
+          ],
+          "labels": [
+            "بيانات",
+            "استجابة"
+          ]
+        },
+        {
+          "title": "مين بقدر يعترض على القرار؟",
+          "prompt": "أداة توظيف رفضت متقدّم بالخطأ. أي سؤال بفحص التحوّل في توزيع السلطة اللي ناقشته المحاضرة؟",
+          "why": "الخوارزمية ممكن تنقل السلطة للي بحطّ القواعد. سؤال مين بقدر يراجع القرار بكشف كيف بتتوزّع المسؤولية.",
+          "items": [
+            "كم استغرق تحميل البرنامج؟",
+            "مين بحطّ قواعد الرفض ومين بقدر يغيّر القرار؟",
+            "كم وظيفة انعرضت الشهر الماضي؟"
+          ],
+          "labels": [
+            "أداة توظيف",
+            "مسؤولية"
+          ]
         }
       ]
     },
@@ -2457,10 +3596,10 @@ export const translations = {
       "notes": [
         "التوقّع بيوصف نتيجة ممكنة تحت افتراضات واضحة. الانقطاع البنيوي ممكن يضعف قيمة البيانات القديمة.",
         "أربع طرق بتستخدم بيانات الماضي أو رأي الخبراء أو نماذج الأنظمة أو عدّة عوالم ممكنة.",
-        "التنبّؤ بالدمج بيربط إشارات بتأثّر ببعض. التوقّع الواضح يعطي تاريخًا ونتيجةً وعائقًا.",
-        "ممكن يعني في طريق عملي. معقول يعني الأدلة بتدعمه. مثير للتفكير يعني بخلّيك تراجع افتراضًا."
+        "ادمج ثلاث إشارات على الأقل بنفس المجال. اشرح التفاعل، صِف التحوّل من وضع لآخر، وتخيّل الحياة اليومية بتاريخ محدد.",
+        "ممكن يعني في طريق عملي. معقول يعني الأدلة بتدعمه. مثير للتفكير يعني بخلّيك تراجع افتراضًا.",
+        "افحص المعايير الثلاثة وعدّل أضعفها، واسأل مين بكسب ومين بخسر وهل بدنا هالمستقبل."
       ],
-      "ref": "محاضرة PPU الرابعة ومراجعة المهام الـ٢٤",
       "lesson": {
         "chapter": "الفصل ٤",
         "title": "صمّم وجبة ممكنة",
@@ -2518,12 +3657,22 @@ export const translations = {
         [
           "وجبة المستقبل",
           "receipt",
-          "المحاضرة بتتخيّل بالأربعينات وجبة مطبوعة مع طعم افتراضي وبيانات كربون. التكلفة والعادات ممكن تبطّئ التبنّي."
+          "التوقّع الرئيسي بيتصوّر برامج بتعدّل الطعم والتغذية والأثر الكربوني في أوائل أربعينيات القرن الحالي. المحاضرة بتذكر كمان نسخة أقدم حوالي سنة 2035."
         ],
         [
           "تطبيق جديد · انتشار بطيء",
           "printer",
           "إذا فقط بعض المطاعم بتقدر تشتري طابعات، شو الدليل اللي بدعم انتشار أوسع بالتاريخ المقترح؟"
+        ],
+        [
+          "كيف بتشتغل دلفي؟",
+          "people",
+          "استبيانات مجهولة، جولات متكرّرة، ملخّص إحصائي وتغذية راجعة منضبطة. بقدر الخبير يراجع تقديره، وممكن تظلّ اللجنة متحيّزة."
+        ],
+        [
+          "تقييم توقّع الطعام",
+          "tag",
+          "الإمكان وإثارة التفكير مرتفعان، والمعقولية متوسّطة إلى مرتفعة. التكلفة والعادات والثقة بالطعام المطبوع ممكن تبطّئ التبنّي."
         ]
       ],
       "questions": [
@@ -2599,12 +3748,12 @@ export const translations = {
         },
         {
           "title": "ابنِ مطبخ المستقبل",
-          "prompt": "رتّب الخطوات الثلاث للتنبّؤ بدمج الإشارات.",
-          "why": "ملصق الكربون بيساعد باختيار المكوّنات، والطابعة بتشكّل الأكل، والواقع الافتراضي ممكن يغيّر طعمه. أثر التجربة على أكل اللحوم ظل سؤالًا مفتوحًا بالمحاضرة.",
+          "prompt": "رتّب المراحل الثلاث العامة للتوقّع بدمج الإشارات (Combinatorial forecasting) قبل تطبيق القائمة التفصيلية.",
+          "why": "ملصق الكربون ممكن يوجّه اختيار مكوّنات الطباعة، والواقع الافتراضي ممكن يغيّر الإحساس بالطعم. أثر محاكاة البقرة على استهلاك اللحوم ظلّ سؤالًا مفتوحًا.",
           "items": [
-            "اختار إشارات بنفس المجال",
-            "اسأل كيف بتدعم أو بتحدّ بعضها",
-            "اوصف نتيجة محتملة وحدّد وقتها"
+            "حدّد الإشارات الأساسية",
+            "حلّل كيف بتتفاعل مع بعض",
+            "ابنِ نموذجًا للنتائج الممكنة"
           ],
           "labels": [
             "ملصق الكربون",
@@ -2649,6 +3798,102 @@ export const translations = {
             "وجبة مطبوعة",
             "ملصق الكربون"
           ]
+        },
+        {
+          "title": "احسب مؤشّر السفر",
+          "prompt": "خلّي مؤشّر كيلومترات الركّاب المدفوعة RPK في 2019 يساوي 100. المحاضرة بتذكر هبوط حوالي 66% في 2020. كم المؤشّر الجديد؟",
+          "why": "‎100 × (1 − 0.66) = 34‎. الـ66 هي مقدار الانخفاض. حتى معامل التحديد السابق ‎R² = 0.984‎ ما ضمن ثبات العلاقة بالناتج المحلي.",
+          "items": [
+            "66",
+            "94",
+            "34"
+          ],
+          "labels": [
+            "RPK 100",
+            "2020"
+          ]
+        },
+        {
+          "title": "راجع لجنة دلفي",
+          "prompt": "بعد ثلاث جولات مجهولة الهوية اتّفق مصنّعو الروبوتات على موعد إطلاق. ولا واحد درس ميزانيات الأسر. شو الخطر الأهم؟",
+          "why": "إخفاء الأسماء بخفّف الضغط. إذا غفل كل الخبراء عن نفس العائق، ممكن يتفقوا على موعد غير معقول.",
+          "items": [
+            "نقطة عمياء مشتركة حول قدرة الأسر على الدفع",
+            "المشاركون بعرفوا أسماء بعض",
+            "صار في جولة واحدة فقط"
+          ],
+          "labels": [
+            "ثلاث جولات",
+            "روبوت منزلي"
+          ]
+        },
+        {
+          "title": "شو أثبت الواقع الافتراضي؟",
+          "prompt": "صنّف كل عبارة حسب الدليل الوارد بمحاضرة الطعام.",
+          "why": "تجربة كورنيل فحصت شدّة النكهة المحسوسة في بيئات مختلفة. مثال ستانفورد سأل عن السلوك لاحقًا وظلّت نتيجته غير محسومة بالنص.",
+          "items": [
+            [
+              "نتيجة مذكورة",
+              "نفس الجبنة بدت أقوى نكهة داخل حظيرة افتراضية"
+            ],
+            [
+              "سؤال مفتوح",
+              "هل عيش التجربة من منظور بقرة بقلّل استهلاك اللحوم؟"
+            ],
+            [
+              "تعميم بلا دليل",
+              "الواقع الافتراضي بقدر يستبدل نكهة أي وجبة بالكامل"
+            ]
+          ],
+          "labels": [
+            "إحساس",
+            "سلوك"
+          ]
+        },
+        {
+          "title": "اكتب توقّعًا للكافتيريا",
+          "prompt": "طبّق قائمة الخطوات الست من آخر المحاضرة.",
+          "why": "التحوّل بفسّر النتيجة اللي بتطلع من التفاعل. اختبار التوقّع وتقييم أثره خطوتين منفصلتين.",
+          "items": [
+            "اختَر ثلاث إشارات أو أكثر بنفس المجال",
+            "حدّد كيف بتمكّن أو بتقيّد بعضها",
+            "صِف التحوّل المشترك من X إلى Y",
+            "اوصف الحياة اليومية بتاريخ مستقبلي محدّد",
+            "اختبر الإمكان والمعقولية وإثارة التفكير ثم عدّل",
+            "اسأل مين بكسب ومين بخسر وهل بدنا هالمستقبل"
+          ],
+          "labels": [
+            "إشارات",
+            "تفاعل",
+            "أثر"
+          ]
+        },
+        {
+          "title": "اختَر طريقة التوقّع",
+          "prompt": "وزّع المهام على الطرق المناسبة حسب الأدلّة المتاحة.",
+          "why": "الاستقرار بيدعم مدّ الاتجاه. رأي الخبراء المنظّم بفيد مع ندرة البيانات. النماذج بتمثّل العلاقات والسيناريوهات بتختبر القرارات عند تغيّر الظروف.",
+          "items": [
+            [
+              "مدّ الاتجاه",
+              "مدّ سلسلة مبيعات مستقرّة سنة إضافية"
+            ],
+            [
+              "دلفي",
+              "استشر الخبراء بسرّية على جولات عند ندرة السجلات"
+            ],
+            [
+              "نمذجة الأنظمة",
+              "حاكِ التغذية الراجعة بين تكلفة الطاقة والطلب"
+            ],
+            [
+              "تخطيط السيناريوهات",
+              "اختبر صمود خطّة واحدة في عدّة مستقبلات"
+            ]
+          ],
+          "labels": [
+            "دليل",
+            "طريقة"
+          ]
         }
       ]
     },
@@ -2660,9 +3905,9 @@ export const translations = {
         "السيناريو بيوصف حياة الناس بعالم ممكن وكيف وصلوا إله.",
         "خليه معقولًا ومتّسقًا ومختلفًا ومفيدًا للقرار ويتحدّى افتراضًا.",
         "الاتجاهي بيتبع خط أساس. البديل بيستكشف المجهول. المعياري بيرجع من هدف. المفاجأة بتختبر صدمة.",
-        "جرّب نفس القرار بعدّة عوالم وشوف وين بيشتغل."
+        "جرّب نفس القرار بعدّة عوالم وشوف وين بيشتغل.",
+        "انتبه للارتكاز على الحاضر، وانتقاء الدليل المؤيّد بس، والسكوت حفاظًا على إجماع الفريق."
       ],
-      "ref": "ملف 5_Scenarios.pdf وأدلّة مراجعة IT377",
       "lesson": {
         "chapter": "الفصل ٥ · الجزء ١",
         "title": "حطّ طالبًا جوّا القصّة",
@@ -2716,6 +3961,16 @@ export const translations = {
           "تطبيق جديد · قواعد صف مختلفة",
           "book",
           "تخيّل صفّين استخدام الذكاء الاصطناعي عندهم متساوي. بمكان المدرّس بمراجع كل ردّ وبالثاني الطالب مستقل. القواعد بتميّز العالمين."
+        ],
+        [
+          "خمس فحوص للقصة",
+          "book",
+          "هل ممكن تصير؟ تفاصيلها متّسقة؟ بنيتها مختلفة؟ بتأثّر على قرار؟ بتخلّينا نراجع افتراض؟"
+        ],
+        [
+          "أصحاب المصلحة",
+          "people",
+          "أشرك اللي بأثّروا على القرار واللي بتأثّروا فيه. بناء السيناريوهات مع بعض بساعدهم يتناقشوا بلغة مشتركة."
         ]
       ],
       "questions": [
@@ -2788,6 +4043,57 @@ export const translations = {
             "عوالم عدّة",
             "خطّة واحدة"
           ]
+        },
+        {
+          "title": "اكشف التحيّز",
+          "prompt": "المجلس بخطّط لسنة 2036. شخّص كل سلوك.",
+          "why": "مقارنة أكثر من عالم بتساعد الفريق يراجع افتراضاته، يفتّش عن دليل مخالف ويسمع رأي المعترض.",
+          "items": [
+            [
+              "الارتكاز على الحاضر",
+              "بنفترض إن قواعد اليوم هي المستقبل الوحيد."
+            ],
+            [
+              "تحيّز التأكيد",
+              "بنحتفظ بس بالمقابلات اللي بتدعم اقتراحنا."
+            ],
+            [
+              "التفكير الجمعي",
+              "شايف مشكلة وبسكت حتى ما أخالف إجماع الفريق."
+            ]
+          ],
+          "labels": [
+            "المجلس",
+            "تحيّز"
+          ]
+        },
+        {
+          "title": "حلّ التناقض",
+          "prompt": "المدينة عندها سقف صارم للانبعاثات وكهرباء رخيصة جدًّا. شو بخلي السيناريو متّسق داخليًا؟",
+          "why": "لازم تربط الظروف بسبب مقنع. وفرة مصدر قليل الانبعاثات ممكن تفسّر كيف بتجتمع الكهرباء الرخيصة مع سقف صارم.",
+          "items": [
+            "نرفع احتمال السيناريو.",
+            "نشرح كيف فائض الطاقة الشمسية بغطّي الطلب ضمن السقف.",
+            "نغيّر اسم السيناريو للمدينة الخضراء."
+          ],
+          "labels": [
+            "سعر الطاقة",
+            "سقف الانبعاثات"
+          ]
+        },
+        {
+          "title": "درس صدمة النفط",
+          "prompt": "حسب القراءة، ليش استفادت شِل من استكشاف ارتفاع الأسعار قبل صدمة 1973؟",
+          "why": "قيمة السيناريو بتظهر بأثره على القرار. التوقّع بزوّدنا بأرقام لندرس عالم ممكن تنهار فيه الافتراضات القديمة.",
+          "items": [
+            "أثبتت إن سعر واحد محدّد حتمي.",
+            "منعت تأثير الصدمة على أسواق النفط.",
+            "المخطّطون سبق وفكّروا كيف يتعاملوا مع ارتفاع حاد."
+          ],
+          "labels": [
+            "صدمة الأسعار",
+            "استعداد"
+          ]
         }
       ]
     },
@@ -2799,9 +4105,9 @@ export const translations = {
         "الآفاق الثلاثة: حسّن الموجود، جرّب توسّعًا، وبعدين استكشف عملًا جديدًا.",
         "بمخروط المستقبلات، المرجّح هو الأقرب، والمرغوب هو اللي بدنا إياه، والممتدّ بيتبع الاتجاه الحالي.",
         "PESTLE بصنّف العوامل الخارجية. اختار عاملين مهمّين ومستقلّين لتكوين أربعة عوالم.",
-        "اكتب بطاقة لكل عالم. اختار إجراءً مفيدًا بكل عالم ومؤشّرًا تراقبه."
+        "اكتب بطاقة لكل عالم. اختار إجراءً مفيدًا بكل عالم ومؤشّرًا تراقبه.",
+        "احتفظ بالعوامل عالية الأثر وشبه المؤكّدة بكل العوالم واستبعد العوامل قليلة الأثر."
       ],
-      "ref": "ملف 5_Scenarios.pdf وأدلّة IT377 ومراجعة المهام الـ٢٤",
       "lesson": {
         "chapter": "الفصل ٥ · الجزء ٢",
         "title": "ابنِ أربعة عوالم للجامعة",
@@ -2839,7 +4145,7 @@ export const translations = {
         [
           "راقب مؤشّرًا",
           "receipt",
-          "تجديد اشتراك الصفوف أو نشر مسوّدة سياسة بيانات أمثلة على إشارات نراقبها."
+          "في تمرين الجامعة، تجديد الاشتراكات ومسودة سياسة البيانات مؤشّرات بتساعدنا نعرف أيّ سيناريو عم يتشكّل."
         ],
         [
           "درّب الموظفين بكل عالم",
@@ -2850,6 +4156,16 @@ export const translations = {
           "تطبيق جديد · قارن محورين",
           "branch",
           "ثقة الطلاب وثقتهم بالذكاء الاصطناعي ممكن يتداخلوا. جرّب محورًا ثانيًا بيتغيّر بشكل مستقل."
+        ],
+        [
+          "من PESTLE للمحاور",
+          "grid",
+          "وثّق من ثلاثة لخمسة عوامل لكل حرف. قيّم الأثر والغموض، واختَر عاملين حاسمين غير مؤكّدين ممكن يتغيّروا باستقلال."
+        ],
+        [
+          "ثمان خانات لكل سيناريو",
+          "book",
+          "اكتب اسم ونوع وقصة بصيغة الحاضر. افصل أثره على المؤسّسة عن أثره على المشروع. أضف المحرّكات والاحتمال والإجراءات."
         ]
       ],
       "questions": [
@@ -2996,7 +4312,7 @@ export const translations = {
         {
           "title": "استعد لكل العوالم",
           "prompt": "طابق كل ملاحظة من المجلس مع دورها.",
-          "why": "راقب المؤشّر لتعرف أي عالم عم يتشكّل. نفّذ الإجراء المفيد اليوم وخذ الحقائق المهمّة بكل السيناريوهات.",
+          "why": "المؤشّر بدلك على السيناريو اللي عم يتشكّل. الإجراء المفيد بكل الحالات بنفع بكل عالم. احمل العوامل عالية الأثر وقليلة الغموض لكل السيناريوهات.",
           "items": [
             [
               "مؤشّر مراقبة",
@@ -3008,12 +4324,81 @@ export const translations = {
             ],
             [
               "عنصر معروف مسبقًا",
-              "حافظ على العامل المعروف عالي الأثر بكل العوالم"
+              "احتفظ بتحوّل عالي الأثر وشبه مؤكّد في كلّ العوالم"
             ]
           ],
           "labels": [
             "تقرير التجديد",
             "تدريب الموظفين"
+          ]
+        },
+        {
+          "title": "صفِّ قائمة PESTLE",
+          "prompt": "المجلس قيّم أربعة عوامل. اختَر مكان كل واحد.",
+          "why": "رتّب العوامل الخارجية حسب الأثر والغموض. ضعف مهارات فريقك نقطة داخلية بتقدر تفحصها ضمن SWOT.",
+          "items": [
+            [
+              "كل السيناريوهات",
+              "تحوّل سكّاني عالي الأثر وشبه مؤكّد"
+            ],
+            [
+              "محور محتمل",
+              "التشريع القادم عالي الأثر وعالي الغموض"
+            ],
+            [
+              "استبعِد من التحليل",
+              "اتجاه غامض جدًّا لكن أثره ضئيل"
+            ],
+            [
+              "مراجعة داخلية",
+              "فريقنا نفسه بفتقر لمهارات البيانات"
+            ]
+          ],
+          "labels": [
+            "قوى خارجية",
+            "فرز"
+          ]
+        },
+        {
+          "title": "ابتعد عن مركز الجامعة",
+          "prompt": "رتّب طبقات مخطّط البصلة من المركز للخارج.",
+          "why": "الجامعة جزء من سوق وقطاع. التحوّلات السكّانية والسياسية والبيئية بتأثّر من الحلقة الخارجية.",
+          "items": [
+            "المؤسّسة ومواردها",
+            "السوق والعملاء",
+            "القطاع والمورّدون والمنافسون",
+            "بيئة العمل الأوسع"
+          ],
+          "labels": [
+            "المركز",
+            "الحلقة الخارجية"
+          ]
+        },
+        {
+          "title": "أكمِل قالب السيناريو",
+          "prompt": "حدّد مكان كل ملاحظة في ملف السيناريو.",
+          "why": "سمِّ السيناريو وحدّد نوعه. اوصف الحياة بصيغة الحاضر وأثرها على المؤسّسة والمشروع. تقدير الاحتمال بخلّي في مجال لاختبار عوالم ثانية.",
+          "items": [
+            [
+              "المحرّكات والأسباب",
+              "ارتفاع تكلفة الطاقة أدّى لتقييد الحوسبة المحلية"
+            ],
+            [
+              "الأثر على المشروع",
+              "النموذج الأوّلي بحاجة لوضع موفّر للطاقة"
+            ],
+            [
+              "الاحتمال",
+              "الفريق بقدّر احتمال هالعالم بالمتوسّط"
+            ],
+            [
+              "الخلاصات والإجراءات",
+              "جرّب وضع التوفير هالفصل وراقب التكاليف"
+            ]
+          ],
+          "labels": [
+            "بطاقة السيناريو",
+            "المشروع"
           ]
         }
       ]
@@ -3026,9 +4411,9 @@ export const translations = {
         "الوكيل بيلاحظ وبيقرّر وبيتصرف. المستشعر بقرأ العالم والمشغِّل بغيّره.",
         "الأنواع تشمل ردّ الفعل والنموذج والهدف والمنفعة والتعلّم.",
         "الشبكة العصبية بتمرّر المدخلات عبر روابط موزونة. الخسارة بتقيس الخطأ والانتشار العكسي بيساعد بتحديث الأوزان.",
-        "الـPerceptron بجمع المدخلات الموزونة والانحياز. العتبة تعطي ٠ أو ١. خط واحد ما بفصل XOR."
+        "الـPerceptron بجمع المدخلات الموزونة والانحياز. العتبة تعطي ٠ أو ١. خط واحد ما بفصل XOR.",
+        "الشريحة 11 بتشترط تجاوز العتبة. مشروع المدينة بيوضّح توزيع العمل بين الوكلاء. أنواع الوكلاء والانتشار العكسي وXOR تدريب إضافي."
       ],
-      "ref": "أدلّة IT377 وشريحة الـPerceptron المرفقة",
       "lesson": {
         "chapter": "الفصل ٦ · الجزء ١",
         "title": "روبوت بيتّخذ قرارًا واحدًا",
@@ -3066,7 +4451,7 @@ export const translations = {
         [
           "مثال AND بالـPerceptron",
           "grid",
-          "مع وزنَيْ ١ وانحياز −1.5 وعتبة z ≥ 0، المدخل (1, 1) بعطي 1 والباقي 0."
+          "مع وزنَيْ ١ وانحياز −1.5 وعتبة z > 0، المدخل (1, 1) بعطي 1 والباقي 0."
         ],
         [
           "ليش XOR بحتاج أكثر؟",
@@ -3077,21 +4462,31 @@ export const translations = {
           "تطبيق جديد · مدخل ثاني",
           "sliders",
           "استخدم الأوزان (2, −1) والانحياز −0.5. للمدخل (0, 1) يكون z = −1.5 والناتج 0."
+        ],
+        [
+          "بلاغات المدينة في n8n",
+          "phone",
+          "استخرج التفاصيل واطلب العنوان الناقص. وحّد صيغته وتحقّق منه بالخليل. سجّل الطلبات الصالحة ونبّه المشغّل للحالات العاجلة."
+        ],
+        [
+          "مدينة متعدّدة الوكلاء",
+          "city",
+          "وكيل خدمات المواطنين بصنّف البلاغ ووكيل التنسيق بفوّض العمل لمختصّين بالشبكة أو النقل أو الإصلاح. خريطة الشبكة بتعرض انتقال المهام."
         ]
       ],
       "questions": [
         {
-          "title": "احجز جلسة دراسة",
-          "prompt": "رتّب تصرّفات وكيل التقويم.",
-          "why": "الوكيل بيلاحظ، بعدين بيقرّر وبيتصرف. الكاميرا مثال على مستشعر، والمحرّك بينفّذ الحركة.",
+          "title": "أضِف مهمّة دراسة",
+          "prompt": "مستخدم طلب من وكيل المهام في n8n عبر تيليغرام إضافة مهمّة دراسة. رتّب خطواته.",
+          "why": "المشغّل بوصل الطلب والوكيل بختار الأداة حسب المطلوب. أداة list_task بتعرض المهام المفتوحة، وأداة close_task بتعلّم المهمّة كمكتملة.",
           "items": [
-            "يقرأ الأوقات الفاضية",
-            "يختار موعدًا مناسبًا",
-            "يضيف الجلسة إذا عنده صلاحية"
+            "اقرأ الرسالة الواردة",
+            "اختَر أداة add_task",
+            "أنشئ المهمّة الجديدة بالجدول"
           ],
           "labels": [
-            "وكيل التقويم",
-            "جلسة دراسة"
+            "تيليغرام",
+            "جدول المهام"
           ]
         },
         {
@@ -3142,7 +4537,7 @@ export const translations = {
         {
           "title": "ابنِ عصبونًا اصطناعيًا",
           "prompt": "الشريحة بتعرض نموذج مستوحى من الدماغ. رتّب خطوات الـPerceptron.",
-          "why": "الـPerceptron الأصلي بياخد مدخلات ثنائية وبعطي ناتجًا ثنائيًا. الوزن بيحدّد أثر المدخل، والعتبة بتحوّل المجموع لقرار.",
+          "why": "بالشريحة 11، المدخلات الثنائية إلها أوزان. إذا المجموع تجاوز العتبة فالناتج 1، وعند المساواة أو أقل فالناتج 0.",
           "items": [
             "أعطِ كل مدخل وزنًا",
             "اجمع المدخلات الموزونة وأضف الانحياز",
@@ -3156,8 +4551,8 @@ export const translations = {
         },
         {
           "title": "شغّل الـPerceptron",
-          "prompt": "المدخلات (1, 1)، والأوزان (2, −1)، والانحياز −0.5. الناتج 1 لما z ≥ 0. شو بيرجع؟",
-          "why": "اضرب كل مدخل بوزنه واجمعهم مع الانحياز: ‎2 − 1 − 0.5 = 0.5‎. المجموع بيوصل للعتبة فالناتج 1.",
+          "prompt": "المدخلات (1, 1)، والأوزان (2, −1)، والانحياز −0.5. الناتج 1 لما z > 0. شو بيرجع؟",
+          "why": "اضرب كل مدخل بوزنه واجمع مع الانحياز. ‎2 − 1 − 0.5 = 0.5‎. المجموع بتجاوز الصفر، فالناتج 1.",
           "items": [
             "z = −0.5، الناتج 0",
             "z = 0.5، الناتج 1",
@@ -3180,6 +4575,63 @@ export const translations = {
             "مدخلات XOR الأربعة",
             "حدّ واحد"
           ]
+        },
+        {
+          "title": "اختبر حدّ العتبة",
+          "prompt": "طبّق قاعدة الشريحة 11. المدخلات ‎(1, 1)‎ والأوزان ‎(2, −1)‎ والانحياز ‎−1‎. الناتج 1 فقط إذا ‎z > 0‎. شو بصير؟",
+          "why": "‎2 × 1 − 1 × 1 − 1 = 0‎. المساواة ما بتحقّق شرط أكبر من. راجع إشارة المقارنة قبل ما تطبّق دالّة الخطوة.",
+          "items": [
+            "‎z = 0‎، الناتج 0",
+            "‎z = 0‎، الناتج 1",
+            "‎z = 1‎، الناتج 1"
+          ],
+          "labels": [
+            "المجموع الموزون",
+            "العتبة 0"
+          ]
+        },
+        {
+          "title": "تحقّق من بلاغ بلدي",
+          "prompt": "مواطن بلّغ عن لمبة شارع مطفّية بدون عنوان. رتّب مسار النجاح في تمرين n8n.",
+          "why": "العنوان الناقص بتطلبه من المواطن. إذا فشل التحقّق، وضّح السبب واترك الطلب بدون تسجيل.",
+          "items": [
+            "اطلب العنوان الناقص",
+            "افصل رقم البيت ووحّد صيغة اسم الشارع",
+            "تحقّق من العنوان ضمن الخليل",
+            "سجّل البلاغ المتحقّق منه برقم تذكرة فريد",
+            "أرسل تأكيدًا فيه الرقم والفئة"
+          ],
+          "labels": [
+            "رسالة",
+            "تذكرة"
+          ]
+        },
+        {
+          "title": "وجّه بلاغ انقطاع",
+          "prompt": "فريق المدينة بتعامل مع انقطاع كهرباء. طابق كل وكيل مع دوره بمثال المشروع.",
+          "why": "وكيل التنسيق بمرّر الطلبات بين الوحدات. خريطة الشبكة بتبيّن مين أرسل المعلومة وأي مهمّة فوّضها.",
+          "items": [
+            [
+              "خدمات المواطنين",
+              "تسجيل الشكوى وتصنيفها"
+            ],
+            [
+              "مراقبة الشبكة",
+              "تحديد المناطق المتأثّرة من حالة الشبكة"
+            ],
+            [
+              "تحسين المسار",
+              "اقتراح طرق مناسبة"
+            ],
+            [
+              "إرسال فرق الصيانة",
+              "تنظيم الفريق ومتابعة الإصلاح"
+            ]
+          ],
+          "labels": [
+            "خدمات المدينة",
+            "شبكة الوكلاء"
+          ]
         }
       ]
     },
@@ -3191,9 +4643,9 @@ export const translations = {
         "الذكاء التوليدي بعمل محتوى جديد. النموذج اللغوي بتعلّم أنماط النص وبيتوقّع الوحدة التالية مرّة بعد مرّة.",
         "التقطيع بقسّم النص، والتضمين بيمثّل الوحدة بأرقام، والموقع بيدلّ مكانها.",
         "الانتباه الذاتي بيربط الوحدة بالسياق. الاستعلام بيسأل، المفتاح بيساعد بالمطابقة، والقيمة بتحمل المعلومة.",
-        "الجواب الطليق ممكن يختلق معلومات. الإسناد بفحص الدليل وRLHF بستخدم التغذية البشرية."
+        "الجواب الطليق ممكن يختلق معلومات. الإسناد بفحص الدليل وRLHF بستخدم التغذية البشرية.",
+        "القراءة بتغطّي السياق واختيار الوحدات والتحقّق. تفاصيل حساب الانتباه وأنواعه تدريب إضافي."
       ],
-      "ref": "أدلّة IT377 ومراجعات المساق وشرح Financial Times",
       "lesson": {
         "chapter": "الفصل ٦ · الجزء ٢",
         "title": "كلمة واحدة ومعنيان",
@@ -3234,9 +4686,9 @@ export const translations = {
           "السياق بيساعد يفرّق بين river bank وbank loan."
         ],
         [
-          "الكأس والحقيبة",
-          "book",
-          "الكلمات عن الحجم وعدم الاتّساع بتساعد تربط it بالكأس."
+          "كلمة crane في سياقين",
+          "factory",
+          "لما ترفع crane عارضة فولاذية فهي رافعة، ولما تفرد جناحيها فهي طائر الكركي. الكلمات المحيطة بتغيّر المعنى."
         ],
         [
           "الاستعلام والمفتاح والقيمة",
@@ -3272,6 +4724,11 @@ export const translations = {
           "تطبيق جديد · تحقّق من مرجع كتاب",
           "book",
           "إذا النموذج قدّم عنوان كتاب واقتباسًا، ابحث عن الكتاب والمؤلف وافحص دعم الاقتباس للادعاء."
+        ],
+        [
+          "الشبكة المتكرّرة والمحوّل",
+          "chip",
+          "شبكة RNN بتعالج التسلسل خطوة خطوة. المحوّل بتدرّب على مواقع كثيرة بالتوازي، والتوليد المتتابع بضيف وحدة كل مرّة."
         ]
       ],
       "questions": [
@@ -3428,6 +4885,43 @@ export const translations = {
             "ادّعاء",
             "الدراسة الأصلية"
           ]
+        },
+        {
+          "title": "تدريب أم كتابة؟",
+          "prompt": "طالب بحكي إن التدريب المتوازي بعني إن النموذج بكتب الردّ كامل دفعة واحدة. أي تفسير بوافق القراءة؟",
+          "why": "المحوّل بقدر يتدرّب على مواقع بالتوازي. أثناء التوليد المتتابع بعتمد توقّع الوحدة الجايّة على التكملة اللي اختارها لحدّ الآن.",
+          "items": [
+            "كل خطوة تدريب بتستنى نص مولّد.",
+            "التدريب بعالج مواقع كثيرة مع بعض. التوليد المتتابع بضيف وحدة وبعيد التوقّع.",
+            "النموذج بختار آخر وحدة قبل ما يشوف السؤال."
+          ],
+          "labels": [
+            "التدريب",
+            "التوليد"
+          ]
+        },
+        {
+          "title": "افحص مرجع مقنع",
+          "prompt": "مساعد دراسي اخترع ورقة بحثية. ميّز المشكلة عن طريقتين لتحسين الإجابات.",
+          "why": "تفضيلات البشر بتأثّر على سلوك النموذج. حتى الجواب المفضّل ممكن يحتوي خطأ، فافحص الدليل على الادّعاء نفسه.",
+          "items": [
+            [
+              "هلوسة",
+              "عنوان مقنع لبحث غير موجود"
+            ],
+            [
+              "إسناد بالدليل",
+              "استرجاع البحث وفحص المقطع اللي بدعم الادّعاء"
+            ],
+            [
+              "RLHF",
+              "استخدام ترتيب البشر لإجابات بديلة لتوجيه التدريب"
+            ]
+          ],
+          "labels": [
+            "تقييم البشر",
+            "الدليل"
+          ]
         }
       ]
     }
@@ -3441,9 +4935,9 @@ export const translations = {
         "Форсайт порівнює кілька варіантів майбутнього, щоб вирішити, що робити сьогодні.",
         "Десять років дають час для змін. Дослідження може показати зв’язок, не довівши причину.",
         "Артефакт робить уявний світ відчутним. Пригадай меню з культивованим м’ясом або розумну кухню.",
-        "Конус показує більше результатів далі в часі. Системне мислення пов’язує частини. Шок майбутнього — розгубленість від швидких змін."
+        "Конус показує більше результатів далі в часі. Системне мислення пов’язує частини. Шок майбутнього — розгубленість від швидких змін.",
+        "Упродовж семи років дослідники окремо вивчали прибутковість і зростання капіталізації."
       ],
-      "ref": "Лекція PPU 1 і матеріали IT377",
       "lesson": {
         "chapter": "Розділ 1",
         "title": "Одне рішення, кілька світів",
@@ -3456,7 +4950,7 @@ export const translations = {
         [
           "Бездротове бачення Тесли",
           "phone",
-          "Ідея особистих бездротових повідомлень 1909 року показує, як мала підказка веде до великого майбутнього."
+          "Лекція приписує Теслі ідею особистих бездротових повідомлень 1909 року. Звір дату й слова з першоджерелом перед цитуванням."
         ],
         [
           "Прогноз Меткалфа про інтернет",
@@ -3471,7 +4965,7 @@ export const translations = {
         [
           "Форсайт і результати компаній",
           "chart",
-          "Підготовлені компанії мали вищі прибутки й швидше зростання ринкової вартості. Дослідження показало зв’язок, а причину не встановило."
+          "У вибірці лекції пильні фірми мали приблизно на 33% вищу прибутковість і на 200% вище зростання ринкової капіталізації за середнє. Це зв’язок між показниками."
         ],
         [
           "Гра про їжу й мікробіом",
@@ -3497,6 +4991,11 @@ export const translations = {
           "Нова вправа · планування бібліотеки",
           "book",
           "Уяви кілька способів позичати книги через десять років. Яке сьогоднішнє рішення допоможе в кількох світах?"
+        ],
+        [
+          "Що означає пильність?",
+          "clock",
+          "Фірма порівнює потребу середовища у форсайті зі зрілістю власних практик. Дослідження вивчає відповідність між ними."
         ]
       ],
       "questions": [
@@ -3563,6 +5062,66 @@ export const translations = {
             "Швидкі зміни",
             "Життя в університеті"
           ]
+        },
+        {
+          "title": "Прочитай результати дослідження",
+          "prompt": "Зістав кожну цифру з показником дослідження з лекції.",
+          "why": "Дослідники зіставили готовність із подальшими результатами. Зростання капіталізації та сама вартість компанії вимірюють різні речі.",
+          "items": [
+            [
+              "На 33% вище",
+              "Прибутковість порівняно з пересічними фірмами"
+            ],
+            [
+              "На 200% вище",
+              "Зростання ринкової капіталізації порівняно з пересічними фірмами"
+            ],
+            [
+              "Сім років",
+              "Проміжок між вимірюваннями 2008 і 2015 років"
+            ]
+          ],
+          "labels": [
+            "2008",
+            "2015"
+          ]
+        },
+        {
+          "title": "Вибери горизонт",
+          "prompt": "Дві кафедри сперечаються про бюджет на рік. Чому IFTF може запропонувати уявити університет через десять років?",
+          "why": "За десятиліття зміни встигають проявитися. Команда може погодити бажаний напрям, поки ще є час діяти.",
+          "items": [
+            "Дальші прогнози завжди точніші.",
+            "Десятиліття є єдиним правильним терміном.",
+            "Довший горизонт послаблює поточні суперечки й дає час великим змінам."
+          ],
+          "labels": [
+            "Бюджет сьогодні",
+            "Через десять років"
+          ]
+        },
+        {
+          "title": "Відкрий музей їжі",
+          "prompt": "Розклади ідеї біля відповідних уявних експонатів.",
+          "why": "Кожен предмет дає привід обговорити сучасне явище. Хто контролює дані датчика чи замовлення?",
+          "items": [
+            [
+              "Гра про мікробіом",
+              "Датчик і вибір їжі допомагають збирати різні мікроби"
+            ],
+            [
+              "Ресторан Черчилля",
+              "Вирощування шматка м’яса без цілої тварини"
+            ],
+            [
+              "Кухонні агенти",
+              "Прилади порівнюють пропозиції й роблять замовлення"
+            ]
+          ],
+          "labels": [
+            "Кухня",
+            "Експонати"
+          ]
         }
       ]
     },
@@ -3574,9 +5133,9 @@ export const translations = {
         "Рухайся від сигналів до рушіїв, прогнозів і сценаріїв.",
         "Сигнал — реальна підказка, яку можна перевірити зараз. Закономірність повторюється, а тренд має напрям у часі.",
         "Запитай, що змінилось, чому, що може статися та чи хочемо такого майбутнього.",
-        "Простеж підказку до першоджерела й збережи датовані приклади."
+        "Простеж підказку до першоджерела й збережи датовані приклади.",
+        "Зважене судження враховує вигоду й тих, кого можуть виключити."
       ],
-      "ref": "Лекція PPU 2 та огляд 24 завдань",
       "lesson": {
         "chapter": "Розділ 2",
         "title": "Почни з продажу",
@@ -3630,6 +5189,11 @@ export const translations = {
           "Нова вправа · пілот в університеті",
           "university",
           "Уяви університет, який уперше позичає цифрові підручники. Сигнал — конкретний запуск."
+        ],
+        [
+          "Пошук за деталлю",
+          "search",
+          "Іди за дрібною деталлю до запуску чи випробування, звір дату й збережи запис. Підключи RSS для оновлень."
         ]
       ],
       "questions": [
@@ -3738,6 +5302,49 @@ export const translations = {
             "Стаття",
             "Перевірка джерела"
           ]
+        },
+        {
+          "title": "Заголовок про плавуче місто",
+          "prompt": "Заголовок обіцяє місто для тисяч людей. Яку подію з прикладу Oceanix можна підтвердити?",
+          "why": "Презентація відбулася. Місткість і стійкість проєкту до штормів потребують окремої перевірки.",
+          "items": [
+            "Там уже живуть тисячі людей.",
+            "Проєкт представили під час обговорення в ООН.",
+            "Кожне прибережне місто прийме цей проєкт."
+          ],
+          "labels": [
+            "Oceanix",
+            "Докази"
+          ]
+        },
+        {
+          "title": "Створи журнал сигналів",
+          "prompt": "Конкретного прикладу ще немає. Пройди шлях від широкого запиту до запису для майбутніх порівнянь.",
+          "why": "Пошук за окремою деталлю веде до конкретного джерела. Дати й регулярний перегляд допомагають помітити закономірності.",
+          "items": [
+            "Пошукай майбутнє одягу",
+            "Перейди до конкретної куртки зі знайдених матеріалів",
+            "Звір дату випуску з початковим оголошенням",
+            "Збережи подію, дату й джерело для порівняння"
+          ],
+          "labels": [
+            "Пошук",
+            "Журнал"
+          ]
+        },
+        {
+          "title": "Обговори віртуальний показ",
+          "prompt": "Який коментар дає зважену відповідь на запитання «Чи хочемо ми цього майбутнього?»",
+          "why": "Останнє питання потребує судження. Можна захищати різні позиції, якщо зважити, хто отримає доступ, а кого можуть виключити.",
+          "items": [
+            "Відкрити показ для всіх країн і додати легку версію для студентів із повільним зв’язком.",
+            "За десять років продажі можуть подвоїтися, якщо прийдуть нові бренди.",
+            "Цифрова ідентичність та ігрова культура підсилюють попит."
+          ],
+          "labels": [
+            "Цифровий показ",
+            "Доступ"
+          ]
         }
       ]
     },
@@ -3749,9 +5356,9 @@ export const translations = {
         "Рушій — сила, яка вже діє. Опиши її короткою фразою «від … до …».",
         "Глобальний рушій має широкий вплив. Місцевий чи галузевий стосується певної групи або місця.",
         "Інтернет речей з’єднує предмети для обміну даними. Тактильний зв’язок передає сигнал дотиком.",
-        "Розумний одяг може отримувати дані, діяти або змінювати відчуття й поведінку людини."
+        "Розумний одяг може отримувати дані, діяти або змінювати відчуття й поведінку людини.",
+        "З’ясуй, хто контролює правила й дані, хто може оскаржити помилку й хто відповідає."
       ],
-      "ref": "Лекція PPU 3 та огляд 24 завдань",
       "lesson": {
         "chapter": "Розділ 3",
         "title": "Дві речі, одна зміна",
@@ -3794,7 +5401,7 @@ export const translations = {
         [
           "Інтернет одягу",
           "jacket",
-          "Дослідницька ідея відстежує, як часто носять одяг. Забута річ може надіслати повідомлення чи запропонувати пожертву."
+          "У дослідницькій концепції RFID-мітки фіксують носіння. Забута річ може написати власникові або запропонувати себе для пожертви чи продажу. Масове використання не доведено."
         ],
         [
           "Сукня Chromat",
@@ -3810,6 +5417,11 @@ export const translations = {
           "Нова вправа · під’єднані навчальні речі",
           "tag",
           "Уяви сумки й лабораторні набори, які повідомляють місце. Опиши перехід від пасивних речей до обміну даними."
+        ],
+        [
+          "Влада й алгоритми",
+          "people",
+          "Якщо система відбирає кандидатів, з’ясуй, хто задає критерії, відповідає за помилки й може перевірити рішення."
         ]
       ],
       "questions": [
@@ -3877,6 +5489,61 @@ export const translations = {
             "Польові нотатки",
             "Напрям зміни"
           ]
+        },
+        {
+          "title": "Простеж зміни гардероба",
+          "prompt": "Розташуй три переходи з лекції за зростанням впливу на людину.",
+          "why": "Взуття отримує дані. Забута річ може ініціювати продаж. Спортивний топ може підказати змінити дихання.",
+          "items": [
+            "Звичайні речі під’єднуються до мережі",
+            "Під’єднані речі починають приймати рішення",
+            "Одяг переходить від відображення емоцій до впливу на них"
+          ],
+          "labels": [
+            "Під’єднані речі",
+            "Вплив"
+          ]
+        },
+        {
+          "title": "Оглянь прототипи",
+          "prompt": "З’єднай кожну річ із даними чи механізмом, завдяки яким вона працює.",
+          "why": "Шафа була дослідницькою ідеєю. Показ прототипу або кампанія збору коштів може стати сигналом і до масових продажів.",
+          "items": [
+            [
+              "Lechal",
+              "Навігатор передає напрям ліворуч або праворуч через Bluetooth"
+            ],
+            [
+              "Під’єднана шафа",
+              "Мітки RFID фіксують частоту носіння"
+            ],
+            [
+              "Chromat",
+              "Сукня розширюється у відповідь на ознаки стресу"
+            ],
+            [
+              "Vitali",
+              "Вібрація та застосунок скеровують дихальну вправу"
+            ]
+          ],
+          "labels": [
+            "Дані",
+            "Реакція"
+          ]
+        },
+        {
+          "title": "Хто може оскаржити рішення?",
+          "prompt": "Система помилково відхилила кандидата. Яке запитання виявляє зміну розподілу влади з лекції?",
+          "why": "Алгоритм може передати контроль тим, хто задає правила. Право перегляду рішення показує розподіл відповідальності.",
+          "items": [
+            "Як швидко завантажилась програма?",
+            "Хто встановлює правила відмови й хто може змінити рішення?",
+            "Скільки вакансій було минулого місяця?"
+          ],
+          "labels": [
+            "Добір кадрів",
+            "Відповідальність"
+          ]
         }
       ]
     },
@@ -3887,10 +5554,10 @@ export const translations = {
       "notes": [
         "Прогноз описує можливий результат за явних припущень. Структурний злам може зробити старі дані менш корисними.",
         "Чотири методи використовують минулі дані, думки експертів, моделі систем або кілька можливих світів.",
-        "Комбінаторний прогноз поєднує сигнали, що впливають один на одного. Чіткий прогноз має дату, результат і перешкоду.",
-        "Можливий має реальний шлях. Правдоподібний має докази. Провокативний змушує переглянути припущення."
+        "Поєднай щонайменше три сигнали в одній сфері. Поясни взаємодію й перехід від одного стану до іншого, опиши звичайний день на певну дату.",
+        "Можливий має реальний шлях. Правдоподібний має докази. Провокативний змушує переглянути припущення.",
+        "Перевір три критерії, виправ найслабший і запитай, хто виграє, хто програє та чи хочемо ми цього."
       ],
-      "ref": "Лекція PPU 4 та огляд 24 завдань",
       "lesson": {
         "chapter": "Розділ 4",
         "title": "Створи можливу страву",
@@ -3948,12 +5615,22 @@ export const translations = {
         [
           "Страва майбутнього",
           "receipt",
-          "Лекція уявляє друковану страву 2040-х із VR-смаком і вуглецевими даними. Ціна та звички можуть сповільнити впровадження."
+          "Основний прогноз описує вплив програм на смак, поживність і викиди на початку 2040-х. У тексті згадано й попередній варіант на період близько 2035 року."
         ],
         [
           "Нова вправа · повільне поширення",
           "printer",
           "Якщо принтери доступні лише деяким ресторанам, які докази підтримають ширше впровадження до заданої дати؟"
+        ],
+        [
+          "Як працює Дельфі",
+          "people",
+          "Анонімні анкети, повторні раунди, статистика та контрольований зворотний зв’язок допомагають переглянути оцінки. Спільна упередженість може залишитися."
+        ],
+        [
+          "Оцінка прогнозу їжі",
+          "tag",
+          "Можливість і провокативність високі, правдоподібність від середньої до високої. Ціна, традиції й довіра до друкованої їжі впливають на поширення."
         ]
       ],
       "questions": [
@@ -4029,12 +5706,12 @@ export const translations = {
         },
         {
           "title": "Побудуй кухню майбутнього",
-          "prompt": "Розташуй три кроки комбінаторного прогнозування.",
-          "why": "Вуглецева етикетка допомагає вибрати складники, принтер формує страву, а VR може змінити сприйняття смаку. Вплив на споживання м’яса в лекції лишився відкритим.",
+          "prompt": "Упорядкуй три загальні етапи комбінаторного прогнозу перед детальною перевіркою.",
+          "why": "Етикетка може вплинути на вибір складників для друку, а VR на сприйняття смаку. Вплив симуляції корови на споживання м’яса в лекції лишався відкритим.",
           "items": [
-            "Вибери сигнали в одній сфері",
-            "З’ясуй, як вони допомагають або заважають одна одній",
-            "Опиши можливий результат і вкажи дату"
+            "Визнач ключові сигнали",
+            "Проаналізуй їхню взаємодію",
+            "Змоделюй можливі результати"
           ],
           "labels": [
             "Вуглецева етикетка",
@@ -4079,6 +5756,102 @@ export const translations = {
             "Друкована страва",
             "Вуглецева етикетка"
           ]
+        },
+        {
+          "title": "Віднови індекс перевезень",
+          "prompt": "Візьми оплачені пасажиро-кілометри (RPK) за 2019 рік за 100. У 2020 році спад склав приблизно 66%. Який новий індекс?",
+          "why": "100 × (1 − 0.66) = 34. Число 66 вимірює втрату. Навіть попереднє значення R² = 0.984 не гарантувало сталого зв’язку з ВВП.",
+          "items": [
+            "66",
+            "94",
+            "34"
+          ],
+          "labels": [
+            "RPK 100",
+            "2020"
+          ]
+        },
+        {
+          "title": "Перевір експертів Дельфі",
+          "prompt": "Після трьох анонімних раундів виробники роботів погодили дату запуску. Ніхто не дослідив бюджети родин. У чому ризик?",
+          "why": "Анонімність зменшує тиск. Якщо всі проігнорували ту саму перешкоду, навіть узгоджена дата може бути неправдоподібною.",
+          "items": [
+            "Спільна сліпа пляма щодо доступності ціни",
+            "Учасники знають імена одне одного",
+            "Був лише один раунд"
+          ],
+          "labels": [
+            "Три раунди",
+            "Домашній робот"
+          ]
+        },
+        {
+          "title": "Що показала VR?",
+          "prompt": "Класифікуй твердження за доказами з лекції про їжу.",
+          "why": "У Корнеллі виміряли сприйняту інтенсивність у різних умовах. У Стенфорді досліджували подальшу поведінку. У тексті результат ще відкритий.",
+          "items": [
+            [
+              "Виявлений ефект",
+              "Той самий сир здавався гострішим у віртуальному корівнику"
+            ],
+            [
+              "Відкрите питання",
+              "Чи зменшить досвід життя корови споживання м’яса?"
+            ],
+            [
+              "Безпідставний висновок",
+              "VR може повністю замінити смак будь-якої страви"
+            ]
+          ],
+          "labels": [
+            "Сприйняття",
+            "Поведінка"
+          ]
+        },
+        {
+          "title": "Напиши прогноз для їдальні",
+          "prompt": "Застосуй шість кроків з кінця лекції.",
+          "why": "Спільний перехід пояснює наслідок взаємодії. Перевірка прогнозу й оцінка наслідків є окремими кроками.",
+          "items": [
+            "Вибери три чи більше сигналів в одній сфері",
+            "Визнач, як вони сприяють або заважають один одному",
+            "Назви спільний перехід від X до Y",
+            "Опиши звичайний день на певну дату",
+            "Перевір можливість, правдоподібність і провокативність, внеси зміни",
+            "Запитай, хто виграє, хто програє і чи хочемо ми цього"
+          ],
+          "labels": [
+            "Сигнали",
+            "Взаємодія",
+            "Вплив"
+          ]
+        },
+        {
+          "title": "Обери метод прогнозу",
+          "prompt": "Зістав завдання з методом за доступними даними.",
+          "why": "Стабільність підтримує екстраполяцію. За нестачі даних допомагають експерти. Моделі описують зв’язки. Сценарії перевіряють рішення за різких змін.",
+          "items": [
+            [
+              "Екстраполяція",
+              "Продовжити стабільний ряд продажів на рік"
+            ],
+            [
+              "Дельфі",
+              "За браку даних провести раунди анонімного опитування експертів"
+            ],
+            [
+              "Системне моделювання",
+              "Змоделювати зворотний зв’язок між ціною енергії та попитом"
+            ],
+            [
+              "Планування сценаріїв",
+              "Перевірити один план у кількох різних світах"
+            ]
+          ],
+          "labels": [
+            "Дані",
+            "Метод"
+          ]
         }
       ]
     },
@@ -4090,9 +5863,9 @@ export const translations = {
         "Сценарій описує життя людей в одному можливому світі та шлях до нього.",
         "Зроби його правдоподібним, узгодженим, відмінним, корисним для рішення та здатним поставити припущення під сумнів.",
         "Трендовий іде за базовим напрямом. Альтернативний вивчає невідоме. Нормативний іде назад від мети. Дика карта перевіряє шок.",
-        "Спробуй однакове рішення в кількох світах і подивись, де воно працює."
+        "Спробуй однакове рішення в кількох світах і подивись, де воно працює.",
+        "Остерігайся прив’язки до сьогодення, добору лише зручних доказів і мовчання заради згоди."
       ],
-      "ref": "5_Scenarios.pdf і матеріали IT377",
       "lesson": {
         "chapter": "Розділ 5 · Частина 1",
         "title": "Помісти студента в історію",
@@ -4146,6 +5919,16 @@ export const translations = {
           "Нова вправа · різні правила груп",
           "book",
           "Уяви дві групи з однаковим використанням ШІ. В одній викладач перевіряє кожну відповідь, в іншій студент самостійний. Правила розрізняють світи."
+        ],
+        [
+          "П’ять перевірок історії",
+          "book",
+          "Чи можлива вона? Чи узгоджені деталі? Чи відрізняється структура? Чи стосується рішення? Чи ставить під сумнів припущення?"
+        ],
+        [
+          "Зацікавлені сторони",
+          "people",
+          "Запроси тих, хто впливає на рішення й кого воно стосується. Спільна побудова сценаріїв допомагає обговорювати невизначеність."
         ]
       ],
       "questions": [
@@ -4218,6 +6001,57 @@ export const translations = {
             "Кілька світів",
             "Один план"
           ]
+        },
+        {
+          "title": "Розпізнай упередження",
+          "prompt": "Рада планує 2036 рік. Визнач кожну звичку.",
+          "why": "Зіставлення кількох світів спонукає перевіряти вихідні припущення, шукати суперечливі факти й слухати незгоду.",
+          "items": [
+            [
+              "Прив’язка до сьогодення",
+              "Наше єдине майбутнє повторює нинішні правила."
+            ],
+            [
+              "Упередження підтвердження",
+              "Залишаємо лише інтерв’ю на підтримку нашого плану."
+            ],
+            [
+              "Групове мислення",
+              "Бачу проблему, але мовчу заради згоди."
+            ]
+          ],
+          "labels": [
+            "Рада",
+            "Упередження"
+          ]
+        },
+        {
+          "title": "Усунь суперечність",
+          "prompt": "У місті сувора межа викидів і дуже дешева електрика. Що зробить історію внутрішньо узгодженою?",
+          "why": "Умови потрібно пов’язати причиною. Достатнє джерело енергії з малими викидами може пояснити низькі ціни за суворого ліміту.",
+          "items": [
+            "Збільшити ймовірність сценарію.",
+            "Пояснити, як надлишок сонячної енергії покриває попит у межах ліміту.",
+            "Змінити назву на «Зелене місто»."
+          ],
+          "labels": [
+            "Ціна енергії",
+            "Ліміт викидів"
+          ]
+        },
+        {
+          "title": "Урок нафтового шоку",
+          "prompt": "За текстом, чим допоміг Shell попередній розгляд стрибка цін під час шоку 1973 року?",
+          "why": "Цінність сценарію у впливі на рішення. Прогноз може надати числа для світу, в якому попередні припущення не діють.",
+          "items": [
+            "Він довів неминучість однієї точної ціни.",
+            "Він захистив нафтові ринки від шоку.",
+            "Планувальники вже обміркували відповідь на різке зростання."
+          ],
+          "labels": [
+            "Стрибок цін",
+            "Готовність"
+          ]
         }
       ]
     },
@@ -4229,9 +6063,9 @@ export const translations = {
         "Три горизонти: поліпшуй наявне, випробуй розширення і досліджуй новий бізнес.",
         "У конусі імовірний — найбільш імовірний, бажаний — той, якого хочемо, а проєкційний продовжує тренд.",
         "PESTLE сортує зовнішні чинники. Обери дві важливі й незалежні невизначеності для чотирьох світів.",
-        "Напиши картку для кожного світу. Обери корисну дію для всіх і індикатор для відстеження."
+        "Напиши картку для кожного світу. Обери корисну дію для всіх і індикатор для відстеження.",
+        "Врахуй впливові майже певні зміни в кожному світі. Відклади чинники з низьким впливом."
       ],
-      "ref": "5_Scenarios.pdf, матеріали IT377 та огляд 24 завдань",
       "lesson": {
         "chapter": "Розділ 5 · Частина 2",
         "title": "Побудуй чотири світи університету",
@@ -4269,7 +6103,7 @@ export const translations = {
         [
           "Відстежуй індикатор",
           "receipt",
-          "Поновлення підписок груп або проєкт політики даних — приклади індикаторів для відстеження."
+          "У вправі про університет поновлення підписок і проєкт політики даних допомагають помітити, який сценарій розвивається."
         ],
         [
           "Навчи працівників у кожному світі",
@@ -4280,6 +6114,16 @@ export const translations = {
           "Нова вправа · порівняй дві осі",
           "branch",
           "Довіра студентів і довіра до ШІ можуть сильно збігатися. Спробуй другу вісь, яка змінюється незалежно."
+        ],
+        [
+          "Від PESTLE до осей",
+          "grid",
+          "Підкріпи доказами три-п’ять чинників на літеру. Оціни вплив та невизначеність і вибери дві незалежні критичні невизначеності."
+        ],
+        [
+          "Вісім полів сценарію",
+          "book",
+          "Назви сценарій і тип, опиши події в теперішньому часі. Розділи вплив на організацію і проєкт. Додай рушії, імовірність та дії."
         ]
       ],
       "questions": [
@@ -4426,7 +6270,7 @@ export const translations = {
         {
           "title": "Підготуйся до кожного світу",
           "prompt": "Поєднай нотатки ради з їхньою роллю.",
-          "why": "Стеж за індикатором, щоб побачити, який світ формується. Виконай корисний крок зараз і врахуй вагомі відомі факти в усіх сценаріях.",
+          "why": "Індикатор підказує, який світ формується. Безпрограшний крок корисний у всіх світах. Урахуй у кожному сценарії впливові зміни з низькою невизначеністю.",
           "items": [
             [
               "Індикатор",
@@ -4438,12 +6282,81 @@ export const translations = {
             ],
             [
               "Наперед визначений чинник",
-              "Врахувати відомий вагомий чинник у всіх світах"
+              "Врахувати впливову й майже певну зміну в усіх світах"
             ]
           ],
           "labels": [
             "Звіт про поновлення",
             "Навчання працівників"
+          ]
+        },
+        {
+          "title": "Відфільтруй PESTLE",
+          "prompt": "Рада оцінила чотири чинники. Знайди місце для кожного.",
+          "why": "Оціни зовнішні чинники за впливом і невизначеністю. Внутрішню слабкість можна оцінити в межах SWOT.",
+          "items": [
+            [
+              "Усі сценарії",
+              "Майже певна демографічна зміна з великим впливом"
+            ],
+            [
+              "Можлива вісь",
+              "Регулювання має великий вплив і високу невизначеність"
+            ],
+            [
+              "Відкласти",
+              "Дуже непевна тенденція з незначним впливом"
+            ],
+            [
+              "Внутрішній аналіз",
+              "Нашій команді бракує навичок роботи з даними"
+            ]
+          ],
+          "labels": [
+            "Зовнішні сили",
+            "Відбір"
+          ]
+        },
+        {
+          "title": "Віддалися від університету",
+          "prompt": "Упорядкуй шари діаграми «цибулина» від центру назовні.",
+          "why": "Університет працює в межах ринку й галузі. Демографічні, політичні та екологічні сили належать до зовнішнього шару.",
+          "items": [
+            "Організація та її ресурси",
+            "Ринок і клієнти",
+            "Галузь, постачальники й конкуренти",
+            "Ширше середовище діяльності"
+          ],
+          "labels": [
+            "Центр",
+            "Зовнішнє кільце"
+          ]
+        },
+        {
+          "title": "Доповни шаблон сценарію",
+          "prompt": "Визнач місце кожної нотатки в картці сценарію.",
+          "why": "Назви сценарій та його тип. Опиши щоденне життя в теперішньому часі й наслідки для організації та проєкту. Інші світи також варто перевірити.",
+          "items": [
+            [
+              "Рушії та причини",
+              "Подорожчання енергії спричинило обмеження локальних обчислень"
+            ],
+            [
+              "Наслідки для проєкту",
+              "Прототипу тепер потрібен енергоощадний режим"
+            ],
+            [
+              "Імовірність",
+              "Команда оцінює шанси цього світу як середні"
+            ],
+            [
+              "Висновки й дії",
+              "Цього семестру випробувати ощадний режим і відстежувати витрати"
+            ]
+          ],
+          "labels": [
+            "Картка",
+            "Проєкт"
           ]
         }
       ]
@@ -4456,9 +6369,9 @@ export const translations = {
         "Агент спостерігає, вирішує й діє. Сенсор зчитує світ, а виконавчий механізм його змінює.",
         "Типи агентів: рефлекторний, на основі моделі, цілі, корисності та навчання.",
         "Нейромережа передає входи через зважені зв’язки. Втрати вимірюють помилку, зворотне поширення допомагає оновити ваги.",
-        "Перцептрон додає зважені входи та зміщення. Поріг дає 0 або 1. Однією прямою XOR не розділити."
+        "Перцептрон додає зважені входи та зміщення. Поріг дає 0 або 1. Однією прямою XOR не розділити.",
+        "На слайді 11 поріг строгий. Проєкт міста демонструє співпрацю агентів. Типи агентів, зворотне поширення й XOR є додатковими вправами."
       ],
-      "ref": "Матеріали IT377 і наданий слайд про перцептрон",
       "lesson": {
         "chapter": "Розділ 6 · Частина 1",
         "title": "Робот приймає одне рішення",
@@ -4496,7 +6409,7 @@ export const translations = {
         [
           "Приклад AND для перцептрона",
           "grid",
-          "За ваг 1 і 1, зміщення −1.5 та порога z ≥ 0 пара (1, 1) дає 1, решта — 0."
+          "За ваг 1 і 1, зміщення −1.5 та порога z > 0 пара (1, 1) дає 1, решта — 0."
         ],
         [
           "Чому XOR потребує більшого؟",
@@ -4507,21 +6420,31 @@ export const translations = {
           "Нова вправа · другий вхід",
           "sliders",
           "Використай ваги (2, −1) і зміщення −0.5. Для (0, 1) сума z = −1.5, вихід 0."
+        ],
+        [
+          "Звернення в n8n",
+          "phone",
+          "Виділи деталі, уточни відсутню адресу, нормалізуй і перевір її в Аль-Халілі. Зареєструй дійсні заявки й сповісти оператора про термінові."
+        ],
+        [
+          "Місто з багатьма агентами",
+          "city",
+          "Агент послуг класифікує звернення. Координатор передає роботу фахівцям із мережі, транспорту чи ремонту. Схема показує передачу завдань."
         ]
       ],
       "questions": [
         {
-          "title": "Заплануй навчальну зустріч",
-          "prompt": "Розташуй дії агента календаря.",
-          "why": "Агент спостерігає, вирішує та діє. Камера може бути сенсором, а мотор виконує дію.",
+          "title": "Додай завдання",
+          "prompt": "Користувач Telegram просить агента n8n додати навчальне завдання. Розташуй кроки за порядком.",
+          "why": "Тригер передає запит. Агент добирає інструмент за наміром. list_task показує відкриті завдання, а close_task позначає одне з них виконаним.",
           "items": [
-            "Зчитує вільні проміжки",
-            "Обирає зручний час",
-            "Додає зустріч, якщо має дозвіл"
+            "Прочитати вхідне повідомлення",
+            "Вибрати інструмент add_task",
+            "Створити нове завдання в таблиці"
           ],
           "labels": [
-            "Агент календаря",
-            "Навчальна зустріч"
+            "Telegram",
+            "Таблиця завдань"
           ]
         },
         {
@@ -4572,7 +6495,7 @@ export const translations = {
         {
           "title": "Побудуй штучний нейрон",
           "prompt": "На слайді модель, натхненна мозком. Упорядкуй кроки перцептрона.",
-          "why": "Початковий перцептрон має двійкові входи й вихід. Вага визначає внесок входу, а поріг перетворює суму на рішення.",
+          "why": "На слайді 11 двійкові входи мають ваги. Якщо сума перевищує поріг, вихід 1. Якщо дорівнює порогу або менша, вихід 0.",
           "items": [
             "Признач вагу кожному входу",
             "Додай зважені входи та зміщення",
@@ -4586,8 +6509,8 @@ export const translations = {
         },
         {
           "title": "Запусти перцептрон",
-          "prompt": "Входи (1, 1), ваги (2, −1), зміщення −0.5. Вихід дорівнює 1, якщо z ≥ 0. Який результат?",
-          "why": "Помнож входи на ваги й додай зміщення: 2 − 1 − 0.5 = 0.5. Сума досягає порога, тому вихід 1.",
+          "prompt": "Входи (1, 1), ваги (2, −1), зміщення −0.5. Вихід дорівнює 1, якщо z > 0. Який результат?",
+          "why": "Помнож входи на ваги й додай зміщення. 2 − 1 − 0.5 = 0.5. Сума перевищує нуль, тож вихід 1.",
           "items": [
             "z = −0.5, вихід 0",
             "z = 0.5, вихід 1",
@@ -4610,6 +6533,63 @@ export const translations = {
             "Чотири входи XOR",
             "Одна межа"
           ]
+        },
+        {
+          "title": "Перевір рівність порогу",
+          "prompt": "Використай строге правило зі слайда 11. Входи (1, 1), ваги (2, −1), зміщення −1. Вихід 1 лише за z > 0. Який результат?",
+          "why": "2 × 1 − 1 × 1 − 1 = 0. Рівність не задовольняє строгу нерівність. Перевір знак порівняння перед застосуванням ступінчастої функції.",
+          "items": [
+            "z = 0, вихід 0",
+            "z = 0, вихід 1",
+            "z = 1, вихід 1"
+          ],
+          "labels": [
+            "Зважена сума",
+            "Поріг 0"
+          ]
+        },
+        {
+          "title": "Перевір звернення",
+          "prompt": "Мешканець повідомив про несправний ліхтар без адреси. Упорядкуй успішний шлях у вправі n8n.",
+          "why": "Уточни відсутню адресу. Якщо перевірка не вдалась, поясни це й залиш звернення незареєстрованим.",
+          "items": [
+            "Запитати відсутню адресу",
+            "Відокремити номер будинку й уніфікувати назву вулиці",
+            "Перевірити адресу в межах Аль-Халіля",
+            "Зареєструвати перевірене звернення з унікальним номером",
+            "Надіслати підтвердження з номером і категорією"
+          ],
+          "labels": [
+            "Повідомлення",
+            "Заявка"
+          ]
+        },
+        {
+          "title": "Скеруй звернення про збій",
+          "prompt": "У місті зникло живлення. Зістав завдання з агентами з прикладу проєкту.",
+          "why": "Агент координації передає запити між модулями. Схема мережі показує, хто передав дані та яке завдання доручив.",
+          "items": [
+            [
+              "Послуги громадянам",
+              "Зареєструвати та класифікувати скаргу"
+            ],
+            [
+              "Моніторинг мережі",
+              "Визначити постраждалі райони за станом мережі"
+            ],
+            [
+              "Оптимізація маршрутів",
+              "Запропонувати зручні маршрути"
+            ],
+            [
+              "Координація ремонту",
+              "Організувати бригаду й відстежувати ремонт"
+            ]
+          ],
+          "labels": [
+            "Міські служби",
+            "Мережа агентів"
+          ]
         }
       ]
     },
@@ -4621,9 +6601,9 @@ export const translations = {
         "Генеративний ШІ створює новий вміст. Мовна модель вчить закономірності тексту й повторно прогнозує наступний токен.",
         "Токенізація ділить текст, векторне подання кодує токен числами, а позиція вказує його місце.",
         "Самоувага пов’язує токен із контекстом. Запит шукає, ключ допомагає зіставити, значення несе інформацію.",
-        "Плавна відповідь може вигадати факти. Обґрунтування перевіряє докази, а RLHF використовує людський зворотний зв’язок."
+        "Плавна відповідь може вигадати факти. Обґрунтування перевіряє докази, а RLHF використовує людський зворотний зв’язок.",
+        "Текст охоплює контекст, декодування й перевірку. Детальні обчислення та види уваги є додатковими вправами."
       ],
-      "ref": "Матеріали й огляди IT377 та пояснення Financial Times",
       "lesson": {
         "chapter": "Розділ 6 · Частина 2",
         "title": "Одне слово, два значення",
@@ -4664,9 +6644,9 @@ export const translations = {
           "Контекст розрізняє river bank — берег річки, і bank loan — банківську позику."
         ],
         [
-          "Кубок і валіза",
-          "book",
-          "Слова про розмір і те, що предмет не вмістився, допомагають пов’язати it із кубком."
+          "Два значення слова crane",
+          "factory",
+          "Crane піднімає балку як підйомний кран, а розправляє крила як журавель. Сусідні слова допомагають обрати значення."
         ],
         [
           "Запит, ключ і значення",
@@ -4702,6 +6682,11 @@ export const translations = {
           "Нова вправа · перевір посилання на книгу",
           "book",
           "Якщо модель дає назву книги й цитату, знайди книгу, звір автора й перевір підтримку твердження."
+        ],
+        [
+          "RNN і трансформер",
+          "chip",
+          "Рекурентна мережа проходить послідовність крок за кроком. Трансформер навчається на багатьох позиціях паралельно, а авторегресія додає по одному токену."
         ]
       ],
       "questions": [
@@ -4857,6 +6842,43 @@ export const translations = {
           "labels": [
             "Твердження",
             "Оригінальне дослідження"
+          ]
+        },
+        {
+          "title": "Тренування чи написання?",
+          "prompt": "Студент вважає, що паралельне навчання означає створення всієї відповіді одразу. Що пояснює текст?",
+          "why": "Трансформер може навчатися на позиціях паралельно. Під час авторегресивної генерації наступний прогноз залежить від уже обраного продовження.",
+          "items": [
+            "На кожному кроці навчання слід чекати згенерованого тексту.",
+            "Навчання обробляє багато позицій одночасно. Авторегресія додає токен і прогнозує знову.",
+            "Модель обирає останній токен до отримання запиту."
+          ],
+          "labels": [
+            "Навчання",
+            "Генерація"
+          ]
+        },
+        {
+          "title": "Перевір переконливу цитату",
+          "prompt": "Помічник вигадав статтю. Відрізни проблему від двох способів покращення відповідей.",
+          "why": "Людські вподобання впливають на поведінку. Навіть обрана відповідь може містити помилку, тому перевір докази конкретного твердження.",
+          "items": [
+            [
+              "Галюцинація",
+              "Переконлива назва неіснуючої праці"
+            ],
+            [
+              "Обґрунтування джерелом",
+              "Знайти статтю й звірити твердження з уривком"
+            ],
+            [
+              "RLHF",
+              "Використати людське ранжування відповідей для навчання"
+            ]
+          ],
+          "labels": [
+            "Людські оцінки",
+            "Докази"
           ]
         }
       ]
